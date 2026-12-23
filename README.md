@@ -96,6 +96,8 @@ Prerequisites: Node.js 20 or newer, npm 10+, and a PostgreSQL 14+ database.
    npm install
    ```
 
+   The root `postinstall` script generates the Prisma client. If your npm setup skips install scripts, run `npm run prisma:generate` once by hand.
+
 2. **Configure environment variables**:
 
    ```bash
@@ -157,6 +159,7 @@ Without `LLM_API_KEY` or a search key, the app still runs and `/api/health` repo
 | `npm run build` | Builds the server (`prisma generate && tsc`) and the client (`tsc && vite build`). |
 | `npm run start` | Starts the built API (`node server/dist/index.js`). |
 | `npm run typecheck` | Type-checks both workspaces. |
+| `npm run prisma:generate` | Generates the Prisma client from `server/prisma/schema.prisma` (runs automatically after `npm install`). |
 | `npm run db:migrate` | Applies committed migrations to the database in `DATABASE_URL`. |
 | `npm run db:migrate:dev` | `prisma migrate dev` for creating new migrations during development. |
 
