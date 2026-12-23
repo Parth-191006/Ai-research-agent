@@ -1,0 +1,357 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply min-h-screen bg-canvas font-sans text-slate-200;
+  }
+  ::selection {
+    background: rgba(117, 97, 255, 0.35);
+    color: #fff;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.18);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.32);
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-200 via-brand-400 to-electric bg-clip-text text-transparent;
+  }
+  .card {
+    @apply rounded-2xl border border-white/[0.07] bg-surface/80;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:border-white/[0.14] hover:bg-raised/80;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-300;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* ── Report document typography ─────────────────────────────────────────── */
+.report-prose {
+  color: rgb(203 213 225);
+  font-size: 1.0125rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.report-prose > *:first-child {
+  margin-top: 0;
+}
+.report-prose h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: #f8fafc;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 2.4rem 0 1rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  scroll-margin-top: 5rem;
+}
+.report-prose h3 {
+  color: #e2e8f0;
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 1.9rem 0 0.6rem;
+  scroll-margin-top: 5rem;
+}
+.report-prose h4 {
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.4rem 0 0.4rem;
+}
+.report-prose p {
+  margin: 0.9rem 0;
+}
+.report-prose ul,
+.report-prose ol {
+  margin: 0.9rem 0;
+  padding-left: 1.4rem;
+}
+.report-prose ul {
+  list-style: disc;
+}
+.report-prose ol {
+  list-style: decimal;
+}
+.report-prose li {
+  margin: 0.4rem 0;
+  padding-left: 0.2rem;
+}
+.report-prose li::marker {
+  color: #8e7dff;
+}
+.report-prose li > p {
+  margin: 0.25rem 0;
+}
+.report-prose strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+.report-prose em {
+  color: #e2e8f0;
+}
+.report-prose a {
+  color: #b3a8ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(169, 158, 255, 0.4);
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+.report-prose a:hover {
+  color: #d6d0ff;
+}
+.report-prose blockquote {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 2px solid #7561ff;
+  background: rgba(117, 97, 255, 0.08);
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: #cbd5e1;
+}
+.report-prose hr {
+  border-color: rgba(148, 163, 184, 0.12);
+  margin: 2rem 0;
+}
+.report-prose .table-wrap {
+  margin: 1.3rem 0;
+  overflow-x: auto;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 0.9rem;
+}
+.report-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.report-prose thead th {
+  text-align: left;
+  font-weight: 600;
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.04);
+}
+.report-prose th,
+.report-prose td {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 0.65rem 0.85rem;
+  vertical-align: top;
+}
+.report-prose th:last-child,
+.report-prose td:last-child {
+  border-right: none;
+}
+.report-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+.report-prose code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  color: #c4b5fd;
+}
+.report-prose pre {
+  background: #0a0f1c;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 0.9rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+.report-prose pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Reference list inside the document */
+.report-prose .report-references h2 {
+  display: none;
+}
+.report-prose .report-references p {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  padding: 0.65rem 0.9rem;
+  margin: 0.5rem 0;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  color: #94a3b8;
+}
+.report-prose .report-references p strong {
+  color: #e2e8f0;
+}
+
+/* Clickable citation chip */
+.cite-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  margin: 0 0.08rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 158, 255, 0.35);
+  background: rgba(117, 97, 255, 0.16);
+  color: #cbc4ff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: super;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cite-chip:hover {
+  background: #7561ff;
+  color: #fff;
+  border-color: #7561ff;
+  transform: translateY(-1px);
+}
+.ref-highlight {
+  border-color: rgba(117, 97, 255, 0.65) !important;
+  box-shadow: 0 0 0 1px rgba(117, 97, 255, 0.4), 0 0 34px -10px rgba(117, 97, 255, 0.55);
+}
+
+/* ── Print / Save as PDF ────────────────────────────────────────────────── */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-root {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  .print-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    flex: none !important;
+    display: block !important;
+  }
+  .print-area {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .report-prose,
+  .report-prose p,
+  .report-prose li,
+  .report-prose td,
+  .report-prose strong,
+  .report-prose em,
+  .report-prose blockquote {
+    color: #111 !important;
+  }
+  .report-prose h1,
+  .report-prose h2,
+  .report-prose h3,
+  .report-prose h4,
+  .report-prose .report-references p strong {
+    color: #000 !important;
+  }
+  .report-prose h2 {
+    border-top-color: #ddd !important;
+    page-break-after: avoid;
+  }
+  .report-prose h3 {
+    page-break-after: avoid;
+  }
+  .report-prose a {
+    color: #111 !important;
+    text-decoration: none !important;
+  }
+  .report-prose .table-wrap,
+  .report-prose th,
+  .report-prose td {
+    border-color: #bbb !important;
+  }
+  .report-prose thead th {
+    background: #f3f4f6 !important;
+  }
+  .report-prose blockquote {
+    background: #f8f8fa !important;
+    border-left-color: #555 !important;
+  }
+  .report-prose pre {
+    background: #f6f6f6 !important;
+    border-color: #ccc !important;
+  }
+  .report-prose pre code {
+    color: #111 !important;
+  }
+  .report-prose .report-references p {
+    background: #fff !important;
+    border-color: #ddd !important;
+    color: #111 !important;
+    page-break-inside: avoid;
+  }
+  .cite-chip {
+    border: none !important;
+    background: none !important;
+    color: #1d4ed8 !important;
+    box-shadow: none !important;
+    min-width: 0;
+    height: auto;
+    padding: 0 0.1rem;
+    transform: none !important;
+  }
+  .print-title {
+    color: #000 !important;
+  }
+  .print-muted {
+    color: #444 !important;
+  }
+  @page {
+    margin: 16mm 15mm;
+  }
+}

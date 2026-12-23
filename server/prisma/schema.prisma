@@ -1,0 +1,261 @@
+// Vellum — Prisma schema (PostgreSQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ResearchDepth {
+  QUICK
+  STANDARD
+  DEEP
+}
+
+enum ProjectStatus {
+  PENDING
+  PLANNING
+  SEARCHING
+  READING
+  EXTRACTING
+  VERIFYING
+  FOLLOW_UP
+  ANALYSING
+  WRITING
+  COMPLETED
+  FAILED
+}
+
+enum QueryStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+enum SourceStatus {
+  DISCOVERED
+  FETCHED
+  FAILED
+  SKIPPED
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  SUPPORTED
+  SINGLE_SOURCE
+  CONFLICTING
+  OUTDATED
+  UNSUPPORTED
+  POTENTIALLY_BIASED
+}
+
+enum ActivityType {
+  STAGE
+  PLAN
+  QUERY
+  SOURCE
+  READ
+  EXTRACT
+  VERIFY
+  GAP
+  ANALYSIS
+  INFO
+  WARNING
+  ERROR
+  STATUS
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  projects     ResearchProject[]
+  savedReports SavedReport[]
+
+  @@index([email])
+}
+
+model ResearchProject {
+  id             String         @id @default(uuid())
+  userId         String
+  title          String
+  titleIsCustom  Boolean        @default(false)
+  question       String
+  description    String?
+  depth          ResearchDepth  @default(STANDARD)
+  geographicScope String?
+  timePeriod     String?
+  sourceTypes    String[]       @default([])
+  instructions   String?
+  status         ProjectStatus  @default(PENDING)
+  stage          String?
+  stageIndex     Int            @default(0)
+  stageTotal     Int            @default(11)
+  error          String?
+  llmCalls       Int            @default(0)
+  tokensUsed     Int            @default(0)
+  startedAt      DateTime?
+  completedAt    DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan       ResearchPlan?
+  queries    ResearchQuery[]
+  sources    ResearchSource[]
+  findings   ResearchFinding[]
+  report     ResearchReport?
+  activities ResearchActivity[]
+
+  @@index([userId, updatedAt])
+  @@index([userId, status])
+  @@index([status])
+}
+
+model ResearchPlan {
+  id                  String   @id @default(uuid())
+  projectId           String   @unique
+  objectives          String[] @default([])
+  subtopics           Json     @default("[]")
+  researchQuestions   String[] @default([])
+  searchQueries       Json     @default("[]")
+  expectedInformation String[] @default([])
+  priorities          String[] @default([])
+  createdAt           DateTime @default(now())
+
+  project ResearchProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ResearchQuery {
+  id          String      @id @default(uuid())
+  projectId   String
+  query       String
+  purpose     String?
+  round       Int         @default(0)
+  origin      String      @default("plan")
+  priority    Int         @default(3)
+  status      QueryStatus @default(PENDING)
+  resultCount Int         @default(0)
+  error       String?
+  createdAt   DateTime    @default(now())
+  completedAt DateTime?
+
+  project ResearchProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, round])
+  @@index([projectId, createdAt])
+}
+
+model ResearchSource {
+  id             String       @id @default(uuid())
+  projectId      String
+  url            String
+  canonicalUrl   String
+  title          String
+  domain         String
+  description    String?
+  publishedAt    String?
+  provider       String?
+  relevanceScore Float?
+  query          String?
+  round          Int          @default(0)
+  status         SourceStatus @default(DISCOVERED)
+  isPdf          Boolean      @default(false)
+  content        String?
+  contentChars   Int          @default(0)
+  error          String?
+  fetchedAt      DateTime?
+  createdAt      DateTime     @default(now())
+
+  project  ResearchProject   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  findings ResearchFinding[]
+
+  @@unique([projectId, canonicalUrl])
+  @@index([projectId, status])
+  @@index([projectId, createdAt])
+}
+
+model ResearchFinding {
+  id                 String             @id @default(uuid())
+  projectId          String
+  sourceId           String?
+  claim              String
+  detail             String?
+  quote              String?
+  category           String             @default("FACT")
+  importance         Int                @default(3)
+  confidence         Int                @default(3)
+  verificationStatus VerificationStatus @default(UNVERIFIED)
+  verificationNote   String?
+  round              Int                @default(0)
+  createdAt          DateTime           @default(now())
+
+  project ResearchProject  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  source  ResearchSource?  @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([projectId])
+  @@index([sourceId])
+}
+
+model ResearchReport {
+  id              String   @id @default(uuid())
+  projectId       String   @unique
+  title           String
+  contentMarkdown String
+  wordCount       Int      @default(0)
+  citationCount   Int      @default(0)
+  references      Json     @default("[]")
+  analysis        Json?
+  verification    Json?
+  model           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  project ResearchProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  savedBy SavedReport[]
+
+  @@index([projectId])
+}
+
+model ResearchActivity {
+  id         String       @id @default(uuid())
+  projectId  String
+  type       ActivityType @default(INFO)
+  stage      String?
+  stageIndex Int?
+  message    String
+  data       Json?
+  createdAt  DateTime     @default(now())
+
+  project ResearchProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+}
+
+model SavedReport {
+  id        String   @id @default(uuid())
+  userId    String
+  reportId  String
+  createdAt DateTime @default(now())
+
+  user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  report ResearchReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, reportId])
+  @@index([userId])
+}
