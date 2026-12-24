@@ -42,7 +42,7 @@ Landing page  →  Register / Sign in  →  Dashboard  →  Configure research  
 │   │   ├── App.tsx  index.css  main.tsx
 │   ├── vercel.json               # SPA rewrites + build settings
 │   └── vite.config.ts            # Dev server on 127.0.0.1:5173, /api proxy → 127.0.0.1:4000
-├── server/                       # Express + Prisma backend (deploy root for Railway)
+├── server/                       # Express + Prisma backend (deploy root for Render)
 │   ├── prisma/
 │   │   ├── schema.prisma         # Users, ResearchProjects, Plans, Queries, Sources, Findings, Reports, Activities, SavedReports
 │   │   └── migrations/20261223000000_init/migration.sql
@@ -52,7 +52,7 @@ Landing page  →  Register / Sign in  →  Dashboard  →  Configure research  
 │   │   ├── controllers/ routes/ middleware/ utils/ config/ types/
 │   │   ├── app.ts                # Express app factory
 │   │   └── index.ts              # Boot: DB check, recovery of stale runs, listen, graceful shutdown
-│   └── railway.json              # Railway build/start/healthcheck config
+│   └── railway.json              # Legacy Railway build/start/healthcheck config (not used on Render)
 ├── .env.example                  # Every environment variable, documented
 └── package.json                  # npm workspaces + root scripts
 ```
@@ -210,27 +210,34 @@ Rate limits: 300 requests/min per IP on `/api`, 30 auth attempts per 15 min, 30 
 1. Import the repository in Vercel.
 2. Set **Root Directory** to `client`. Enable "Include source files outside of the Root Directory in the Build Step" so the npm workspace install can reach the repo root, or set the Install Command to `cd .. && npm install`.
 3. Build Command: `npm run build` (from `client/vercel.json`). Output Directory: `dist`. `client/vercel.json` adds the SPA rewrite to `index.html`.
-4. Environment variable: `VITE_API_URL=https://<your-railway-service>.up.railway.app` (no trailing slash).
+4. Environment variable: `VITE_API_URL=https://<your-render-service>.onrender.com` (no trailing slash).
 5. Deploy, then add the Vercel domain to `CORS_ORIGINS` on the backend.
 
-### Backend → Railway
+### Backend → Render
 
-1. Create a Railway project, add a **PostgreSQL** plugin, and add a service from this repository.
-2. Set the service **Root Directory** to `server`. `server/railway.json` sets build (`npm install && npx prisma generate && npm run build`), start (`npx prisma migrate deploy && npm start`) and health check (`/api/health`).
+1. Create a **PostgreSQL** instance on Render (the free plan works; note that free databases expire after 30 days).
+2. Create a **Web Service** from this repository with:
+   - **Root Directory**: `server`
+   - **Build Command**: `npm install --include=dev && npx prisma generate && npm run build`
+   - **Start Command**: `npx prisma migrate deploy && npm start`
+   - **Health Check Path**: `/api/health`
 3. Variables on the service:
-   - `DATABASE_URL` — reference the Postgres plugin variable (`${{Postgres.DATABASE_URL}}`).
+   - `DATABASE_URL` — the internal connection string of the Render Postgres (use the internal URL, not the external one).
    - `NODE_ENV=production`
    - `JWT_SECRET` — long random string (e.g. `openssl rand -hex 48`).
    - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app`
-   - `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` (if not OpenAI)
+   - `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` (if not OpenAI; for Gemini use `https://generativelanguage.googleapis.com/v1beta/openai/`)
    - `SEARCH_PROVIDER` and `TAVILY_API_KEY` or `EXA_API_KEY`
-   - `FIRECRAWL_API_KEY`
+   - `FIRECRAWL_API_KEY` (optional; without it the built-in safe fetcher is used)
    - Optional: `ADMIN_EMAILS`, `MAX_CONCURRENT_RESEARCH`, `JWT_EXPIRES_IN`
-   - Do not set `PORT`; Railway injects it and the server binds `0.0.0.0` in production.
-4. Deploy and confirm `https://<service>/api/health` shows `"llm": true`, `"search": true`, `"firecrawl": true`.
-5. Run with a single replica: live events (SSE) and active runs are held in process memory. If you scale out, add a shared pub/sub (e.g. Redis) and sticky sessions for `/api/research/:id/stream`.
+   - Do not set `PORT`; Render injects it and the server binds `0.0.0.0` in production.
+4. Deploy and confirm `https://<service>.onrender.com/api/health` shows `"llm": true` and `"search": true` (`"firecrawl": true` only if a Firecrawl key is set).
+5. In the Vercel project, set `VITE_API_URL=https://<service>.onrender.com` and redeploy the frontend.
+6. Run with a single replica: live events (SSE) and active runs are held in process memory. If you scale out, add a shared pub/sub (e.g. Redis) and sticky sessions for `/api/research/:id/stream`.
 
-### Deploying elsewhere (Docker, VPS, Render, Fly.io)
+**Render free plan notes:** the web service sleeps after 15 minutes without traffic, and the first request after that takes about a minute to wake. The free Postgres expires after 30 days; move the database to another host (e.g. Neon) or upgrade the plan before it expires, and update `DATABASE_URL`.
+
+### Deploying elsewhere (Docker, VPS, Fly.io)
 
 Run `npm install`, `npm run build` at the repo root; then on the server run `npx prisma migrate deploy -w server` (or `npm run db:migrate`) and `npm run start` with the environment variables above. Serve `client/dist` as static files with an SPA fallback to `index.html`.
 
