@@ -347,7 +347,13 @@ export class ResearchOrchestrator {
       await this.enterStage(ctx, 5, 'Reading webpages');
       const initialReadCap = Math.max(3, Math.floor(ctx.limits.maxSourcesRead * 0.65));
       const picks = await this.pickSourcesToRead(ctx, initialReadCap);
-      const read = await this.readSources(ctx, picks);
+      let read = await this.readSources(ctx, picks);
+      // If every pick failed (blocked, dead link, too little text), try more of the discovered sources.
+      while (read.length === 0 && ctx.readAttempts < ctx.limits.maxSourcesRead) {
+        const more = await this.pickSourcesToRead(ctx, Math.min(3, ctx.limits.maxSourcesRead - ctx.readAttempts));
+        if (more.length === 0) break;
+        read = await this.readSources(ctx, more);
+      }
       if (read.length === 0) {
         throw new AppError(
           'None of the discovered sources could be read. Check the scraping configuration or try again.',
