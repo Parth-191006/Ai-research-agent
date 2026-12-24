@@ -52,20 +52,20 @@ export default function RegisterPage() {
     <AuthLayout>
       <div>
         <p className="eyebrow">Get started</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white">Create your workspace</h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <h1 className="mt-3 font-serif text-[2.3rem] font-normal leading-[1.08] tracking-[-0.015em] text-ink">Create your workspace</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           Start with any question. You can pick the depth and scope before the agent begins.
         </p>
 
         {topic && (
-          <div className="mt-5 rounded-xl border border-brand-400/20 bg-brand-500/[0.07] px-4 py-3 text-sm text-slate-300">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-300">Your question</span>
+          <div className="mt-5 rounded-xl border border-brand-500/20 bg-brand-500/[0.07] px-4 py-3 text-sm text-ink-soft">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">Your question</span>
             <p className="mt-1 line-clamp-2 leading-relaxed">{topic}</p>
           </div>
         )}
 
         {error && (
-          <div role="alert" className="mt-6 rounded-xl border border-rose-400/25 bg-rose-400/[0.08] px-4 py-3 text-sm text-rose-200">
+          <div role="alert" className="mt-6 rounded-xl border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm text-rose-500">
             {error}
           </div>
         )}
@@ -73,7 +73,7 @@ export default function RegisterPage() {
         <form onSubmit={onSubmit} className="mt-7 space-y-5" noValidate>
           <Field label="Full name" htmlFor="register-name">
             <div className="relative">
-              <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+              <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
               <Input
                 id="register-name"
                 type="text"
@@ -91,7 +91,7 @@ export default function RegisterPage() {
 
           <Field label="Email" htmlFor="register-email">
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
               <Input
                 id="register-email"
                 type="email"
@@ -107,7 +107,7 @@ export default function RegisterPage() {
 
           <Field label="Password" htmlFor="register-password" hint="At least 8 characters. Stored only as a bcrypt hash.">
             <div className="relative">
-              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
               <Input
                 id="register-password"
                 type={showPassword ? 'text' : 'password'}
@@ -123,7 +123,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-500 transition hover:bg-white/[0.06] hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -137,9 +137,9 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-7 text-center text-sm text-slate-400">
+        <p className="mt-7 text-center text-sm text-muted">
           Already have an account?{' '}
-          <Link to={loginHref} className="font-medium text-brand-300 transition hover:text-brand-200">
+          <Link to={loginHref} className="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-2 transition hover:text-brand-700">
             Sign in
           </Link>
         </p>

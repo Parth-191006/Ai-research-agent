@@ -46,11 +46,11 @@ export default function LoginPage() {
     <AuthLayout>
       <div>
         <p className="eyebrow">Welcome back</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white">Sign in to Vellum</h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">Continue your research and open your saved reports.</p>
+        <h1 className="mt-3 font-serif text-[2.3rem] font-normal leading-[1.08] tracking-[-0.015em] text-ink">Sign in to Vellum</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted">Continue your research and open your saved reports.</p>
 
         {error && (
-          <div role="alert" className="mt-6 rounded-xl border border-rose-400/25 bg-rose-400/[0.08] px-4 py-3 text-sm text-rose-200">
+          <div role="alert" className="mt-6 rounded-xl border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm text-rose-500">
             {error}
           </div>
         )}
@@ -58,7 +58,7 @@ export default function LoginPage() {
         <form onSubmit={onSubmit} className="mt-7 space-y-5" noValidate>
           <Field label="Email" htmlFor="login-email">
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
               <Input
                 id="login-email"
                 type="email"
@@ -74,7 +74,7 @@ export default function LoginPage() {
 
           <Field label="Password" htmlFor="login-password">
             <div className="relative">
-              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
               <Input
                 id="login-password"
                 type={showPassword ? 'text' : 'password'}
@@ -88,7 +88,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-500 transition hover:bg-white/[0.06] hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -102,9 +102,9 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <p className="mt-7 text-center text-sm text-slate-400">
+        <p className="mt-7 text-center text-sm text-muted">
           New to Vellum?{' '}
-          <Link to={registerHref} className="font-medium text-brand-300 transition hover:text-brand-200">
+          <Link to={registerHref} className="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-2 transition hover:text-brand-700">
             Create an account
           </Link>
         </p>

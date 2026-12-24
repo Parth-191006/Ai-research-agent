@@ -49,7 +49,7 @@ function ToolButton({ label, icon: Icon, onClick, active, showLabel = true, disa
       aria-label={label}
       className={cn(
         'inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition disabled:opacity-50',
-        active ? 'bg-brand-500/15 text-brand-100' : 'text-slate-300 hover:bg-white/[0.07] hover:text-white',
+        active ? 'bg-brand-500/10 text-brand-700' : 'text-ink-soft hover:bg-ink/[0.05] hover:text-ink',
       )}
     >
       <Icon className="h-4 w-4" aria-hidden />
@@ -135,8 +135,8 @@ export default function ReportPage() {
 
   if (loading && !bundle) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-canvas text-slate-400">
-        <Loader2 className="h-6 w-6 animate-spin text-brand-400" aria-hidden />
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-paper text-muted">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-600" aria-hidden />
         <p className="text-sm">Opening report…</p>
       </div>
     );
@@ -145,14 +145,14 @@ export default function ReportPage() {
   if (!bundle || !report || !project) {
     const notReady = error?.code === 'REPORT_NOT_READY';
     return (
-      <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-canvas px-6 text-center">
+      <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-paper px-6 text-center">
         <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden />
         <div className="relative max-w-md">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-brand-200">
-            {notReady ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <AlertTriangle className="h-5 w-5 text-amber-300" aria-hidden />}
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-line-strong bg-ink/[0.045] text-brand-600">
+            {notReady ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <AlertTriangle className="h-5 w-5 text-amber-500" aria-hidden />}
           </span>
-          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-white">{notReady ? 'The report is not ready yet' : 'Could not open the report'}</h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-ink">{notReady ? 'The report is not ready yet' : 'Could not open the report'}</h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
             {notReady
               ? 'Research is still running. Open the project workspace to watch progress — the report link will work when it finishes.'
               : error?.message ?? 'The report may have been removed.'}
@@ -230,13 +230,13 @@ export default function ReportPage() {
               setTocOpen(false);
             }}
             className={cn(
-              'flex w-full items-start gap-2 rounded-lg px-2.5 py-1.5 text-left leading-snug transition hover:bg-white/[0.05] hover:text-white',
-              entry.level === 2 ? 'text-[13px] text-slate-300' : 'pl-5 text-xs text-slate-500',
+              'flex w-full items-start gap-2 rounded-lg px-2.5 py-1.5 text-left leading-snug transition hover:bg-ink/[0.045] hover:text-ink',
+              entry.level === 2 ? 'text-[13px] text-ink-soft' : 'pl-5 text-xs text-muted',
             )}
           >
             <span className="min-w-0 flex-1">{entry.text}</span>
             {query.trim().length >= 2 && count > 0 && (
-              <span className="mt-0.5 rounded-full bg-brand-500/20 px-1.5 text-[10px] font-medium text-brand-200">{count}</span>
+              <span className="mt-0.5 rounded-full bg-brand-500/20 px-1.5 text-[10px] font-medium text-brand-600">{count}</span>
             )}
           </button>
         );
@@ -248,35 +248,35 @@ export default function ReportPage() {
           setSelectedRef(1);
           setTocOpen(false);
         }}
-        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] text-slate-300 transition hover:bg-white/[0.05] hover:text-white"
+        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] text-ink-soft transition hover:bg-ink/[0.045] hover:text-ink"
       >
-        References <span className="rounded-full bg-white/[0.06] px-1.5 text-[10px] text-slate-400">{report.citationCount}</span>
+        References <span className="rounded-full bg-ink/[0.045] px-1.5 text-[10px] text-muted">{report.citationCount}</span>
       </button>
     </>
   );
 
   return (
-    <div className="print-root min-h-screen bg-canvas text-slate-200">
+    <div className="print-root min-h-screen bg-paper text-ink-soft">
       {/* Top toolbar */}
-      <header className="no-print sticky top-0 z-30 border-b border-white/[0.06] bg-canvas/85 backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1700px] items-center gap-2 px-3 sm:px-5">
           <button
             type="button"
             onClick={() => navigate(`/app/research/${project.id}`)}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm text-slate-400 transition hover:bg-white/[0.06] hover:text-white"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm text-muted transition hover:bg-ink/[0.045] hover:text-ink"
             aria-label="Back to project workspace"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
             <span className="hidden sm:inline">Workspace</span>
           </button>
-          <span className="hidden h-5 w-px bg-white/10 sm:block" aria-hidden />
-          <p className="min-w-0 flex-1 truncate text-sm font-medium text-slate-100">{report.title}</p>
+          <span className="hidden h-5 w-px bg-ink/[0.08] sm:block" aria-hidden />
+          <p className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{report.title}</p>
 
           <div className="flex shrink-0 items-center gap-0.5">
             <button
               type="button"
               onClick={() => setTocOpen((v) => !v)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/[0.07] hover:text-white xl:hidden"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-ink-soft transition hover:bg-ink/[0.06] hover:text-ink xl:hidden"
               aria-label="Table of contents"
               title="Contents"
             >
@@ -299,10 +299,10 @@ export default function ReportPage() {
         </div>
 
         {searchOpen && (
-          <div className="border-t border-white/[0.06] bg-canvas/90 px-3 py-2.5 sm:px-5">
+          <div className="border-t border-line bg-paper/90 px-3 py-2.5 sm:px-5">
             <div className="mx-auto flex max-w-[1700px] items-center gap-3">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
                 <input
                   ref={searchInputRef}
                   value={query}
@@ -316,11 +316,11 @@ export default function ReportPage() {
                   }}
                   placeholder="Search inside the report. Press Enter to jump to the first matching section."
                   aria-label="Search inside the report"
-                  className="h-9 w-full rounded-lg border border-white/10 bg-white/[0.04] pl-9 pr-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-brand-400/50 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-line-strong bg-ink/[0.045] pl-9 pr-3 text-sm text-ink placeholder:text-muted focus:border-brand-500/50 focus:outline-none"
                 />
               </div>
               {query.trim().length >= 2 && (
-                <span className="shrink-0 text-xs text-slate-400">
+                <span className="shrink-0 text-xs text-muted">
                   {totalMatches > 0 ? `${totalMatches} match${totalMatches === 1 ? '' : 'es'} in ${sectionMatches.filter((n) => n > 0).length} section${sectionMatches.filter((n) => n > 0).length === 1 ? '' : 's'}` : 'No matches'}
                 </span>
               )}
@@ -330,7 +330,7 @@ export default function ReportPage() {
                   setSearchOpen(false);
                   setQuery('');
                 }}
-                className="rounded-lg p-2 text-slate-400 hover:bg-white/[0.06] hover:text-white"
+                className="rounded-lg p-2 text-muted hover:bg-ink/[0.045] hover:text-ink"
                 aria-label="Close search"
               >
                 <X className="h-4 w-4" aria-hidden />
@@ -340,8 +340,8 @@ export default function ReportPage() {
         )}
 
         {tocOpen && (
-          <div className="absolute right-3 top-[3.6rem] z-40 max-h-[70vh] w-72 animate-fade-up overflow-y-auto rounded-2xl border border-white/10 bg-raised p-2 shadow-2xl xl:hidden">
-            <p className="px-2.5 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Contents</p>
+          <div className="absolute right-3 top-[3.6rem] z-40 max-h-[70vh] w-72 animate-fade-up overflow-y-auto rounded-xl border border-line-strong bg-raised p-2 shadow-lift xl:hidden">
+            <p className="px-2.5 pb-1.5 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Contents</p>
             {tocList}
           </div>
         )}
@@ -349,10 +349,10 @@ export default function ReportPage() {
 
       <div className="flex h-[calc(100dvh-3.5rem)] overflow-hidden">
         {/* Table of contents */}
-        <aside className="no-print hidden w-64 shrink-0 overflow-y-auto border-r border-white/[0.06] px-4 py-7 xl:block" aria-label="Table of contents">
-          <p className="px-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Contents</p>
+        <aside className="no-print hidden w-64 shrink-0 overflow-y-auto border-r border-line px-4 py-7 xl:block" aria-label="Table of contents">
+          <p className="px-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Contents</p>
           <nav className="mt-2 space-y-0.5">{tocList}</nav>
-          <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5 text-xs leading-relaxed text-slate-500">
+          <div className="mt-6 rounded-xl border border-line bg-ink/[0.03] p-3.5 text-xs leading-relaxed text-muted">
             Click any citation chip in the text to open its source in the reference panel.
           </div>
         </aside>
@@ -360,7 +360,7 @@ export default function ReportPage() {
         {/* Document */}
         <main className="print-scroll min-w-0 flex-1 overflow-y-auto">
           <article className="print-area mx-auto max-w-3xl px-5 py-10 sm:px-8 lg:py-14">
-            <header className="border-b border-white/[0.08] pb-8">
+            <header className="border-b border-line pb-8">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="brand">
                   <Sparkles className="h-3 w-3" aria-hidden /> Research report
@@ -372,30 +372,30 @@ export default function ReportPage() {
                   </Badge>
                 )}
               </div>
-              <h1 className="print-title mt-5 break-words font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-white sm:text-[2.4rem]">{report.title}</h1>
-              <p className="print-muted mt-4 text-[15px] leading-relaxed text-slate-400">{project.question}</p>
-              <dl className="print-muted mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
+              <h1 className="print-title mt-5 break-words font-serif text-[2.2rem] font-normal leading-[1.12] tracking-[-0.015em] text-ink sm:text-[2.7rem]">{report.title}</h1>
+              <p className="print-muted mt-4 text-[15px] leading-relaxed text-muted">{project.question}</p>
+              <dl className="print-muted mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted">
                 <div>
-                  <dt className="inline text-slate-600">Completed: </dt>
+                  <dt className="inline text-faint">Completed: </dt>
                   <dd className="inline">{formatDateLong(project.completedAt || report.createdAt)}</dd>
                 </div>
                 <div>
-                  <dt className="inline text-slate-600">Length: </dt>
+                  <dt className="inline text-faint">Length: </dt>
                   <dd className="inline">{formatNumber(report.wordCount)} words</dd>
                 </div>
                 <div>
-                  <dt className="inline text-slate-600">Sources cited: </dt>
+                  <dt className="inline text-faint">Sources cited: </dt>
                   <dd className="inline">{report.citationCount}</dd>
                 </div>
                 {project.geographicScope && (
                   <div>
-                    <dt className="inline text-slate-600">Scope: </dt>
+                    <dt className="inline text-faint">Scope: </dt>
                     <dd className="inline">{project.geographicScope}</dd>
                   </div>
                 )}
                 {project.timePeriod && (
                   <div>
-                    <dt className="inline text-slate-600">Period: </dt>
+                    <dt className="inline text-faint">Period: </dt>
                     <dd className="inline">{project.timePeriod}</dd>
                   </div>
                 )}
@@ -406,7 +406,7 @@ export default function ReportPage() {
               <MarkdownReport body={processedBody} referencesMarkdown={references} onCitationClick={openReference} />
             </div>
 
-            <p className="print-muted mt-12 border-t border-white/[0.08] pt-6 text-xs leading-relaxed text-slate-600">
+            <p className="print-muted mt-12 border-t border-line pt-6 text-xs leading-relaxed text-faint">
               Generated by Vellum Research Agent{report.model ? ` with ${report.model}` : ''}. Reports are written automatically from the sources listed above.
               Check important facts against the original sources before you rely on them.
             </p>
@@ -414,12 +414,12 @@ export default function ReportPage() {
         </main>
 
         {/* Source reference panel */}
-        <aside className="no-print hidden w-[350px] shrink-0 overflow-y-auto border-l border-white/[0.06] bg-surface/40 px-4 py-6 lg:block" aria-label="Source references">
+        <aside className="no-print hidden w-[350px] shrink-0 overflow-y-auto border-l border-line bg-card/40 px-4 py-6 lg:block" aria-label="Source references">
           <div className="flex items-baseline justify-between px-1">
-            <h2 className="text-sm font-semibold text-white">References</h2>
-            <span className="text-xs text-slate-500">{report.citationCount} source{report.citationCount === 1 ? '' : 's'}</span>
+            <h2 className="text-sm font-semibold text-ink">References</h2>
+            <span className="text-xs text-muted">{report.citationCount} source{report.citationCount === 1 ? '' : 's'}</span>
           </div>
-          <p className="mt-1 px-1 pb-4 text-xs leading-relaxed text-slate-500">Every reference links to the real page the agent read. Select one to see details.</p>
+          <p className="mt-1 px-1 pb-4 text-xs leading-relaxed text-muted">Every reference links to the real page the agent read. Select one to see details.</p>
           <ReferencePanel references={report.references} selected={selectedRef} onSelect={(index) => setSelectedRef((current) => (current === index ? null : index))} />
         </aside>
       </div>
@@ -427,17 +427,17 @@ export default function ReportPage() {
       {/* Reference drawer for small screens */}
       {drawerOpen && (
         <div className="no-print fixed inset-0 z-[70] lg:hidden">
-          <div className="absolute inset-0 animate-fade-in bg-black/70 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
-          <div className="absolute inset-y-0 right-0 flex w-[min(92vw,390px)] animate-fade-up flex-col border-l border-white/10 bg-surface">
-            <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3.5">
+          <div className="absolute inset-0 animate-fade-in bg-ink/40 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
+          <div className="absolute inset-y-0 right-0 flex w-[min(92vw,390px)] animate-fade-up flex-col border-l border-line-strong bg-card">
+            <div className="flex items-center justify-between border-b border-line px-4 py-3.5">
               <div>
-                <h2 className="text-sm font-semibold text-white">References</h2>
-                <p className="text-[11px] text-slate-500">{report.citationCount} cited sources</p>
+                <h2 className="text-sm font-semibold text-ink">References</h2>
+                <p className="text-[11px] text-muted">{report.citationCount} cited sources</p>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-lg p-2 text-slate-400 hover:bg-white/[0.06] hover:text-white"
+                className="rounded-lg p-2 text-muted hover:bg-ink/[0.045] hover:text-ink"
                 aria-label="Close references"
               >
                 <X className="h-4 w-4" aria-hidden />

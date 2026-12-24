@@ -9,7 +9,7 @@ export function StatusBadge({ status, className }: { status: ProjectStatus; clas
   return (
     <Badge tone={meta.tone} className={className}>
       {active && <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-current" aria-hidden />}
-      {status === 'PENDING' && <span className="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden />}
+      {status === 'PENDING' && <span className="h-1.5 w-1.5 rounded-full bg-faint" aria-hidden />}
       {meta.label}
     </Badge>
   );

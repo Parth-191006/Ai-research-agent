@@ -42,13 +42,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((item) => (
           <div
             key={item.id}
-            className="pointer-events-auto flex animate-fade-up items-start gap-3 rounded-xl border border-white/10 bg-raised/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur"
+            className="pointer-events-auto flex animate-fade-up items-start gap-3 rounded-xl border border-line-strong bg-raised/95 px-4 py-3 text-sm text-ink shadow-lift backdrop-blur"
           >
-            {item.kind === 'success' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />}
-            {item.kind === 'error' && <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />}
-            {item.kind === 'info' && <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />}
+            {item.kind === 'success' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />}
+            {item.kind === 'error' && <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />}
+            {item.kind === 'info' && <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />}
             <p className="flex-1 leading-relaxed">{item.message}</p>
-            <button type="button" onClick={() => dismiss(item.id)} className="text-slate-500 transition hover:text-white" aria-label="Dismiss">
+            <button type="button" onClick={() => dismiss(item.id)} className="text-muted transition hover:text-ink" aria-label="Dismiss">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>

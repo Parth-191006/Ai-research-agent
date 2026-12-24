@@ -69,9 +69,9 @@ export default function NewResearchPage() {
 
   return (
     <div className="pb-20">
-      <header className="border-b border-white/[0.06] bg-canvas/50">
+      <header className="border-b border-line bg-paper/50">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link to="/app" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white">
+          <Link to="/app" className="inline-flex items-center gap-2 text-sm text-muted transition hover:text-ink">
             <ArrowLeft className="h-4 w-4" aria-hidden /> Dashboard
           </Link>
           <Badge tone="brand">
@@ -82,8 +82,8 @@ export default function NewResearchPage() {
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
         <div className="max-w-2xl">
-          <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Configure your research</h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+          <h1 className="font-serif text-[2.2rem] font-normal leading-[1.1] tracking-[-0.015em] text-ink sm:text-[2.6rem]">Configure your research</h1>
+          <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
             Only the research question is required. Everything else shapes how deep and how focused the agent goes.
           </p>
         </div>
@@ -91,16 +91,16 @@ export default function NewResearchPage() {
         <form onSubmit={onSubmit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
           <div className="space-y-5">
             {error && (
-              <div role="alert" className="rounded-xl border border-rose-400/25 bg-rose-400/[0.08] px-4 py-3 text-sm leading-relaxed text-rose-200">
+              <div role="alert" className="rounded-xl border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm leading-relaxed text-rose-500">
                 <p>{error.message}</p>
                 {error.code === 'CONFIGURATION_ERROR' && (
-                  <p className="mt-1 text-xs text-rose-200/80">
+                  <p className="mt-1 text-xs text-rose-500/80">
                     An administrator needs to add the AI or search API key to the server environment. You can still create the project, but the run will stop
                     with the same message.
                   </p>
                 )}
                 {error.code === 'TOO_MANY_ACTIVE' && (
-                  <Link to="/app" className="mt-2 inline-block text-xs font-medium text-white underline underline-offset-2">
+                  <Link to="/app" className="mt-2 inline-block text-xs font-medium text-ink underline underline-offset-2">
                     Open the dashboard to see running projects
                   </Link>
                 )}
@@ -109,8 +109,8 @@ export default function NewResearchPage() {
 
             <section className="card space-y-6 p-5 sm:p-7">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-400/25 bg-brand-500/10 text-xs font-semibold text-brand-200">1</span>
-                <h2 className="text-base font-semibold text-white">The question</h2>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-500/25 bg-brand-500/[0.08] font-mono text-[11px] font-medium text-brand-600">1</span>
+                <h2 className="font-serif text-[19px] font-medium text-ink">The question</h2>
               </div>
 
               <Field label="Research topic or question" htmlFor="research-question" hint={`${question.length}/2000 characters · Be specific. A clear question produces better searches and a sharper report.`}>
@@ -150,8 +150,8 @@ export default function NewResearchPage() {
 
             <section className="card space-y-6 p-5 sm:p-7">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-400/25 bg-brand-500/10 text-xs font-semibold text-brand-200">2</span>
-                <h2 className="text-base font-semibold text-white">Depth</h2>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-500/25 bg-brand-500/[0.08] font-mono text-[11px] font-medium text-brand-600">2</span>
+                <h2 className="font-serif text-[19px] font-medium text-ink">Depth</h2>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Research depth">
@@ -165,28 +165,28 @@ export default function NewResearchPage() {
                       aria-checked={active}
                       onClick={() => setDepth(option.value)}
                       className={cn(
-                        'rounded-2xl border p-4 text-left transition',
+                        'rounded-lg border p-4 text-left transition',
                         active
-                          ? 'border-brand-400/60 bg-brand-500/[0.10] shadow-[0_0_0_1px_rgba(117,97,255,0.25)]'
-                          : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20',
+                          ? 'border-brand-600 bg-raised shadow-card ring-1 ring-brand-600/15'
+                          : 'border-line bg-card hover:border-line-strong',
                       )}
                     >
                       <div className="flex items-center justify-between">
-                        <span className={cn('text-sm font-semibold', active ? 'text-white' : 'text-slate-200')}>{option.label}</span>
+                        <span className={cn('text-sm font-semibold', active ? 'text-ink' : 'text-ink-soft')}>{option.label}</span>
                         <span
                           className={cn(
                             'flex h-4 w-4 items-center justify-center rounded-full border',
-                            active ? 'border-brand-400 bg-brand-500 text-white' : 'border-white/20',
+                            active ? 'border-brand-600 bg-brand-600 text-paper' : 'border-line-strong',
                           )}
                         >
                           {active && <Check className="h-2.5 w-2.5" aria-hidden />}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-400">{option.tagline}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted">{option.tagline}</p>
                       <ul className="mt-3 space-y-1">
                         {option.details.map((detail) => (
-                          <li key={detail} className="flex items-start gap-1.5 text-[11.5px] leading-relaxed text-slate-500">
-                            <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-brand-400/70" aria-hidden />
+                          <li key={detail} className="flex items-start gap-1.5 text-[11.5px] leading-relaxed text-muted">
+                            <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-brand-600/70" aria-hidden />
                             {detail}
                           </li>
                         ))}
@@ -199,14 +199,14 @@ export default function NewResearchPage() {
 
             <section className="card space-y-6 p-5 sm:p-7">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-400/25 bg-brand-500/10 text-xs font-semibold text-brand-200">3</span>
-                <h2 className="text-base font-semibold text-white">Scope and sources</h2>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-500/25 bg-brand-500/[0.08] font-mono text-[11px] font-medium text-brand-600">3</span>
+                <h2 className="font-serif text-[19px] font-medium text-ink">Scope and sources</h2>
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Geographic scope" htmlFor="research-scope" optional hint="A country, region or city. Leave empty for global.">
                   <div className="relative">
-                    <Globe2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+                    <Globe2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
                     <Input
                       id="research-scope"
                       list="geography-options"
@@ -248,8 +248,8 @@ export default function NewResearchPage() {
                         className={cn(
                           'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition',
                           active
-                            ? 'border-brand-400/50 bg-brand-500/15 text-brand-100'
-                            : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-slate-200',
+                            ? 'border-brand-500/50 bg-brand-500/15 text-brand-700'
+                            : 'border-line-strong bg-ink/[0.03] text-muted hover:border-line-strong hover:text-ink-soft',
                         )}
                       >
                         {active && <Check className="h-3 w-3" aria-hidden />}
@@ -277,33 +277,33 @@ export default function NewResearchPage() {
           <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
             <div className="card p-5">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-brand-300" aria-hidden />
-                <h2 className="text-sm font-semibold text-white">Run summary</h2>
+                <SlidersHorizontal className="h-4 w-4 text-brand-600" aria-hidden />
+                <h2 className="text-sm font-semibold text-ink">Run summary</h2>
               </div>
               <dl className="mt-4 space-y-3 text-sm">
                 <div className="flex items-start justify-between gap-3">
-                  <dt className="text-slate-500">Depth</dt>
-                  <dd className="text-right font-medium text-slate-100">{selectedDepth.label}</dd>
+                  <dt className="text-muted">Depth</dt>
+                  <dd className="text-right font-medium text-ink">{selectedDepth.label}</dd>
                 </div>
                 <div className="flex items-start justify-between gap-3">
-                  <dt className="text-slate-500">Max searches</dt>
-                  <dd className="text-right text-slate-300">{selectedDepth.details[0].replace('Up to ', '')}</dd>
+                  <dt className="text-muted">Max searches</dt>
+                  <dd className="text-right text-ink-soft">{selectedDepth.details[0].replace('Up to ', '')}</dd>
                 </div>
                 <div className="flex items-start justify-between gap-3">
-                  <dt className="text-slate-500">Max sources read</dt>
-                  <dd className="text-right text-slate-300">{selectedDepth.details[1].replace('Up to ', '')}</dd>
+                  <dt className="text-muted">Max sources read</dt>
+                  <dd className="text-right text-ink-soft">{selectedDepth.details[1].replace('Up to ', '')}</dd>
                 </div>
                 <div className="flex items-start justify-between gap-3">
-                  <dt className="text-slate-500">Scope</dt>
-                  <dd className="text-right text-slate-300">{scope.trim() || 'Global'}</dd>
+                  <dt className="text-muted">Scope</dt>
+                  <dd className="text-right text-ink-soft">{scope.trim() || 'Global'}</dd>
                 </div>
                 <div className="flex items-start justify-between gap-3">
-                  <dt className="text-slate-500">Time period</dt>
-                  <dd className="text-right text-slate-300">{timePeriod}</dd>
+                  <dt className="text-muted">Time period</dt>
+                  <dd className="text-right text-ink-soft">{timePeriod}</dd>
                 </div>
                 <div className="flex items-start justify-between gap-3">
-                  <dt className="text-slate-500">Source types</dt>
-                  <dd className="max-w-[190px] text-right text-slate-300">{sourceTypes.length ? sourceTypes.join(', ') : 'Any credible source'}</dd>
+                  <dt className="text-muted">Source types</dt>
+                  <dd className="max-w-[190px] text-right text-ink-soft">{sourceTypes.length ? sourceTypes.join(', ') : 'Any credible source'}</dd>
                 </div>
               </dl>
 
@@ -312,23 +312,23 @@ export default function NewResearchPage() {
                 {!submitting && <ArrowRight className="h-4 w-4" aria-hidden />}
               </Button>
 
-              <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-slate-500">
+              <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-muted">
                 <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
                 The run uses the real APIs you configured. Each depth has hard limits on searches, sources and AI calls.
               </p>
             </div>
 
             <div className="card p-5">
-              <h2 className="text-sm font-semibold text-white">What happens next</h2>
+              <h2 className="text-sm font-semibold text-ink">What happens next</h2>
               <ol className="mt-4 space-y-2">
                 {STAGES.map((stage) => (
-                  <li key={stage.key} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-slate-400">
-                    <span className="mt-0.5 font-mono text-[10px] text-brand-300/80">{String(stage.index).padStart(2, '0')}</span>
+                  <li key={stage.key} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-muted">
+                    <span className="mt-0.5 font-mono text-[10px] text-brand-600/80">{String(stage.index).padStart(2, '0')}</span>
                     {stage.label}
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 border-t border-white/[0.06] pt-4 text-xs leading-relaxed text-slate-500">
+              <p className="mt-4 border-t border-line pt-4 text-xs leading-relaxed text-muted">
                 You can leave the page. The research keeps running on the server and you can return to it from your dashboard.
               </p>
             </div>

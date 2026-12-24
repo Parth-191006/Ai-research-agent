@@ -10,39 +10,35 @@ const POINTS = [
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex min-h-screen bg-canvas">
-      <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" aria-hidden />
-      <div className="relative z-10 flex min-h-screen w-full">
+    <div className="flex min-h-screen bg-paper">
+      <div className="flex min-h-screen w-full">
         <div className="flex flex-1 flex-col px-6 py-8 sm:px-10">
           <Logo to="/" />
           <div className="flex flex-1 items-center justify-center py-10">
             <div className="w-full max-w-md animate-fade-up">{children}</div>
           </div>
-          <p className="text-xs text-slate-600">© {new Date().getFullYear()} Vellum</p>
+          <p className="text-xs text-faint">© {new Date().getFullYear()} Vellum</p>
         </div>
 
-        <div className="relative hidden w-[46%] overflow-hidden border-l border-white/[0.06] bg-surface/40 lg:flex lg:flex-col lg:justify-between lg:p-12">
-          <div className="pointer-events-none absolute -right-24 top-1/4 h-[420px] w-[420px] rounded-full bg-brand-600/20 blur-[110px]" aria-hidden />
-          <div className="relative">
-            <p className="eyebrow">Autonomous research workspace</p>
-            <p className="mt-5 max-w-md font-serif text-[2.1rem] font-medium leading-[1.2] tracking-tight text-white">
+        <div className="relative hidden w-[46%] flex-col justify-between overflow-hidden bg-brand-700 p-12 text-paper lg:flex">
+          <div>
+            <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.2em] text-brand-200">Autonomous research workspace</p>
+            <p className="mt-6 max-w-md font-serif text-[2.5rem] font-normal leading-[1.12] tracking-[-0.015em] text-paper">
               Research you can check, not just read.
             </p>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-slate-400">
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-brand-100/85">
               Vellum plans, searches, reads, verifies and writes. Every step is logged, every claim is linked to a real source, and nothing is
               invented to fill space.
             </p>
           </div>
 
-          <ul className="relative space-y-5">
+          <ul className="divide-y divide-brand-500/40 border-y border-brand-500/40">
             {POINTS.map((point) => (
-              <li key={point.title} className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-400/25 bg-brand-500/10 text-brand-200">
-                  <point.icon className="h-[18px] w-[18px]" aria-hidden />
-                </span>
+              <li key={point.title} className="flex gap-4 py-5">
+                <point.icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-200" aria-hidden />
                 <div>
-                  <p className="text-sm font-medium text-slate-100">{point.title}</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-slate-500">{point.text}</p>
+                  <p className="font-serif text-[17px] font-medium text-paper">{point.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-brand-100/75">{point.text}</p>
                 </div>
               </li>
             ))}

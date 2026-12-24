@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -6,15 +6,13 @@ import {
   Check,
   Download,
   FileText,
+  Globe2,
+  Layers,
   ListChecks,
   Puzzle,
   Search,
   ShieldCheck,
-  Sparkles,
-  Activity,
   Zap,
-  Globe2,
-  Layers,
 } from 'lucide-react';
 import { Logo } from '../components/ui/Logo';
 import { Button, buttonClasses } from '../components/ui/Button';
@@ -23,12 +21,12 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { DEPTHS, EXAMPLE_QUERIES, STAGES } from '../utils/constants';
 import { cn } from '../utils/cn';
 
-function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
+function SectionHeading({ eyebrow, title, description, align = 'center' }: { eyebrow: string; title: string; description?: string; align?: 'center' | 'left' }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center')}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{title}</h2>
-      {description && <p className="mt-4 text-[15px] leading-relaxed text-slate-400">{description}</p>}
+      <h2 className="mt-3 font-serif text-[2rem] font-normal leading-[1.12] tracking-[-0.015em] text-ink sm:text-[2.5rem]">{title}</h2>
+      {description && <p className="mt-4 text-[15px] leading-relaxed text-muted">{description}</p>}
     </div>
   );
 }
@@ -38,27 +36,27 @@ function PreviewStage({ label, state }: { label: string; state: 'done' | 'curren
     <li className="flex items-center gap-2.5 text-[12.5px]">
       <span
         className={cn(
-          'flex h-5 w-5 items-center justify-center rounded-full border',
-          state === 'done' && 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
-          state === 'current' && 'border-brand-400/60 bg-brand-500/20 text-brand-100',
-          state === 'pending' && 'border-white/10 text-slate-600',
+          'flex h-4 w-4 items-center justify-center rounded-full border',
+          state === 'done' && 'border-brand-500/35 bg-brand-500/10 text-brand-600',
+          state === 'current' && 'border-brand-600 bg-brand-600 text-paper',
+          state === 'pending' && 'border-line-strong',
         )}
       >
-        {state === 'done' ? <Check className="h-3 w-3" aria-hidden /> : state === 'current' ? <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand-300" /> : null}
+        {state === 'done' ? <Check className="h-2.5 w-2.5" aria-hidden /> : state === 'current' ? <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-paper" /> : null}
       </span>
-      <span className={state === 'pending' ? 'text-slate-600' : state === 'current' ? 'font-medium text-white' : 'text-slate-400'}>{label}</span>
+      <span className={state === 'pending' ? 'text-faint' : state === 'current' ? 'font-medium text-ink' : 'text-muted'}>{label}</span>
     </li>
   );
 }
 
-function FeatureCard({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+function FeatureRow({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
-    <div className="card card-hover p-6">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-400/25 bg-gradient-to-br from-brand-500/20 to-electric/10 text-brand-200">
-        {icon}
+    <div className="flex gap-5 border-b border-line py-7">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-paper text-brand-600">{icon}</span>
+      <div>
+        <h3 className="font-serif text-[19px] font-medium leading-snug text-ink">{title}</h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">{children}</p>
       </div>
-      <h3 className="mt-4 text-[15px] font-semibold text-white">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-slate-400">{children}</p>
     </div>
   );
 }
@@ -117,7 +115,7 @@ const FEATURES = [
     text: 'When evidence is thin, the agent proposes new searches, reads the new sources and re-checks its claims. Depth presets cap queries, sources and AI calls.',
   },
   {
-    icon: Activity,
+    icon: Zap,
     title: 'Real-time research log',
     text: 'Watch every stage as it happens: searches, sources discovered, pages read, findings extracted, verification results and errors. No simulated progress bars.',
   },
@@ -172,16 +170,16 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-canvas text-slate-200">
+    <div className="min-h-screen bg-paper text-ink">
       {/* Header */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-canvas/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
+        <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <Logo to="/" />
-          <nav className="hidden items-center gap-8 text-sm text-slate-400 md:flex" aria-label="Main">
-            <a href="#how" className="transition hover:text-white">How it works</a>
-            <a href="#features" className="transition hover:text-white">Features</a>
-            <a href="#workflow" className="transition hover:text-white">Workflow</a>
-            <a href="#pricing" className="transition hover:text-white">Pricing</a>
+          <nav className="hidden items-center gap-8 text-[13.5px] text-muted md:flex" aria-label="Main">
+            <a href="#how" className="transition-colors hover:text-ink">How it works</a>
+            <a href="#features" className="transition-colors hover:text-ink">Features</a>
+            <a href="#workflow" className="transition-colors hover:text-ink">Workflow</a>
+            <a href="#pricing" className="transition-colors hover:text-ink">Pricing</a>
           </nav>
           <div className="flex items-center gap-2">
             {user ? (
@@ -203,31 +201,29 @@ export default function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden pt-16">
-        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden />
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-brand-600/20 blur-[120px]" aria-hidden />
-        <div className="pointer-events-none absolute right-[-10%] top-40 h-[360px] w-[360px] rounded-full bg-electric/10 blur-[100px]" aria-hidden />
+      <section className="relative overflow-hidden pt-[68px]">
+        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_left,black_10%,transparent_65%)]" aria-hidden />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-24">
-          <div className="animate-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-500/[0.08] px-3 py-1 text-xs font-medium text-brand-200">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              Autonomous research agent · live web evidence
-            </span>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:pb-32 lg:pt-24">
+          <div className="min-w-0 animate-fade-up">
+            <p className="flex items-center gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.2em] text-brand-600">
+              <span className="h-px w-8 bg-brand-500/50" aria-hidden />
+              Autonomous research · Live web evidence
+            </p>
 
-            <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
+            <h1 className="mt-7 font-serif text-[2.6rem] font-normal leading-[1.04] tracking-[-0.02em] text-ink sm:text-[4.1rem]">
               Ask a hard question.
               <br />
-              <span className="text-gradient">Get a cited report.</span>
+              <span className="italic text-brand-600">Get a cited report.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-slate-400">
+            <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-muted">
               Vellum plans the research, searches the web, reads the sources, checks the claims for conflicts and writes a structured report where every
               fact links to the page it came from.
             </p>
 
-            <form onSubmit={onSubmit} className="mt-8">
-              <div className="relative rounded-2xl border border-white/10 bg-surface/80 p-2 shadow-card transition focus-within:border-brand-400/50 focus-within:shadow-glow">
+            <form onSubmit={onSubmit} className="mt-9">
+              <div className="rounded-lg border border-line-strong bg-raised p-2 shadow-card transition focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/15">
                 <label htmlFor="hero-topic" className="sr-only">
                   Research topic or question
                 </label>
@@ -241,13 +237,13 @@ export default function LandingPage() {
                       startResearch();
                     }
                   }}
-                  rows={2}
+                  rows={3}
                   maxLength={2000}
                   placeholder="What do you want to research? e.g. Is a four-day work week good for productivity?"
-                  className="w-full resize-none bg-transparent px-3.5 pb-2 pt-3 text-[15px] leading-relaxed text-slate-100 placeholder:text-slate-500 focus:outline-none"
+                  className="w-full resize-none bg-transparent px-3 pb-2 pt-2.5 text-[15px] leading-relaxed text-ink placeholder:text-faint focus:outline-none"
                 />
-                <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-1 pt-1">
-                  <p className="pl-1.5 text-xs text-slate-500">Quick, Standard or Deep depth · you can refine the scope next</p>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-1.5 pb-1 pt-1">
+                  <p className="pl-1.5 text-xs text-muted">Quick, Standard or Deep depth · you can refine the scope next</p>
                   <Button type="submit" size="md" className="px-5">
                     Start research
                     <ArrowRight className="h-4 w-4" aria-hidden />
@@ -256,14 +252,14 @@ export default function LandingPage() {
               </div>
             </form>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-500">Try:</span>
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Try</span>
               {EXAMPLE_QUERIES.slice(0, 3).map((example) => (
                 <button
                   key={example}
                   type="button"
                   onClick={() => setTopic(example)}
-                  className="max-w-full truncate rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-left text-xs text-slate-400 transition hover:border-brand-400/30 hover:text-slate-100 sm:max-w-[260px]"
+                  className="max-w-full truncate rounded-md border border-line bg-transparent px-3 py-1 text-left text-xs text-muted transition hover:border-ink/30 hover:text-ink sm:max-w-[250px]"
                   title={example}
                 >
                   {example}
@@ -273,27 +269,22 @@ export default function LandingPage() {
           </div>
 
           {/* Product preview illustration */}
-          <div className="relative mx-auto w-full max-w-md animate-fade-up lg:max-w-none [animation-delay:120ms]">
-            <div className="absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-tr from-brand-600/25 via-electric/10 to-transparent blur-3xl" aria-hidden />
-            <div className="card relative overflow-hidden bg-surface/90 shadow-card">
-              <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5">
-                <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-                  <span className="h-2 w-2 animate-pulse-dot rounded-full bg-brand-400" aria-hidden />
+          <div className="relative mx-auto w-full min-w-0 max-w-lg animate-fade-up lg:max-w-none [animation-delay:120ms]">
+            <div className="card overflow-hidden rounded-xl bg-raised shadow-lift">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3.5">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+                  <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand-500" aria-hidden />
                   Research run
-                  <span className="text-slate-600">·</span>
-                  <span className="font-normal text-slate-500">Standard depth</span>
+                  <span className="text-faint">·</span>
+                  <span className="normal-case tracking-normal">Standard depth</span>
                 </div>
-                <div className="flex gap-1.5" aria-hidden>
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/15" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/15" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/15" />
-                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">Vellum / 01</span>
               </div>
 
-              <div className="grid gap-5 p-5 sm:grid-cols-[0.9fr_1.1fr]">
+              <div className="grid gap-6 p-5 sm:grid-cols-[0.85fr_1.15fr]">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Stages</p>
-                  <ul className="mt-3 space-y-2.5">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-faint">Stages</p>
+                  <ul className="mt-3.5 space-y-2.5">
                     <PreviewStage label="Research plan" state="done" />
                     <PreviewStage label="Web search" state="done" />
                     <PreviewStage label="Reading sources" state="done" />
@@ -304,57 +295,54 @@ export default function LandingPage() {
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-white/[0.06] bg-canvas/70 p-3.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Activity</p>
-                  <div className="mt-3 space-y-2.5 text-[11.5px] leading-relaxed">
-                    <p className="flex gap-2 text-slate-400"><Search className="mt-0.5 h-3 w-3 shrink-0 text-sky-300" aria-hidden />6 searches · 24 results</p>
-                    <p className="flex gap-2 text-slate-400"><FileText className="mt-0.5 h-3 w-3 shrink-0 text-sky-300" aria-hidden />6 sources read</p>
-                    <p className="flex gap-2 text-slate-400"><Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-violet-300" aria-hidden />Findings with quotes</p>
-                    <p className="flex gap-2 rounded-lg border border-emerald-400/15 bg-emerald-400/[0.05] px-2.5 py-2 text-emerald-100/90">
-                      <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-300" aria-hidden />
-                      Checked against independent sources
-                    </p>
-                    <p className="flex gap-2 text-slate-500"><Puzzle className="mt-0.5 h-3 w-3 shrink-0 text-amber-300" aria-hidden />Gaps found → follow-up queries</p>
+                <div className="rounded-lg border border-line bg-paper/70 p-3.5">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-faint">Activity</p>
+                  <div className="mt-3 space-y-0 text-[12px] leading-relaxed">
+                    <p className="flex items-center gap-2 border-b border-line/70 py-2 text-ink-soft"><Search className="h-3 w-3 shrink-0 text-sky-500" aria-hidden />6 searches · 24 results</p>
+                    <p className="flex items-center gap-2 border-b border-line/70 py-2 text-ink-soft"><FileText className="h-3 w-3 shrink-0 text-sky-500" aria-hidden />6 sources read</p>
+                    <p className="flex items-center gap-2 border-b border-line/70 py-2 text-ink-soft"><Layers className="h-3 w-3 shrink-0 text-brand-600" aria-hidden />Findings with quotes</p>
+                    <p className="flex items-center gap-2 border-b border-line/70 py-2 text-brand-700"><ShieldCheck className="h-3 w-3 shrink-0" aria-hidden />Checked against independent sources</p>
+                    <p className="flex items-center gap-2 py-2 text-muted"><Puzzle className="h-3 w-3 shrink-0 text-amber-500" aria-hidden />Gaps found → follow-up queries</p>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-white/[0.06] px-5 py-3 text-[11px] text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line px-5 py-3 font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
                 <span>Sources discovered</span>
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-slate-400">24</span>
-                  <span className="text-slate-700">·</span>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="text-ink-soft">24</span>
+                  <span>·</span>
                   <span>Analysed</span>
-                  <span className="font-mono text-slate-400">6</span>
-                  <span className="text-slate-700">·</span>
+                  <span className="text-ink-soft">6</span>
+                  <span>·</span>
                   <span>Findings</span>
-                  <span className="font-mono text-slate-400">21</span>
+                  <span className="text-ink-soft">21</span>
                 </div>
               </div>
             </div>
 
-            <div className="card absolute -bottom-10 -left-3 hidden w-60 -rotate-3 bg-raised/95 p-4 shadow-2xl sm:block lg:-left-10">
-              <p className="eyebrow text-[9.5px]">Report preview</p>
-              <p className="mt-2 font-serif text-[15px] font-semibold text-white">1. Executive Summary</p>
-              <div className="mt-2.5 space-y-1.5" aria-hidden>
-                <div className="h-1.5 w-full rounded-full bg-white/10" />
-                <div className="h-1.5 w-11/12 rounded-full bg-white/10" />
-                <div className="h-1.5 w-4/5 rounded-full bg-white/[0.07]" />
+            <div className="card absolute -bottom-12 -left-4 hidden w-64 -rotate-2 bg-raised p-4 shadow-lift sm:block lg:-left-10">
+              <p className="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-brand-600">Report preview</p>
+              <p className="mt-2 font-serif text-[17px] font-medium text-ink">1. Executive Summary</p>
+              <div className="mt-3 space-y-1.5" aria-hidden>
+                <div className="h-1 w-full rounded-full bg-ink/10" />
+                <div className="h-1 w-11/12 rounded-full bg-ink/10" />
+                <div className="h-1 w-4/5 rounded-full bg-ink/[0.07]" />
               </div>
-              <p className="mt-3 text-[11px] text-slate-400">
+              <p className="mt-3 text-[11px] text-muted">
                 Every claim carries a citation
                 <span className="cite-chip mx-1">1</span>
                 <span className="cite-chip">2</span>
               </p>
             </div>
 
-            <p className="mt-14 text-center text-[11px] text-slate-600 sm:mt-16">Illustration of the Vellum workspace, not a live run.</p>
+            <p className="mt-16 text-center text-[11px] text-faint sm:mt-16">Illustration of the Vellum workspace, not a live run.</p>
           </div>
         </div>
       </section>
 
       {/* Stats strip */}
-      <section className="border-y border-white/[0.06] bg-surface/40">
+      <section className="border-y border-line bg-card">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 sm:px-8 lg:grid-cols-4">
           {[
             { icon: Layers, value: '11', label: 'research stages, from question to cited report' },
@@ -362,11 +350,11 @@ export default function LandingPage() {
             { icon: Globe2, value: '2', label: 'search providers supported: Tavily and Exa' },
             { icon: Zap, value: '0', label: 'simulated steps: every event comes from the backend' },
           ].map((stat) => (
-            <div key={stat.label} className="flex items-start gap-3 px-2 py-7 sm:px-6">
-              <stat.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden />
+            <div key={stat.label} className="flex items-start gap-4 px-1 py-8 sm:px-6">
+              <stat.icon className="mt-1.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
               <div>
-                <p className="text-2xl font-semibold tracking-tight text-white">{stat.value}</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">{stat.label}</p>
+                <p className="font-serif text-[2.2rem] font-normal leading-none tracking-tight text-ink">{stat.value}</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted">{stat.label}</p>
               </div>
             </div>
           ))}
@@ -374,41 +362,41 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="relative mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8">
+      <section id="how" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-24 sm:px-8">
         <SectionHeading
+          align="left"
           eyebrow="How it works"
           title="From question to defensible report"
           description="Vellum is not a chat window with a search button. It runs a fixed research workflow with separate agents and hard limits on cost."
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
           {HOW_IT_WORKS.map((step) => (
-            <div key={step.step} className="card card-hover relative p-6">
+            <div key={step.step} className="border-t-2 border-ink pt-5">
               <div className="flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-400/25 bg-brand-500/10 text-brand-200">
-                  <step.icon className="h-[18px] w-[18px]" aria-hidden />
-                </div>
-                <span className="font-mono text-xs text-slate-600">{step.step}</span>
+                <span className="font-mono text-[11px] tracking-[0.12em] text-brand-600">{step.step}</span>
+                <step.icon className="h-[18px] w-[18px] text-brand-600/80" aria-hidden />
               </div>
-              <h3 className="mt-5 text-[15px] font-semibold text-white">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">{step.text}</p>
+              <h3 className="mt-4 font-serif text-[21px] font-medium leading-snug text-ink">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Features */}
-      <section id="features" className="relative scroll-mt-20 border-y border-white/[0.06] bg-surface/30 py-24">
+      <section id="features" className="scroll-mt-20 border-y border-line bg-card py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
+            align="left"
             eyebrow="Inside the agent"
             title="Built for evidence, not vibes"
             description="Every stage saves its intermediate results. If a source fails or a search errors, the run logs it and continues where it can."
           />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-14 md:grid-cols-2">
             {FEATURES.map((feature) => (
-              <FeatureCard key={feature.title} icon={<feature.icon className="h-[18px] w-[18px]" aria-hidden />} title={feature.title}>
+              <FeatureRow key={feature.title} icon={<feature.icon className="h-[18px] w-[18px]" aria-hidden />} title={feature.title}>
                 {feature.text}
-              </FeatureCard>
+              </FeatureRow>
             ))}
           </div>
         </div>
@@ -419,38 +407,32 @@ export default function LandingPage() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div className="lg:sticky lg:top-24">
             <p className="eyebrow">Research workflow</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Watch the work happen</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-slate-400">
+            <h2 className="mt-3 font-serif text-[2rem] font-normal leading-[1.12] tracking-[-0.015em] text-ink sm:text-[2.5rem]">Watch the work happen</h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-muted">
               When a run starts, the workspace shows the current stage, the number of sources discovered and analysed, the live activity log and any
               errors. The progress you see is driven by events from the research engine — not a timer.
             </p>
-            <div className="mt-6 space-y-3">
+            <div className="mt-7 space-y-2.5">
               {DEPTHS.map((depth) => (
-                <div key={depth.value} className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3">
-                  <span className="mt-0.5 rounded-md border border-brand-400/25 bg-brand-500/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-200">
-                    {depth.label}
-                  </span>
-                  <div>
-                    <p className="text-sm text-slate-200">{depth.tagline}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{depth.details.join(' · ')}</p>
-                  </div>
+                <div key={depth.value} className="rounded-lg border border-line bg-card px-4 py-3.5">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-brand-600">{depth.label}</span>
+                  <p className="mt-1 font-serif text-[16px] font-medium text-ink">{depth.tagline}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted">{depth.details.join(' · ')}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <ol className="relative space-y-2 rounded-3xl border border-white/[0.07] bg-surface/60 p-4 sm:p-6">
+          <ol className="rounded-xl border border-line bg-card px-3 py-2 shadow-card sm:px-5 sm:py-3">
             {STAGES.map((stage, i) => (
-              <li key={stage.key} className="flex items-start gap-4 rounded-2xl px-3 py-3.5 transition hover:bg-white/[0.03] sm:px-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] font-mono text-xs text-brand-200">
-                  {String(stage.index).padStart(2, '0')}
-                </span>
+              <li key={stage.key} className={cn('flex items-start gap-5 py-4', i !== STAGES.length - 1 && 'border-b border-line/80')}>
+                <span className="mt-1 w-6 shrink-0 font-mono text-[11px] tracking-[0.08em] text-brand-600">{String(stage.index).padStart(2, '0')}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-slate-100">{stage.label}</p>
-                  <p className="mt-0.5 text-[13px] leading-relaxed text-slate-500">{stage.description}</p>
+                  <p className="font-serif text-[18px] font-medium leading-snug text-ink">{stage.label}</p>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{stage.description}</p>
                 </div>
                 {i === STAGES.length - 1 && (
-                  <span className="mt-1 hidden items-center gap-1 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 text-[10.5px] font-medium text-emerald-300 sm:inline-flex">
+                  <span className="mt-1 hidden items-center gap-1.5 rounded-md border border-brand-500/25 bg-brand-500/[0.08] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-brand-700 sm:inline-flex">
                     <BookOpen className="h-3 w-3" aria-hidden /> Report
                   </span>
                 )}
@@ -461,7 +443,7 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="scroll-mt-20 border-t border-white/[0.06] bg-surface/30 py-24">
+      <section id="pricing" className="scroll-mt-20 border-t border-line bg-card py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
             eyebrow="Pricing"
@@ -473,27 +455,25 @@ export default function LandingPage() {
               <div
                 key={plan.name}
                 className={cn(
-                  'relative flex flex-col rounded-3xl border p-7',
-                  plan.highlight
-                    ? 'border-brand-400/40 bg-gradient-to-b from-brand-500/[0.12] to-surface shadow-glow'
-                    : 'border-white/[0.07] bg-surface/70',
+                  'relative flex flex-col rounded-xl border p-7',
+                  plan.highlight ? 'border-ink bg-raised shadow-lift' : 'border-line bg-paper/40',
                 )}
               >
                 {plan.highlight && (
-                  <span className="absolute right-6 top-6 rounded-full border border-brand-400/40 bg-brand-500/20 px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-brand-100">
+                  <span className="absolute right-6 top-6 rounded-md bg-ink px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.12em] text-paper">
                     Most popular
                   </span>
                 )}
-                <p className="text-sm font-medium text-slate-300">{plan.name}</p>
+                <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-brand-600">{plan.name}</p>
                 <div className="mt-4 flex items-baseline gap-2">
-                  <span className="text-4xl font-semibold tracking-tight text-white">{plan.price}</span>
-                  <span className="text-sm text-slate-500">{plan.period}</span>
+                  <span className="font-serif text-[3rem] font-normal leading-none tracking-tight text-ink">{plan.price}</span>
+                  <span className="text-sm text-muted">{plan.period}</span>
                 </div>
-                <p className="mt-2 text-sm text-slate-400">{plan.blurb}</p>
-                <ul className="mt-6 flex-1 space-y-3">
+                <p className="mt-3 text-sm text-muted">{plan.blurb}</p>
+                <ul className="mt-6 flex-1 space-y-3 border-t border-line pt-6">
                   {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-300">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden />
+                    <li key={feature} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden />
                       {feature}
                     </li>
                   ))}
@@ -507,70 +487,68 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-slate-600">Placeholder pricing for demonstration. No payment provider is connected.</p>
+          <p className="mt-6 text-center text-xs text-faint">Placeholder pricing for demonstration. No payment provider is connected.</p>
         </div>
       </section>
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-brand-600/25 via-surface to-electric/10 px-6 py-14 text-center sm:px-12">
-          <div className="pointer-events-none absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden />
-          <div className="relative">
-            <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Have a question that deserves a real answer?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-slate-300">
-              Give Vellum a topic. Get a plan, a trail of real sources and a report you can check line by line.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link to={user ? '/app/new' : '/register'} className={buttonClasses('primary', 'lg', 'px-7')}>
-                Start research <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <a href="#workflow" className={buttonClasses('secondary', 'lg')}>
-                See the workflow
-              </a>
-            </div>
+        <div className="rounded-xl bg-brand-700 px-6 py-16 text-center sm:px-12">
+          <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.2em] text-brand-200">Vellum Research</p>
+          <h2 className="mx-auto mt-4 max-w-2xl font-serif text-[2.2rem] font-normal leading-[1.1] tracking-[-0.015em] text-paper sm:text-[2.8rem]">
+            Have a question that deserves a <span className="italic">real answer?</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-brand-100/85">
+            Give Vellum a topic. Get a plan, a trail of real sources and a report you can check line by line.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Link to={user ? '/app/new' : '/register'} className={buttonClasses('secondary', 'lg', 'border-transparent bg-paper px-7 text-ink hover:border-transparent hover:bg-white')}>
+              Start research <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <a href="#workflow" className={buttonClasses('secondary', 'lg', 'border-brand-500/60 bg-transparent text-paper hover:border-paper hover:bg-transparent')}>
+              See the workflow
+            </a>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.06] bg-surface/40">
+      <footer className="border-t border-line bg-card">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo to="/" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               An autonomous research agent that shows its work: every search, every source, every claim it could not verify.
             </p>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Product</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-500">
-              <li><a href="#how" className="transition hover:text-slate-200">How it works</a></li>
-              <li><a href="#features" className="transition hover:text-slate-200">Features</a></li>
-              <li><a href="#workflow" className="transition hover:text-slate-200">Workflow</a></li>
-              <li><a href="#pricing" className="transition hover:text-slate-200">Pricing</a></li>
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-faint">Product</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              <li><a href="#how" className="transition hover:text-ink">How it works</a></li>
+              <li><a href="#features" className="transition hover:text-ink">Features</a></li>
+              <li><a href="#workflow" className="transition hover:text-ink">Workflow</a></li>
+              <li><a href="#pricing" className="transition hover:text-ink">Pricing</a></li>
             </ul>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Workspace</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-500">
-              <li><Link to="/app" className="transition hover:text-slate-200">Dashboard</Link></li>
-              <li><Link to="/app/new" className="transition hover:text-slate-200">New research</Link></li>
-              <li><Link to="/app/saved" className="transition hover:text-slate-200">Saved reports</Link></li>
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-faint">Workspace</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              <li><Link to="/app" className="transition hover:text-ink">Dashboard</Link></li>
+              <li><Link to="/app/new" className="transition hover:text-ink">New research</Link></li>
+              <li><Link to="/app/saved" className="transition hover:text-ink">Saved reports</Link></li>
             </ul>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Account</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-500">
-              <li><Link to="/login" className="transition hover:text-slate-200">Sign in</Link></li>
-              <li><Link to="/register" className="transition hover:text-slate-200">Create account</Link></li>
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-faint">Account</p>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              <li><Link to="/login" className="transition hover:text-ink">Sign in</Link></li>
+              <li><Link to="/register" className="transition hover:text-ink">Create account</Link></li>
               <li className="inline-flex items-center gap-1.5"><Download className="h-3.5 w-3.5" aria-hidden /> Markdown &amp; PDF export</li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/[0.06]">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-slate-600 sm:flex-row sm:px-8">
+        <div className="border-t border-line">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-faint sm:flex-row sm:px-8">
             <p>© {new Date().getFullYear()} Vellum. Research that can be checked.</p>
             <p>Reports are AI-generated from web sources. Verify important facts before you rely on them.</p>
           </div>

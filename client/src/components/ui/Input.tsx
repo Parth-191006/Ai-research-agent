@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 export const inputClass =
-  'w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-brand-400/60 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/10 disabled:opacity-60';
+  'w-full rounded-md border border-line-strong bg-raised px-3.5 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15 disabled:opacity-60';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input(
   { className, ...rest },
@@ -22,10 +22,10 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <div className="relative w-full">
-      <select className={cn(inputClass, 'appearance-none cursor-pointer pr-10 [&>option]:bg-surface [&>option]:text-slate-100', className)} {...rest}>
+      <select className={cn(inputClass, 'appearance-none cursor-pointer pr-10 [&>option]:bg-raised [&>option]:text-ink', className)} {...rest}>
         {children}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden />
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" aria-hidden />
     </div>
   );
 }
@@ -46,13 +46,13 @@ export function Field({
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={htmlFor} className="text-sm font-medium text-slate-200">
+        <label htmlFor={htmlFor} className="text-[13px] font-medium text-ink">
           {label}
         </label>
-        {optional && <span className="text-[11px] uppercase tracking-wider text-slate-500">Optional</span>}
+        {optional && <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">Optional</span>}
       </div>
       {children}
-      {hint && <p className="text-xs leading-relaxed text-slate-500">{hint}</p>}
+      {hint && <p className="text-xs leading-relaxed text-muted">{hint}</p>}
     </div>
   );
 }
