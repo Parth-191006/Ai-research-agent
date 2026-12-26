@@ -82,7 +82,8 @@ export default function NewResearchPage() {
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
         <div className="max-w-2xl">
-          <h1 className="font-serif text-[2.2rem] font-normal leading-[1.1] tracking-[-0.015em] text-ink sm:text-[2.6rem]">Configure your research</h1>
+          <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.2em] text-brand-600">New research / Brief</p>
+          <h1 className="mt-3 font-display text-[2.3rem] font-semibold leading-[1.03] tracking-[-0.02em] text-ink sm:text-[2.9rem]">Configure your research</h1>
           <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
             Only the research question is required. Everything else shapes how deep and how focused the agent goes.
           </p>
@@ -91,7 +92,7 @@ export default function NewResearchPage() {
         <form onSubmit={onSubmit} className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
           <div className="space-y-5">
             {error && (
-              <div role="alert" className="rounded-xl border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm leading-relaxed text-rose-500">
+              <div role="alert" className="rounded-[3px] border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm leading-relaxed text-rose-500">
                 <p>{error.message}</p>
                 {error.code === 'CONFIGURATION_ERROR' && (
                   <p className="mt-1 text-xs text-rose-500/80">
@@ -109,8 +110,8 @@ export default function NewResearchPage() {
 
             <section className="card space-y-6 p-5 sm:p-7">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-500/25 bg-brand-500/[0.08] font-mono text-[11px] font-medium text-brand-600">1</span>
-                <h2 className="font-serif text-[19px] font-medium text-ink">The question</h2>
+                <span className="flex h-7 w-7 items-center justify-center bg-ink font-mono text-[11px] font-medium text-paper">1</span>
+                <h2 className="font-display text-[20px] font-semibold text-ink">The question</h2>
               </div>
 
               <Field label="Research topic or question" htmlFor="research-question" hint={`${question.length}/2000 characters · Be specific. A clear question produces better searches and a sharper report.`}>
@@ -150,8 +151,8 @@ export default function NewResearchPage() {
 
             <section className="card space-y-6 p-5 sm:p-7">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-500/25 bg-brand-500/[0.08] font-mono text-[11px] font-medium text-brand-600">2</span>
-                <h2 className="font-serif text-[19px] font-medium text-ink">Depth</h2>
+                <span className="flex h-7 w-7 items-center justify-center bg-ink font-mono text-[11px] font-medium text-paper">2</span>
+                <h2 className="font-display text-[20px] font-semibold text-ink">Depth</h2>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Research depth">
@@ -165,14 +166,14 @@ export default function NewResearchPage() {
                       aria-checked={active}
                       onClick={() => setDepth(option.value)}
                       className={cn(
-                        'rounded-lg border p-4 text-left transition',
+                        'rounded-[3px] border p-4 text-left transition',
                         active
-                          ? 'border-brand-600 bg-raised shadow-card ring-1 ring-brand-600/15'
-                          : 'border-line bg-card hover:border-line-strong',
+                          ? 'border-ink bg-raised shadow-[4px_4px_0_0_#14130F]'
+                          : 'border-ink/15 bg-card hover:border-ink/50 hover:bg-raised',
                       )}
                     >
                       <div className="flex items-center justify-between">
-                        <span className={cn('text-sm font-semibold', active ? 'text-ink' : 'text-ink-soft')}>{option.label}</span>
+                        <span className={cn('font-display text-[17px] font-semibold', active ? 'text-ink' : 'text-ink-soft')}>{option.label}</span>
                         <span
                           className={cn(
                             'flex h-4 w-4 items-center justify-center rounded-full border',
@@ -199,8 +200,8 @@ export default function NewResearchPage() {
 
             <section className="card space-y-6 p-5 sm:p-7">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-500/25 bg-brand-500/[0.08] font-mono text-[11px] font-medium text-brand-600">3</span>
-                <h2 className="font-serif text-[19px] font-medium text-ink">Scope and sources</h2>
+                <span className="flex h-7 w-7 items-center justify-center bg-ink font-mono text-[11px] font-medium text-paper">3</span>
+                <h2 className="font-display text-[20px] font-semibold text-ink">Scope and sources</h2>
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
@@ -275,10 +276,11 @@ export default function NewResearchPage() {
 
           {/* Summary column */}
           <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
-            <div className="card p-5">
+            <div className="card relative overflow-hidden p-5">
+              <div className="absolute inset-x-0 top-0 h-[3px] bg-brand-500" aria-hidden />
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="h-4 w-4 text-brand-600" aria-hidden />
-                <h2 className="text-sm font-semibold text-ink">Run summary</h2>
+                <h2 className="font-display text-[19px] font-semibold text-ink">Run summary</h2>
               </div>
               <dl className="mt-4 space-y-3 text-sm">
                 <div className="flex items-start justify-between gap-3">
@@ -319,7 +321,7 @@ export default function NewResearchPage() {
             </div>
 
             <div className="card p-5">
-              <h2 className="text-sm font-semibold text-ink">What happens next</h2>
+              <h2 className="font-display text-[19px] font-semibold text-ink">What happens next</h2>
               <ol className="mt-4 space-y-2">
                 {STAGES.map((stage) => (
                   <li key={stage.key} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-muted">

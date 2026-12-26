@@ -27,7 +27,7 @@ export function FindingCard({ finding }: { finding: FindingRow }) {
       {finding.detail && <p className="mt-1.5 text-sm leading-relaxed text-muted">{finding.detail}</p>}
 
       {finding.quote && (
-        <blockquote className="mt-3 flex gap-2.5 rounded-xl border border-line bg-ink/[0.03] px-3.5 py-2.5 text-[13px] italic leading-relaxed text-muted">
+        <blockquote className="mt-3 flex gap-2.5 rounded-[3px] border border-line bg-ink/[0.03] px-3.5 py-2.5 text-[13px] italic leading-relaxed text-muted">
           <Quote className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600/70" aria-hidden />
           <span>{finding.quote}</span>
         </blockquote>

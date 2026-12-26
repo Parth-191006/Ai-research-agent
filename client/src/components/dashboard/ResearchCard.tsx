@@ -37,7 +37,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
       <div className="flex items-start gap-4">
         <div
           className={cn(
-            'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
+            'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] border',
             active && 'border-brand-500/25 bg-brand-500/[0.08] text-brand-600',
             completed && 'border-emerald-500/25 bg-emerald-500/10 text-emerald-600',
             failed && 'border-rose-500/25 bg-rose-500/10 text-rose-500',
@@ -52,7 +52,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="min-w-0 flex-1 truncate font-serif text-[18px] font-medium text-ink">
+            <h3 className="min-w-0 flex-1 truncate font-display text-[19px] font-semibold text-ink">
               {item.title}
             </h3>
             <StatusBadge status={item.status} />
@@ -85,7 +85,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               title={item.isSaved ? 'Remove from saved' : 'Save report'}
               aria-label={item.isSaved ? 'Remove from saved' : 'Save report'}
               className={cn(
-                'rounded-lg p-2 transition hover:bg-ink/[0.06]',
+                'rounded-[3px] p-2 transition hover:bg-ink/[0.06]',
                 item.isSaved ? 'text-brand-600' : 'text-muted hover:text-ink-soft',
               )}
             >
@@ -101,7 +101,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               }}
               title="Open report"
               aria-label="Open report"
-              className="rounded-lg p-2 text-muted transition hover:bg-ink/[0.06] hover:text-brand-600"
+              className="rounded-[3px] p-2 text-muted transition hover:bg-ink/[0.06] hover:text-brand-600"
             >
               <FileText className="h-4 w-4" aria-hidden />
             </button>
@@ -114,7 +114,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
             }}
             title="Rename"
             aria-label="Rename project"
-            className="rounded-lg p-2 text-muted transition hover:bg-ink/[0.06] hover:text-ink-soft"
+            className="rounded-[3px] p-2 text-muted transition hover:bg-ink/[0.06] hover:text-ink-soft"
           >
             <Pencil className="h-4 w-4" aria-hidden />
           </button>
@@ -126,7 +126,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
             }}
             title="Delete"
             aria-label="Delete project"
-            className="rounded-lg p-2 text-muted transition hover:bg-rose-500/10 hover:text-rose-500"
+            className="rounded-[3px] p-2 text-muted transition hover:bg-rose-500/10 hover:text-rose-500"
           >
             <Trash2 className="h-4 w-4" aria-hidden />
           </button>

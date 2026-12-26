@@ -42,7 +42,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((item) => (
           <div
             key={item.id}
-            className="pointer-events-auto flex animate-fade-up items-start gap-3 rounded-xl border border-line-strong bg-raised/95 px-4 py-3 text-sm text-ink shadow-lift backdrop-blur"
+            className="pointer-events-auto flex animate-fade-up items-start gap-3 rounded-[3px] border border-line-strong bg-raised/95 px-4 py-3 text-sm text-ink shadow-lift backdrop-blur"
           >
             {item.kind === 'success' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />}
             {item.kind === 'error' && <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />}

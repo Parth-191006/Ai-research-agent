@@ -62,7 +62,7 @@ export function ActivityFeed({ activities, running }: { activities: Activity[]; 
   return (
     <div
       ref={scrollRef}
-      className="max-h-[600px] min-h-[320px] overflow-y-auto rounded-xl border border-line bg-raised p-2"
+      className="max-h-[600px] min-h-[320px] overflow-y-auto rounded-[3px] border border-line bg-raised p-2"
       aria-live="polite"
     >
       {activities.length === 0 && (
@@ -84,7 +84,7 @@ export function ActivityFeed({ activities, running }: { activities: Activity[]; 
           if (activity.type === 'STAGE') {
             return (
               <li key={activity.id} className="flex items-center gap-3 px-3 pb-1 pt-4 first:pt-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-md border border-brand-500/25 bg-brand-500/[0.08] text-brand-600">
+                <span className="flex h-5 w-5 items-center justify-center rounded-[2px] border border-brand-500/25 bg-brand-500/[0.08] text-brand-600">
                   <Flag className="h-3 w-3" aria-hidden />
                 </span>
                 <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-soft">{activity.message}</p>
@@ -97,13 +97,13 @@ export function ActivityFeed({ activities, running }: { activities: Activity[]; 
             <li
               key={activity.id}
               className={cn(
-                'flex items-start gap-3 rounded-xl px-3 py-2.5',
+                'flex items-start gap-3 rounded-[3px] px-3 py-2.5',
                 i === activities.length - 1 && running && 'animate-fade-in',
                 activity.type === 'WARNING' && 'bg-amber-400/[0.04]',
                 activity.type === 'ERROR' && 'bg-rose-500/[0.05]',
               )}
             >
-              <span className={cn('mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border', TONES[activity.type] ?? TONES.INFO)}>
+              <span className={cn('mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border', TONES[activity.type] ?? TONES.INFO)}>
                 <Icon className="h-3.5 w-3.5" aria-hidden />
               </span>
               <p

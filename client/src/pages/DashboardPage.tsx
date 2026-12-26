@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   FileSearch,
   Layers,
-  Loader2,
   Plus,
   Search,
   Sparkles,
@@ -165,10 +164,10 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
   };
 
   const statCards = [
-    { label: 'Research projects', value: overview?.total ?? 0, icon: Layers },
-    { label: 'Completed reports', value: overview?.completed ?? 0, icon: CheckCircle2 },
-    { label: 'Sources discovered', value: overview?.sources ?? 0, icon: FileSearch },
-    { label: 'Findings extracted', value: overview?.findings ?? 0, icon: Sparkles },
+    { label: 'Research projects', value: overview?.total ?? 0, icon: Layers, tone: 'border-ink/15 bg-paper text-brand-600', bar: 'bg-brand-500' },
+    { label: 'Completed reports', value: overview?.completed ?? 0, icon: CheckCircle2, tone: 'border-ink/15 bg-paper text-emerald-600', bar: 'bg-emerald-500' },
+    { label: 'Sources discovered', value: overview?.sources ?? 0, icon: FileSearch, tone: 'border-ink/15 bg-paper text-sky-500', bar: 'bg-sky-400' },
+    { label: 'Findings extracted', value: overview?.findings ?? 0, icon: Sparkles, tone: 'border-ink/15 bg-paper text-amber-500', bar: 'bg-amber-400' },
   ];
 
   return (
@@ -176,8 +175,8 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
       <header className="border-b border-line bg-paper/50">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <div>
-            <p className="text-xs text-muted">Workspace</p>
-            <h1 className="font-serif text-[1.45rem] font-medium leading-tight tracking-[-0.01em] text-ink">{savedOnly ? 'Saved reports' : 'Research workspace'}</h1>
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-brand-600">Index / Workspace</p>
+            <h1 className="mt-1 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{savedOnly ? 'Saved reports' : 'Research workspace'}</h1>
           </div>
           <Link to="/app/new" className={buttonClasses('primary', 'md')}>
             <Plus className="h-4 w-4" aria-hidden /> New research
@@ -187,14 +186,17 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
         {!savedOnly && (
-          <section className="rounded-xl border border-line bg-card p-6 shadow-card sm:p-8">
-            <div>
-              <p className="eyebrow">New research</p>
-              <h2 className="mt-2 font-serif text-[1.8rem] font-normal leading-tight tracking-[-0.01em] text-ink sm:text-[2.1rem]">What should the agent investigate?</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+          <section className="panel-dark relative overflow-hidden border border-ink p-6 text-paper shadow-[6px_6px_0_0_rgba(20,19,15,0.16)] sm:p-8">
+            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.12]" aria-hidden />
+            <div className="relative">
+              <p className="flex items-center gap-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.2em] text-brand-300">
+                <span className="h-2 w-2 bg-brand-500" aria-hidden /> New research
+              </p>
+              <h2 className="mt-3 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.02em] text-paper sm:text-[2.5rem]">What should the agent investigate?</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/65">
                 Enter a question or topic. Next, choose the depth, scope and preferred sources — or keep the defaults and start right away.
               </p>
-              <div className="mt-6 rounded-lg border border-line-strong bg-raised p-2 transition focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/15">
+              <div className="mt-6 border border-ink bg-card p-2">
                 <label htmlFor="quick-topic" className="sr-only">
                   Research topic or question
                 </label>
@@ -213,7 +215,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
                   placeholder="e.g. How have heat pump subsidies changed adoption rates in Europe?"
                   className="w-full resize-none bg-transparent px-3.5 pb-2 pt-3 text-[15px] leading-relaxed text-ink placeholder:text-muted focus:outline-none"
                 />
-                <div className="flex items-center justify-end px-1.5 pb-1">
+                <div className="flex items-center justify-end border-t border-ink/10 px-1.5 pb-1 pt-2">
                   <Button onClick={startQuick} size="md">
                     Configure research <ArrowRight className="h-4 w-4" aria-hidden />
                   </Button>
@@ -226,11 +228,11 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
         {savedOnly && (
           <section className="card flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-500/25 bg-brand-500/10 text-brand-600">
+              <span className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-brand-500/25 bg-brand-500/10 text-brand-600">
                 <Bookmark className="h-[18px] w-[18px]" aria-hidden />
               </span>
               <div>
-                <h2 className="font-serif text-[1.4rem] font-medium text-ink">Reports you marked as important</h2>
+                <h2 className="font-display text-[1.5rem] font-semibold text-ink">Reports you marked as important</h2>
                 <p className="mt-1 text-sm leading-relaxed text-muted">
                   {overview ? `${overview.saved} saved report${overview.saved === 1 ? '' : 's'}.` : 'Loading…'} Save a report from the viewer to find it here.
                 </p>
@@ -244,12 +246,15 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
 
         <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {statCards.map((card) => (
-            <div key={card.label} className="card p-4 sm:p-5">
-              <div className="flex items-center justify-between">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{card.label}</p>
-                <card.icon className="h-4 w-4 text-brand-600/80" aria-hidden />
+            <div key={card.label} className="card card-hover relative overflow-hidden p-4 sm:p-5">
+              <div className={cn('absolute inset-x-0 top-0 h-[3px]', card.bar)} aria-hidden />
+              <div className="flex items-start justify-between gap-3">
+                <p className="pt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{card.label}</p>
+                <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center border', card.tone)}>
+                  <card.icon className="h-4 w-4" aria-hidden />
+                </span>
               </div>
-              <p className="mt-2 font-serif text-[2.1rem] font-normal leading-none tracking-tight text-ink">{formatNumber(card.value)}</p>
+              <p className="mt-1 font-display text-[2.2rem] font-semibold leading-none tracking-tight text-ink">{formatNumber(card.value)}</p>
             </div>
           ))}
         </section>
@@ -257,7 +262,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
         <section className="mt-10">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="font-serif text-[1.8rem] font-normal leading-tight tracking-[-0.01em] text-ink">{savedOnly ? 'Saved reports' : 'Research history'}</h2>
+              <h2 className="font-display text-[2rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{savedOnly ? 'Saved reports' : 'Research history'}</h2>
               <p className="mt-0.5 text-sm text-muted">
                 {loading && items.length === 0 ? 'Loading…' : `${visible.length} project${visible.length === 1 ? '' : 's'}`}
               </p>
@@ -277,21 +282,21 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
                   <button
                     type="button"
                     onClick={() => setSearch('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:text-ink-soft"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-[2px] p-1 text-muted hover:text-ink-soft"
                     aria-label="Clear search"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 )}
               </div>
-              <div className="flex gap-1 rounded-lg border border-line bg-card p-1">
+              <div className="flex gap-1 rounded-[3px] border border-ink/15 bg-card p-1">
                 {FILTERS.map((filter) => (
                   <button
                     key={filter.value}
                     type="button"
                     onClick={() => setStatusFilter(filter.value)}
                     className={cn(
-                      'rounded-lg px-3 py-1.5 text-xs font-medium transition',
+                      'rounded-[3px] px-3 py-1.5 text-xs font-medium transition',
                       statusFilter === filter.value ? 'bg-ink text-paper' : 'text-muted hover:text-ink',
                     )}
                   >
@@ -303,7 +308,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
           </div>
 
           {error && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/25 bg-rose-500/[0.07] px-4 py-3 text-sm text-rose-500">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-rose-500/25 bg-rose-500/[0.07] px-4 py-3 text-sm text-rose-500">
               <span>{error}</span>
               <Button variant="secondary" size="sm" onClick={() => void load()}>
                 Try again
@@ -316,7 +321,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
               <>
                 {[0, 1, 2].map((n) => (
                   <div key={n} className="card flex animate-pulse items-start gap-4 p-5">
-                    <div className="h-10 w-10 rounded-xl bg-ink/[0.045]" />
+                    <div className="h-10 w-10 rounded-[3px] bg-ink/[0.045]" />
                     <div className="flex-1 space-y-2.5">
                       <div className="h-3.5 w-1/3 rounded-full bg-ink/[0.06]" />
                       <div className="h-3 w-3/4 rounded-full bg-ink/[0.045]" />
@@ -329,10 +334,10 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
 
             {!loading && visible.length === 0 && !error && (
               <div className="card flex flex-col items-center justify-center px-6 py-16 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-brand-500/25 bg-brand-500/10 text-brand-600">
+                <span className="flex h-12 w-12 items-center justify-center rounded-[3px] border border-brand-500/25 bg-brand-500/10 text-brand-600">
                   {savedOnly ? <Bookmark className="h-5 w-5" aria-hidden /> : <Telescope className="h-5 w-5" aria-hidden />}
                 </span>
-                <h3 className="mt-4 font-serif text-[1.4rem] font-medium text-ink">
+                <h3 className="mt-4 font-display text-[1.5rem] font-semibold text-ink">
                   {debouncedSearch
                     ? 'No projects match your search'
                     : savedOnly
@@ -413,7 +418,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
           </>
         }
       >
-        <p className="rounded-xl border border-line bg-ink/[0.03] px-4 py-3 text-sm text-ink-soft">{deleting?.title}</p>
+        <p className="rounded-[3px] border border-line bg-ink/[0.03] px-4 py-3 text-sm text-ink-soft">{deleting?.title}</p>
       </Modal>
     </div>
   );

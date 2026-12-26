@@ -2,19 +2,20 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'danger' | 'subtle';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'paper' | 'onDark';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap select-none';
+  'inline-flex items-center justify-center gap-2 rounded-[3px] font-semibold tracking-[-0.005em] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap select-none';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-ink text-paper hover:bg-brand-700 shadow-card active:translate-y-px',
-  secondary: 'border border-line-strong bg-raised text-ink hover:border-ink/40 hover:bg-paper/60 active:translate-y-px',
-  outline: 'border border-brand-500/35 bg-transparent text-brand-700 hover:border-brand-600 hover:bg-brand-500/[0.07] active:translate-y-px',
-  ghost: 'text-muted hover:bg-ink/[0.05] hover:text-ink',
-  subtle: 'bg-ink/[0.045] text-ink-soft hover:bg-ink/[0.08] hover:text-ink',
-  danger: 'bg-[#8A322B] text-white hover:bg-[#782B25] active:translate-y-px',
+  primary:
+    'border border-ink bg-brand-500 text-paper shadow-[3px_3px_0_0_#14130F] hover:bg-brand-600 hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_#14130F] active:translate-x-0 active:translate-y-0 active:shadow-[1px_1px_0_0_#14130F]',
+  secondary: 'border border-ink/25 bg-card text-ink hover:border-ink hover:bg-raised active:translate-y-px',
+  ghost: 'text-muted hover:bg-ink/[0.06] hover:text-ink',
+  danger: 'border border-ink bg-rose-500 text-paper shadow-[3px_3px_0_0_#14130F] hover:bg-rose-600 active:translate-x-0 active:translate-y-0 active:shadow-[1px_1px_0_0_#14130F]',
+  paper: 'border border-paper bg-paper text-ink hover:border-brand-500 hover:bg-brand-500 hover:text-paper active:translate-y-px',
+  onDark: 'border border-white/30 bg-transparent text-paper hover:border-white hover:bg-white/10 hover:text-white active:translate-y-px',
 };
 
 const sizes: Record<ButtonSize, string> = {

@@ -10,7 +10,7 @@ export function SourceCard({ source }: { source: SourceRow }) {
     <article className="card card-hover p-4 sm:p-5">
       <div className="flex items-start gap-3.5">
         <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-paper font-serif text-[19px] font-medium uppercase text-brand-700"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-ink/15 bg-paper font-display text-[19px] font-semibold uppercase text-brand-600"
           aria-hidden
         >
           {source.domain.slice(0, 1) || '?'}
@@ -43,7 +43,7 @@ export function SourceCard({ source }: { source: SourceRow }) {
           )}
 
           {failed && source.error && (
-            <p className="mt-2 rounded-md border border-rose-500/20 bg-rose-500/[0.06] px-3 py-2 text-xs leading-relaxed text-rose-500">
+            <p className="mt-2 rounded-[2px] border border-rose-500/20 bg-rose-500/[0.06] px-3 py-2 text-xs leading-relaxed text-rose-500">
               Could not read this source: {source.error}
             </p>
           )}

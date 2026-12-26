@@ -52,20 +52,20 @@ export default function RegisterPage() {
     <AuthLayout>
       <div>
         <p className="eyebrow">Get started</p>
-        <h1 className="mt-3 font-serif text-[2.3rem] font-normal leading-[1.08] tracking-[-0.015em] text-ink">Create your workspace</h1>
+        <h1 className="mt-3 font-display text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">Create your workspace</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           Start with any question. You can pick the depth and scope before the agent begins.
         </p>
 
         {topic && (
-          <div className="mt-5 rounded-xl border border-brand-500/20 bg-brand-500/[0.07] px-4 py-3 text-sm text-ink-soft">
+          <div className="mt-5 rounded-[3px] border border-brand-500/20 bg-brand-500/[0.07] px-4 py-3 text-sm text-ink-soft">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">Your question</span>
             <p className="mt-1 line-clamp-2 leading-relaxed">{topic}</p>
           </div>
         )}
 
         {error && (
-          <div role="alert" className="mt-6 rounded-xl border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm text-rose-500">
+          <div role="alert" className="mt-6 rounded-[3px] border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm text-rose-500">
             {error}
           </div>
         )}
@@ -123,7 +123,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-[3px] p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

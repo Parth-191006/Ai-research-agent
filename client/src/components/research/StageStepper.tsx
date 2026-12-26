@@ -18,7 +18,7 @@ export function StageStepper({ stageIndex, status }: { stageIndex: number; statu
           <li
             key={stage.index}
             className={cn(
-              'flex gap-3 rounded-xl px-3 py-2.5 transition',
+              'flex gap-3 rounded-[3px] px-3 py-2.5 transition',
               state === 'current' && 'bg-brand-500/[0.08] ring-1 ring-brand-500/20',
             )}
           >

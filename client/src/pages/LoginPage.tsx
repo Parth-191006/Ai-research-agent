@@ -46,11 +46,11 @@ export default function LoginPage() {
     <AuthLayout>
       <div>
         <p className="eyebrow">Welcome back</p>
-        <h1 className="mt-3 font-serif text-[2.3rem] font-normal leading-[1.08] tracking-[-0.015em] text-ink">Sign in to Vellum</h1>
+        <h1 className="mt-3 font-display text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">Sign in to Vellum</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">Continue your research and open your saved reports.</p>
 
         {error && (
-          <div role="alert" className="mt-6 rounded-xl border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm text-rose-500">
+          <div role="alert" className="mt-6 rounded-[3px] border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm text-rose-500">
             {error}
           </div>
         )}
@@ -88,7 +88,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-[3px] p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

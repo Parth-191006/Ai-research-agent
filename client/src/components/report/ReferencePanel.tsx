@@ -28,7 +28,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
 
   if (references.length === 0) {
     return (
-      <p className="rounded-xl border border-line bg-ink/[0.03] p-4 text-sm leading-relaxed text-muted">
+      <p className="rounded-[3px] border border-line bg-ink/[0.03] p-4 text-sm leading-relaxed text-muted">
         This report has no cited sources. Check the Research Limitations section for why evidence may be missing.
       </p>
     );
@@ -45,7 +45,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
               itemRefs.current[ref.index] = el;
             }}
             className={cn(
-              'rounded-xl border transition',
+              'rounded-[3px] border transition',
               open ? 'ref-highlight border-brand-600/50 bg-brand-500/[0.06]' : 'border-line bg-raised hover:border-line-strong',
             )}
           >
@@ -55,7 +55,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
               aria-expanded={open}
               className="flex w-full items-start gap-3 p-3.5 text-left"
             >
-              <span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md border border-brand-500/30 bg-brand-500/10 px-1.5 font-mono text-[10px] font-medium text-brand-700">
+              <span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[2px] border border-brand-500/30 bg-brand-500/10 px-1.5 font-mono text-[10px] font-medium text-brand-700">
                 {ref.index}
               </span>
               <span className="min-w-0 flex-1">
@@ -102,7 +102,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
                   href={ref.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-ink/[0.045] text-xs font-medium text-ink transition hover:border-line-strong hover:bg-ink/[0.06]"
+                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[3px] border border-line-strong bg-ink/[0.045] text-xs font-medium text-ink transition hover:border-line-strong hover:bg-ink/[0.06]"
                 >
                   Open original source <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 </a>
