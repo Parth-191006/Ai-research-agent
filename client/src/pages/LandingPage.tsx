@@ -183,10 +183,10 @@ export default function LandingPage() {
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
           <Logo to="/" />
           <nav className="hidden items-center gap-7 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-muted lg:flex" aria-label="Main">
-            <a href="#method" className="transition-colors hover:text-ink"><span className="text-brand-500">01</span> Method</a>
-            <a href="#features" className="transition-colors hover:text-ink"><span className="text-brand-500">02</span> Features</a>
-            <a href="#workflow" className="transition-colors hover:text-ink"><span className="text-brand-500">03</span> Workflow</a>
-            <a href="#pricing" className="transition-colors hover:text-ink"><span className="text-brand-500">04</span> Pricing</a>
+            <a href="#method" className="transition-colors hover:text-ink"><span className="text-brand-600">01</span> Method</a>
+            <a href="#features" className="transition-colors hover:text-ink"><span className="text-brand-600">02</span> Features</a>
+            <a href="#workflow" className="transition-colors hover:text-ink"><span className="text-brand-600">03</span> Workflow</a>
+            <a href="#pricing" className="transition-colors hover:text-ink"><span className="text-brand-600">04</span> Pricing</a>
           </nav>
           <div className="flex items-center gap-2">
             {user ? (
@@ -375,7 +375,7 @@ export default function LandingPage() {
               key={step.step}
               className="group grid gap-3 border-b border-ink/15 py-6 transition-colors hover:bg-card sm:grid-cols-[76px_1fr] sm:gap-6 lg:grid-cols-[110px_1fr_1.15fr] lg:gap-10"
             >
-              <span className="font-display text-[2.1rem] font-semibold leading-none text-brand-500/80 transition-colors group-hover:text-brand-600">{step.step}</span>
+              <span className="font-display text-[2.1rem] font-semibold leading-none text-brand-500 transition-colors group-hover:text-brand-600">{step.step}</span>
               <h3 className="font-display text-[1.35rem] font-semibold leading-snug tracking-[-0.01em] text-ink sm:text-[1.5rem]">{step.title}</h3>
               <p className="text-[14.5px] leading-relaxed text-muted">{step.text}</p>
             </div>
@@ -459,7 +459,7 @@ export default function LandingPage() {
             {PLANS.map((plan) => (
               <div key={plan.name} className={cn('relative flex flex-col p-7', plan.highlight ? 'bg-ink text-paper' : 'bg-card text-ink')}>
                 {plan.highlight && (
-                  <span className="absolute right-0 top-0 bg-brand-500 px-3 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-paper">
+                  <span className="absolute right-0 top-0 bg-brand-600 px-3 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-paper">
                     Most popular
                   </span>
                 )}
@@ -555,7 +555,7 @@ export default function LandingPage() {
           <p className="mx-auto max-w-[1200px] select-none font-display text-[clamp(4rem,17vw,15rem)] font-semibold leading-[0.78] tracking-[-0.04em] text-paper/[0.07]">Vellum</p>
         </div>
         <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-2 px-5 py-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-paper/40 sm:flex-row sm:px-8">
+          <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-2 px-5 py-5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-paper/60 sm:flex-row sm:px-8">
             <p>© {new Date().getFullYear()} Vellum. Research that can be checked.</p>
             <p>Reports are AI-generated from web sources. Verify important facts before you rely on them.</p>
           </div>

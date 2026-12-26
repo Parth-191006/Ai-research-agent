@@ -42,7 +42,7 @@ export default function AppLayout() {
       </div>
 
       <nav className="relative mt-2 flex-1 overflow-y-auto px-3 py-4">
-        <p className="px-2 pb-3 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-paper/40">Index</p>
+        <p className="px-2 pb-3 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-paper/60">Index</p>
         <div className="space-y-1">
           {NAV_ITEMS.map((item, i) => (
             <NavLink
@@ -70,7 +70,7 @@ export default function AppLayout() {
           <p className="mt-2 text-[12.5px] leading-relaxed text-paper/60">
             Plans, searches, reads, verifies and writes. Eleven logged stages, zero simulated steps.
           </p>
-          <div className="mt-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/45">
+          <div className="mt-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/65">
             <span className="h-1.5 w-1.5 bg-brand-500" aria-hidden /> Live evidence
             <span className="h-1.5 w-1.5 bg-electric" aria-hidden /> Cited report
           </div>
@@ -79,7 +79,7 @@ export default function AppLayout() {
 
       <div className="relative border-t border-white/10 p-3">
         <div className="flex items-center gap-3 px-1 py-2">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-brand-500 font-display text-[15px] font-semibold text-paper">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-brand-600 font-display text-[15px] font-semibold text-paper">
             {initials(user?.name || '?')}
           </div>
           <div className="min-w-0 flex-1">

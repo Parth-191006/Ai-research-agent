@@ -10,11 +10,11 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'border border-ink bg-brand-500 text-paper shadow-[3px_3px_0_0_#14130F] hover:bg-brand-600 hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_#14130F] active:translate-x-0 active:translate-y-0 active:shadow-[1px_1px_0_0_#14130F]',
+    'border border-ink bg-brand-600 text-paper shadow-[3px_3px_0_0_#14130F] hover:bg-brand-700 hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_#14130F] active:translate-x-0 active:translate-y-0 active:shadow-[1px_1px_0_0_#14130F]',
   secondary: 'border border-ink/25 bg-card text-ink hover:border-ink hover:bg-raised active:translate-y-px',
   ghost: 'text-muted hover:bg-ink/[0.06] hover:text-ink',
   danger: 'border border-ink bg-rose-500 text-paper shadow-[3px_3px_0_0_#14130F] hover:bg-rose-600 active:translate-x-0 active:translate-y-0 active:shadow-[1px_1px_0_0_#14130F]',
-  paper: 'border border-paper bg-paper text-ink hover:border-brand-500 hover:bg-brand-500 hover:text-paper active:translate-y-px',
+  paper: 'border border-paper bg-paper text-ink hover:border-brand-600 hover:bg-brand-600 hover:text-paper active:translate-y-px',
   onDark: 'border border-white/30 bg-transparent text-paper hover:border-white hover:bg-white/10 hover:text-white active:translate-y-px',
 };
 

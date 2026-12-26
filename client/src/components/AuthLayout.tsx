@@ -31,7 +31,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             <span className="flex items-center gap-2.5 text-brand-300">
               <span className="h-2 w-2 bg-brand-500" aria-hidden /> Autonomous research desk
             </span>
-            <span className="text-paper/40">No. 01</span>
+            <span className="text-paper/60">No. 01</span>
           </div>
 
           <div className="relative">

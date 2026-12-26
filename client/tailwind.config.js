@@ -10,7 +10,7 @@ export default {
         ink: '#14130F',
         'ink-soft': '#3A372E',
         muted: '#6B6455',
-        faint: '#958C7A',
+        faint: '#736B5C',
         line: '#DAD2C1',
         'line-strong': '#B9AE97',
         // Vermilion printing ink: the single signal colour on cream paper.

@@ -65,7 +65,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               {DEPTH_LABEL[item.depth]}
             </Badge>
             <span>{formatRelative(item.updatedAt)}</span>
-            {stageLabel && <span className="text-brand-600/90">{stageLabel}</span>}
+            {stageLabel && <span className="text-brand-700">{stageLabel}</span>}
             {item.counts.sources > 0 && <span>{item.counts.sources} sources</span>}
             {item.counts.findings > 0 && <span>{item.counts.findings} findings</span>}
             {item.report && <span>{item.report.wordCount.toLocaleString()} words</span>}

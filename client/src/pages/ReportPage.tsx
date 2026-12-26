@@ -10,7 +10,6 @@ import {
   FileText,
   List,
   Loader2,
-  Printer,
   RefreshCw,
   Search,
   Sparkles,
@@ -236,7 +235,7 @@ export default function ReportPage() {
           >
             <span className="min-w-0 flex-1">{entry.text}</span>
             {query.trim().length >= 2 && count > 0 && (
-              <span className="mt-0.5 rounded-full bg-brand-500/20 px-1.5 text-[10px] font-medium text-brand-600">{count}</span>
+              <span className="mt-0.5 rounded-full bg-brand-500/20 px-1.5 text-[10px] font-medium text-brand-700">{count}</span>
             )}
           </button>
         );
@@ -270,9 +269,9 @@ export default function ReportPage() {
             <span className="hidden sm:inline">Workspace</span>
           </button>
           <span className="hidden h-5 w-px bg-ink/[0.08] sm:block" aria-hidden />
-          <p className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{report.title}</p>
+          <p className="hidden min-w-0 flex-1 truncate text-sm font-medium text-ink md:block">{report.title}</p>
 
-          <div className="flex shrink-0 items-center gap-0.5">
+          <div className="ml-auto flex shrink-0 items-center gap-0.5">
             <button
               type="button"
               onClick={() => setTocOpen((v) => !v)}
@@ -294,7 +293,6 @@ export default function ReportPage() {
             />
             <ToolButton label="Export Markdown" icon={Download} onClick={() => void handleExportMarkdown()} disabled={exporting} />
             <ToolButton label="Export PDF" icon={FileText} onClick={handlePrint} />
-            <ToolButton label="Print report" icon={Printer} onClick={handlePrint} showLabel={false} />
           </div>
         </div>
 

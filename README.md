@@ -11,11 +11,11 @@ Landing page  →  Register / Sign in  →  Dashboard  →  Configure research  
 - **Real multi-stage research engine** — planning, web search, page reading, extraction, claim verification, gap follow-up research (with LLM tool calling), analysis and report writing, driven by one orchestrator with per-depth budgets.
 - **Live research view** — Server-Sent Events (SSE) stream real stage changes, activity log entries, discovered/read source counts and errors while the agent works. Progress is derived from persisted events only.
 - **Cited reports** — structured 11-section report (Executive Summary … Research Limitations … References). Citations are validated, renumbered in order of first use, and linked to a reference panel with expandable source details. Invalid citations and any model-written reference list are removed.
-- **Report viewer** — table of contents, clickable citations, source reference panel with per-source claims, search inside the report, copy, save, print, export to Markdown / JSON, and "Save as PDF" through the browser print dialog.
+- **Report viewer** — table of contents, clickable citations, source reference panel with per-source claims, search inside the report, copy, save, print, export to Markdown (JSON through the API) and "Save as PDF" through the browser print dialog.
 - **Research history** — every project stores its question, configuration, plan, queries, sources, findings, verification, analysis, report and activity log. Rename, delete, save/unsave and search projects.
 - **Authentication** — JWT access tokens, bcrypt password hashing, protected routes, per-user ownership checks on every research endpoint, optional ADMIN role.
 - **Hardening** — Zod input validation, rate limits, CORS allow-list, Helmet headers, SSRF-safe fetching (DNS + per-hop URL checks, manual redirects), prompt-injection isolation of external content, and hard limits on LLM calls, queries, sources and follow-up rounds.
-- **Dark-first SaaS UI** — React + TypeScript + Vite + Tailwind CSS + Lucide icons. Responsive landing page, auth pages, dashboard, configuration form, live run view and report viewer.
+- **Print-journal UI** — React + TypeScript + Vite + Tailwind CSS + Lucide icons. Cream paper, Fraunces headlines and vermilion ink accents. Responsive landing page, auth pages, dashboard, configuration form, live run view and report viewer.
 
 ## Tech stack
 

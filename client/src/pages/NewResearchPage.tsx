@@ -325,7 +325,7 @@ export default function NewResearchPage() {
               <ol className="mt-4 space-y-2">
                 {STAGES.map((stage) => (
                   <li key={stage.key} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-muted">
-                    <span className="mt-0.5 font-mono text-[10px] text-brand-600/80">{String(stage.index).padStart(2, '0')}</span>
+                    <span className="mt-0.5 font-mono text-[10px] text-brand-700">{String(stage.index).padStart(2, '0')}</span>
                     {stage.label}
                   </li>
                 ))}

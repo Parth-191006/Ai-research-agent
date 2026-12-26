@@ -116,7 +116,7 @@ function PlanTab({ plan, queries, project }: { plan: ResearchPlan | null; querie
         <ol className="mt-3 space-y-2">
           {plan.researchQuestions.map((question, i) => (
             <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-soft">
-              <span className="mt-0.5 font-mono text-[11px] text-brand-600/80">{String(i + 1).padStart(2, '0')}</span>
+              <span className="mt-0.5 font-mono text-[11px] text-brand-700">{String(i + 1).padStart(2, '0')}</span>
               {question}
             </li>
           ))}
