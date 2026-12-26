@@ -12,6 +12,13 @@ function textOf(children: ReactNode): string {
   return '';
 }
 
+/** Keep internal `cite:` links and normal web links; strip any other scheme. */
+function safeUrl(url: string): string {
+  if (/^cite:\d+$/.test(url)) return url;
+  if (/^(https?:\/\/|mailto:|#|\/)/i.test(url)) return url;
+  return '';
+}
+
 interface MarkdownReportProps {
   body: string;
   referencesMarkdown?: string;
@@ -67,7 +74,7 @@ export const MarkdownReport = memo(function MarkdownReport({ body, referencesMar
 
   return (
     <div className="report-prose">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components} urlTransform={safeUrl}>
         {body}
       </ReactMarkdown>
       {referencesMarkdown && (
