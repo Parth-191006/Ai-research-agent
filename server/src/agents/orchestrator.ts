@@ -15,7 +15,7 @@ import { extractFindings } from './extractor';
 import { verifyClaims, type VerificationFindingInput } from './verifier';
 import { findResearchGaps } from './gapHunter';
 import { analyseResearch, type AnalystFinding } from './analyst';
-import { writeResearchReport, type WriterFinding, type WriterSource } from './reportWriter';
+import { addCitationsToReport, writeResearchReport, type WriterFinding, type WriterInput, type WriterSource } from './reportWriter';
 import {
   emptyAnalysis,
   emptyVerification,
@@ -349,8 +349,10 @@ export class ResearchOrchestrator {
       const picks = await this.pickSourcesToRead(ctx, initialReadCap);
       let read = await this.readSources(ctx, picks);
       // If every pick failed (blocked, dead link, too little text), try more of the discovered sources.
-      while (read.length === 0 && ctx.readAttempts < ctx.limits.maxSourcesRead) {
-        const more = await this.pickSourcesToRead(ctx, Math.min(3, ctx.limits.maxSourcesRead - ctx.readAttempts));
+      // Failed reads do not use up the readable-source budget, so allow extra attempts while nothing has been read yet.
+      const readAttemptCap = ctx.limits.maxSourcesRead * 2;
+      while (read.length === 0 && ctx.readAttempts < readAttemptCap) {
+        const more = await this.pickSourcesToRead(ctx, Math.min(3, readAttemptCap - ctx.readAttempts));
         if (more.length === 0) break;
         read = await this.readSources(ctx, more);
       }
@@ -577,7 +579,7 @@ export class ResearchOrchestrator {
         note: f.verificationNote ?? '',
       }));
 
-      const reportResult = await writeResearchReport(this.llm, {
+      const writerInput: WriterInput = {
         question: project.question,
         description: project.description,
         depth: project.depth,
@@ -604,10 +606,26 @@ export class ResearchOrchestrator {
         findings: writerFindings,
         verification,
         analysis,
-      });
+      };
+      const reportResult = await writeResearchReport(this.llm, writerInput);
       this.trackUsage(ctx, reportResult.usage);
 
-      const finalized = finalizeReport({ raw: reportResult.markdown, registry });
+      let finalized = finalizeReport({ raw: reportResult.markdown, registry });
+      // A report without any valid citation breaks the core promise. Give the writer one chance to fix it.
+      if (finalized.citationCount === 0 && registry.length > 0 && this.canSpend(ctx, 1)) {
+        try {
+          await this.emitActivity(ctx, { type: 'INFO', message: 'The report draft had no citations. Asking the writer to add them.' });
+          const repaired = await addCitationsToReport(this.llm, writerInput, reportResult.markdown);
+          this.trackUsage(ctx, repaired.usage);
+          const retried = finalizeReport({ raw: repaired.markdown, registry });
+          if (retried.citationCount > 0) finalized = retried;
+        } catch (err) {
+          await this.emitActivity(ctx, {
+            type: 'WARNING',
+            message: `Could not add citations to the report (${truncate(errorMessage(err), 140)}).`,
+          });
+        }
+      }
       const reportTitle = plan.title || ctx.project.title;
       const reportData = {
         title: reportTitle,

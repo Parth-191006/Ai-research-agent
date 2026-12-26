@@ -73,7 +73,7 @@ Do NOT write a References, Sources or Bibliography section: the system adds it a
 
 Evidence rules (strict):
 1. Use ONLY the provided sources, findings, verification results and analysis. Do not add facts, numbers or names from memory.
-2. Every factual claim, number or attributed opinion must carry a citation to the source number in square brackets, for example [2] or [2][5] or [3, 7]. Use only numbers that exist in the source list. Never cite a source that does not support the sentence.
+2. Every factual claim, number or attributed opinion must carry a citation to the source number in square brackets, for example [2] or [2][5] or [3, 7]. Use the source numbers from the <sources> list (not finding ids such as f12). Never cite a source that does not support the sentence.
 3. When a source gives year, geography, unit or sample size for a number, include it.
 4. When sources disagree, say so explicitly and cite both sides. When evidence is single-source, outdated or possibly biased, say so in plain words and attribute it ("According to one industry report [4]...").
 5. Distinguish facts, estimates, expert opinions and forecasts. Label forecasts as predictions.
@@ -172,6 +172,30 @@ export async function writeResearchReport(
   const markdown = (content || '').trim();
   if (markdown.length < 400) {
     throw new Error('The report writer returned an unexpectedly short report.');
+  }
+  return { markdown, usage };
+}
+
+/** Ask the writer to add inline citations when the first draft used none. */
+export async function addCitationsToReport(
+  llm: LLMService,
+  input: WriterInput,
+  draft: string,
+): Promise<{ markdown: string; usage: LLMUsage }> {
+  const messages: ChatMessage[] = [
+    { role: 'system', content: systemPrompt(input) },
+    { role: 'user', content: userPrompt(input) },
+    { role: 'assistant', content: draft.slice(0, 60000) },
+    {
+      role: 'user',
+      content:
+        'The draft above contains no valid [n] source citations. Rewrite the full report and add inline [n] citations after every factual claim, number or attributed opinion. Use only source numbers from the <sources> list (not finding ids such as f12). Keep the same ten section headings, facts and approximate length. Do not write a References section. Return only the complete Markdown report.',
+    },
+  ];
+  const { content, usage } = await llm.chat(messages);
+  const markdown = (content || '').trim();
+  if (markdown.length < 400) {
+    throw new Error('The citation repair returned an unexpectedly short report.');
   }
   return { markdown, usage };
 }
