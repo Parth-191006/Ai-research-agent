@@ -45,8 +45,8 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <div>
-        <p className="text-[13px] font-medium text-muted">Welcome back</p>
-        <h1 className="mt-2 font-display text-[2.5rem] font-medium leading-[1.05] tracking-[-0.01em] text-ink">Sign in to Vellum</h1>
+        <p className="font-serif text-[19px] italic leading-none text-brand-600">Welcome back</p>
+        <h1 className="mt-3 font-display text-[2.5rem] font-bold leading-[0.98] tracking-[-0.035em] text-ink">Sign in to Vellum</h1>
         <p className="mt-2 text-base leading-relaxed text-muted">Continue your research and open your saved reports.</p>
 
         {error && (
@@ -104,7 +104,7 @@ export default function LoginPage() {
 
         <p className="mt-7 text-center text-base text-muted">
           New to Vellum?{' '}
-          <Link to={registerHref} className="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-2 transition hover:text-muted">
+          <Link to={registerHref} className="font-semibold text-brand-600 underline decoration-brand-500/40 underline-offset-4 transition hover:text-ink">
             Create an account
           </Link>
         </p>

@@ -31,14 +31,14 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
       }}
       className={cn(
         'card card-hover group cursor-pointer p-4 sm:p-5',
-        completed && item.isSaved && 'border-brand-500/20',
+        completed && item.isSaved && 'border-brand-500/40',
       )}
     >
       <div className="flex flex-wrap items-start gap-x-4 gap-y-3 sm:flex-nowrap">
         <div
           className={cn(
-            'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
-            active && 'border-line bg-paper text-ink',
+            'mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border',
+            active && 'border-line bg-paper text-brand-600',
             completed && 'border-emerald-500/25 bg-emerald-500/10 text-emerald-600',
             failed && 'border-rose-500/25 bg-rose-500/10 text-rose-500',
             item.status === 'PENDING' && 'border-line-strong bg-ink/[0.045] text-muted',
@@ -52,7 +52,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
-            <h3 className="min-w-0 line-clamp-3 text-[19px] font-semibold leading-snug text-ink sm:flex-1 sm:line-clamp-2">
+            <h3 className="min-w-0 line-clamp-3 text-[19px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-brand-700 sm:flex-1 sm:line-clamp-2">
               {item.title}
             </h3>
             <StatusBadge status={item.status} className="shrink-0" />
@@ -85,8 +85,8 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               title={item.isSaved ? 'Remove from saved' : 'Save report'}
               aria-label={item.isSaved ? 'Remove from saved' : 'Save report'}
               className={cn(
-                'inline-flex h-10 w-10 items-center justify-center rounded-lg transition hover:bg-ink/[0.06]',
-                item.isSaved ? 'text-brand-600' : 'text-muted hover:text-ink-soft',
+                'inline-flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-paper',
+                item.isSaved ? 'text-brand-600' : 'text-muted hover:text-ink',
               )}
             >
               <Bookmark className={cn('h-4 w-4', item.isSaved && 'fill-current')} aria-hidden />
@@ -101,7 +101,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               }}
               title="Open report"
               aria-label="Open report"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-ink/[0.06] hover:text-brand-600"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-brand-50 hover:text-brand-600"
             >
               <FileText className="h-4 w-4" aria-hidden />
             </button>
@@ -114,7 +114,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
             }}
             title="Rename"
             aria-label="Rename project"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-ink/[0.06] hover:text-ink-soft"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-paper hover:text-ink"
           >
             <Pencil className="h-4 w-4" aria-hidden />
           </button>
@@ -126,7 +126,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
             }}
             title="Delete"
             aria-label="Delete project"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-rose-500/10 hover:text-rose-500"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-rose-500/10 hover:text-rose-500"
           >
             <Trash2 className="h-4 w-4" aria-hidden />
           </button>

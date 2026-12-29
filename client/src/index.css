@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --bg: #f4efe5;
-    --surface: #fffdf9;
-    --text: #151923;
-    --text-secondary: #545a66;
-    --border: #ded5c4;
-    --border-strong: #c9bda7;
-    --accent: #2443c9;
-    --highlight: #f8dd8c;
-    --ink-panel: #151b29;
+    --bg: #f4f5f1;
+    --surface: #ffffff;
+    --text: #121511;
+    --text-secondary: #5d665f;
+    --border: #e3e6de;
+    --border-strong: #c6cdc1;
+    --accent: #c4431b;
+    --highlight: #e6f27e;
+    --ink-panel: #141a16;
     color-scheme: light;
   }
   html {
@@ -28,20 +28,23 @@
     background: var(--highlight);
     color: var(--text);
   }
+  html {
+    scroll-padding-top: 5.5rem;
+  }
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
   * {
     scrollbar-width: thin;
-    scrollbar-color: #c9bda7 transparent;
+    scrollbar-color: #c6cdc1 transparent;
   }
   *::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   *::-webkit-scrollbar-thumb {
-    background: #c9bda7;
+    background: #c6cdc1;
     border: 3px solid transparent;
     border-radius: 999px;
     background-clip: content-box;
@@ -50,31 +53,42 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-card;
-    box-shadow: 0 1px 2px rgba(21, 25, 35, 0.05), 0 10px 24px -18px rgba(21, 25, 35, 0.22);
+    @apply rounded-3xl border border-line bg-card;
+    box-shadow: 0 1px 2px rgba(18, 21, 17, 0.04), 0 14px 30px -22px rgba(18, 21, 17, 0.28);
   }
   .card-hover {
-    @apply transition-colors duration-150;
+    @apply transition-all duration-200;
   }
   .card-hover:hover {
     border-color: var(--border-strong);
-    box-shadow: 0 2px 4px rgba(21, 25, 35, 0.05), 0 18px 34px -20px rgba(21, 25, 35, 0.3);
+    box-shadow: 0 2px 4px rgba(18, 21, 17, 0.05), 0 24px 40px -24px rgba(18, 21, 17, 0.36);
+    transform: translateY(-2px);
   }
   .ink-panel {
     background-color: var(--ink-panel);
-    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-    background-size: 18px 18px;
+    background-image:
+      radial-gradient(110% 85% at 100% 0%, rgba(232, 85, 42, 0.34), transparent 55%),
+      radial-gradient(85% 70% at 0% 100%, rgba(230, 242, 126, 0.1), transparent 55%),
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
   }
   .font-display {
     font-optical-sizing: auto;
   }
+  .eyebrow {
+    @apply font-serif text-[19px] italic leading-none text-brand-600;
+  }
+  .btn-press {
+    @apply transition-all duration-150 active:scale-[0.97];
+  }
 }
 
 /* ── Report document typography ─────────────────────────────────────────── */
-/* Source Serif 4 is used for report text only. */
+/* Newsreader is used for report text only. */
 .report-prose {
-  color: #20242a;
-  font-family: 'Source Serif 4', Georgia, Cambria, serif;
+  color: #1e241f;
+  font-family: 'Newsreader', Georgia, Cambria, serif;
   font-size: 1.125rem;
   line-height: 1.75;
   overflow-wrap: anywhere;
@@ -90,9 +104,9 @@
 .report-prose h2,
 .report-prose h3,
 .report-prose h4 {
-  font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   color: var(--text);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 .report-prose h2 {
   font-size: 1.5rem;
@@ -143,12 +157,12 @@
   font-weight: 600;
 }
 .report-prose em {
-  color: #2b3037;
+  color: #2c332d;
 }
 .report-prose a {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(36, 67, 201, 0.4);
+  text-decoration-color: rgba(196, 67, 27, 0.4);
   text-underline-offset: 3px;
   word-break: break-word;
 }
@@ -159,9 +173,9 @@
   margin: 1.2rem 0;
   padding: 0.75rem 1.1rem;
   border-left: 3px solid var(--accent);
-  background: #f6f0e4;
-  color: #2b2f38;
-  border-radius: 0 8px 8px 0;
+  background: #f1f3ed;
+  color: #232a24;
+  border-radius: 0 10px 10px 0;
 }
 .report-prose hr {
   border-color: var(--border);
@@ -177,7 +191,7 @@
 .report-prose table {
   width: 100%;
   border-collapse: collapse;
-  font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -185,7 +199,7 @@
   text-align: left;
   font-weight: 600;
   color: var(--text);
-  background: #f6f0e4;
+  background: #f1f3ed;
 }
 .report-prose th,
 .report-prose td {
@@ -204,13 +218,13 @@
 .report-prose code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.82em;
-  background: #f1eadc;
+  background: #edf0e8;
   padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  color: #2b2f38;
+  border-radius: 5px;
+  color: #232a24;
 }
 .report-prose pre {
-  background: #f6f0e4;
+  background: #f1f3ed;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1rem;
@@ -227,7 +241,7 @@
 /* Reference list inside the document */
 .report-prose .report-references {
   margin-top: 2.4rem;
-  font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
 }
 .report-prose .report-references .ref-heading {
   display: block;
@@ -235,10 +249,10 @@
   padding-top: 1.4rem;
   border-top: 1px solid var(--border);
   color: var(--text);
-  font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.25;
   scroll-margin-top: 5rem;
 }
@@ -276,8 +290,8 @@
   height: 4.5rem;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #f1eadc;
+  border-radius: 8px;
+  background: #edf0e8;
 }
 .ref-thumb img {
   display: block;
@@ -304,8 +318,8 @@
   margin-top: 0.05rem;
   padding: 0 0.35rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #f4efe5;
+  border-radius: 7px;
+  background: #f4f5f1;
   color: var(--text);
   font-size: 13px;
   font-weight: 600;
@@ -323,7 +337,7 @@
 .report-prose .ref-card .ref-title:hover {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(36, 67, 201, 0.45);
+  text-decoration-color: rgba(196, 67, 27, 0.45);
 }
 .report-prose .ref-card .ref-meta {
   margin: 0.25rem 0 0;
@@ -354,11 +368,11 @@
   height: 1.2rem;
   margin: 0 0.08rem;
   padding: 0 0.3rem;
-  border-radius: 5px;
-  border: 1px solid rgba(36, 67, 201, 0.3);
-  background: rgba(36, 67, 201, 0.08);
+  border-radius: 6px;
+  border: 1px solid rgba(196, 67, 27, 0.35);
+  background: rgba(196, 67, 27, 0.08);
   color: var(--accent);
-  font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -383,7 +397,7 @@
 }
 .ref-highlight {
   border-color: var(--border-strong) !important;
-  background: #f6f0e4 !important;
+  background: #f1f3ed !important;
 }
 
 /* ── Print / Save as PDF ────────────────────────────────────────────────── */
@@ -431,7 +445,7 @@
 
   .print-header {
     padding-bottom: 12pt !important;
-    border-bottom: 0.75pt solid #c3cad3 !important;
+    border-bottom: 0.75pt solid #c6cdc1 !important;
     break-after: avoid;
   }
   .print-header span {
@@ -541,7 +555,7 @@
     margin: 8pt 0 !important;
     padding: 6pt 10pt !important;
     border-left: 2pt solid #b8b4a8 !important;
-    background: #f6f7f8 !important;
+    background: #f4f5f1 !important;
     color: #222 !important;
     break-inside: avoid;
   }
@@ -550,7 +564,7 @@
     border-color: #dde1e6 !important;
   }
   .report-prose code {
-    background: #f1f3f5 !important;
+    background: #f1f3ed !important;
     color: #222 !important;
     font-size: 0.85em !important;
   }
@@ -558,7 +572,7 @@
     margin: 8pt 0 !important;
     padding: 7pt 9pt !important;
     border: 0.5pt solid #dde1e6 !important;
-    background: #f6f7f8 !important;
+    background: #f4f5f1 !important;
     break-inside: avoid;
   }
   .report-prose pre code {
@@ -587,7 +601,7 @@
     break-inside: avoid;
   }
   .report-prose thead th {
-    background: #f1f3f5 !important;
+    background: #f1f3ed !important;
     color: #000 !important;
   }
   .report-prose tr {
@@ -604,7 +618,7 @@
     border: none !important;
     background: none !important;
     box-shadow: none !important;
-    color: #2443c9 !important;
+    color: #c4431b !important;
     font-family: inherit !important;
     font-size: 0.66em !important;
     font-weight: 700 !important;
@@ -615,7 +629,7 @@
   /* Reference list with source thumbnails */
   .report-prose .report-references {
     margin-top: 16pt !important;
-    font-family: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
   }
   .report-prose .report-references .ref-heading {
     margin: 0 0 8pt !important;
@@ -646,7 +660,7 @@
     height: 16mm !important;
     border: 0.5pt solid #dde1e6 !important;
     border-radius: 1.5pt !important;
-    background: #f1f3f5 !important;
+    background: #f1f3ed !important;
   }
   .ref-thumb img {
     width: 100% !important;

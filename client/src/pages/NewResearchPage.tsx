@@ -1,7 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Clock, Globe2, SlidersHorizontal, Sparkles } from 'lucide-react';
-import { Badge } from '../components/ui/Badge';
+import { ArrowLeft, ArrowRight, Check, Clock, Globe2, SlidersHorizontal } from 'lucide-react';
 import { Button, buttonClasses } from '../components/ui/Button';
 import { Field, Input, Select, Textarea } from '../components/ui/Input';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -69,21 +68,13 @@ export default function NewResearchPage() {
   };
 
   return (
-    <div className="pb-20">
-      <header className="border-b border-line bg-card">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link to="/app" className="inline-flex min-h-10 items-center gap-2 rounded-lg text-base text-muted transition hover:text-ink">
+    <div>
+      <div className="mx-auto max-w-6xl px-5 pb-20 pt-6 sm:px-8 sm:pt-8">
+        <div className="max-w-2xl">
+          <Link to="/app" className="inline-flex min-h-10 items-center gap-2 rounded-full pr-3 text-base font-medium text-muted transition hover:text-ink">
             <ArrowLeft className="h-4 w-4" aria-hidden /> Dashboard
           </Link>
-          <Badge tone="neutral">
-            <Sparkles className="h-3 w-3" aria-hidden /> New research
-          </Badge>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-[2.2rem] font-medium leading-[1.06] tracking-[-0.01em] text-ink sm:text-[2.7rem]">Configure your research</h1>
+          <h1 className="mt-3 font-display text-[2.3rem] font-bold leading-[1.0] tracking-[-0.035em] text-ink sm:text-[2.9rem]">Configure your research</h1>
           <p className="mt-2 max-w-xl text-base leading-relaxed text-muted">
             Only the research question is required. Everything else shapes how deep and how focused the agent goes.
           </p>
@@ -109,7 +100,7 @@ export default function NewResearchPage() {
             )}
 
             <section className="card space-y-6 p-5 sm:p-7">
-              <h2 className="text-[1.25rem] font-semibold text-ink">The question</h2>
+              <h2 className="font-display text-[1.45rem] font-bold tracking-[-0.02em] text-ink">The question</h2>
 
               <Field label="Research topic or question" htmlFor="research-question" hint={`${question.length}/2000 characters · Be specific. A clear question produces better searches and a sharper report.`}>
                 <Textarea
@@ -147,7 +138,7 @@ export default function NewResearchPage() {
             </section>
 
             <section className="card space-y-6 p-5 sm:p-7">
-              <h2 className="text-[1.25rem] font-semibold text-ink">Depth</h2>
+              <h2 className="font-display text-[1.45rem] font-bold tracking-[-0.02em] text-ink">Depth</h2>
 
               <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Research depth">
                 {DEPTHS.map((option) => {
@@ -160,21 +151,21 @@ export default function NewResearchPage() {
                       aria-checked={active}
                       onClick={() => setDepth(option.value)}
                       className={cn(
-                        'rounded-xl border p-4 text-left transition-colors',
+                        'rounded-2xl border p-4 text-left transition-all active:scale-[0.99]',
                         active
-                          ? 'border-brand-600 bg-brand-50'
-                          : 'border-line bg-card hover:border-line-strong hover:bg-paper',
+                          ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-500/20'
+                          : 'border-line bg-card hover:border-ink/40 hover:bg-paper',
                       )}
                     >
                       <div className="flex items-center justify-between">
                         <span className={cn('text-[17px] font-semibold', active ? 'text-ink' : 'text-ink-soft')}>{option.label}</span>
                         <span
                           className={cn(
-                            'flex h-4 w-4 items-center justify-center rounded-full border',
-                            active ? 'border-brand-600 bg-brand-600 text-white' : 'border-line-strong',
+                            'flex h-5 w-5 items-center justify-center rounded-full border transition-colors',
+                            active ? 'border-brand-600 bg-brand-600 text-white' : 'border-line-strong bg-card',
                           )}
                         >
-                          {active && <Check className="h-2.5 w-2.5" aria-hidden />}
+                          {active && <Check className="h-3 w-3" aria-hidden />}
                         </span>
                       </div>
                       <p className="mt-1 text-[13px] leading-relaxed text-muted">{option.tagline}</p>
@@ -193,7 +184,7 @@ export default function NewResearchPage() {
             </section>
 
             <section className="card space-y-6 p-5 sm:p-7">
-              <h2 className="text-[1.25rem] font-semibold text-ink">Scope and sources</h2>
+              <h2 className="font-display text-[1.45rem] font-bold tracking-[-0.02em] text-ink">Scope and sources</h2>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Geographic scope" htmlFor="research-scope" optional hint="A country, region or city. Leave empty for global.">
@@ -238,10 +229,10 @@ export default function NewResearchPage() {
                         onClick={() => toggleSourceType(option)}
                         aria-pressed={active}
                         className={cn(
-                          'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium transition',
+                          'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium transition-all active:scale-[0.97]',
                           active
-                            ? 'border-brand-600 bg-brand-50 text-ink'
-                            : 'border-line bg-paper text-muted hover:border-line-strong hover:text-ink',
+                            ? 'border-brand-500 bg-brand-50 text-brand-700'
+                            : 'border-line bg-paper text-muted hover:border-ink/50 hover:text-ink',
                         )}
                       >
                         {active && <Check className="h-3 w-3" aria-hidden />}
@@ -268,9 +259,11 @@ export default function NewResearchPage() {
           {/* Summary column */}
           <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
             <div className="card p-5">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-ink" aria-hidden />
-                <h2 className="text-[1.15rem] font-semibold text-ink">Run summary</h2>
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-highlight">
+                  <SlidersHorizontal className="h-4 w-4" aria-hidden />
+                </span>
+                <h2 className="font-display text-[1.3rem] font-bold tracking-[-0.02em] text-ink">Run summary</h2>
               </div>
               <dl className="mt-4 space-y-3 text-base">
                 <div className="flex items-start justify-between gap-3">
@@ -311,7 +304,7 @@ export default function NewResearchPage() {
             </div>
 
             <div className="card p-5">
-              <h2 className="text-[1.15rem] font-semibold text-ink">What happens next</h2>
+              <h2 className="font-display text-[1.3rem] font-bold tracking-[-0.02em] text-ink">What happens next</h2>
               <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[13px] leading-relaxed text-muted marker:text-faint">
                 {STAGES.map((stage) => (
                   <li key={stage.key}>{stage.label}</li>

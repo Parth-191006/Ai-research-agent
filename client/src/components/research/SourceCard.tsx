@@ -10,7 +10,7 @@ export function SourceCard({ source }: { source: SourceRow }) {
     <article className="card card-hover p-4 sm:p-5">
       <div className="flex items-start gap-3.5">
         <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-ink/15 bg-paper text-[19px] font-semibold text-ink"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-paper font-display text-[19px] font-bold text-brand-600"
           aria-hidden
         >
           {source.domain.slice(0, 1) || '?'}

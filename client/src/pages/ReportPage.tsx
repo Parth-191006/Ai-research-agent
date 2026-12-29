@@ -370,7 +370,7 @@ export default function ReportPage() {
                   </Badge>
                 )}
               </div>
-              <h1 className="print-title mt-5 break-words font-display text-[2.2rem] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[2.7rem]">{report.title}</h1>
+              <h1 className="print-title mt-5 break-words font-display text-[2.2rem] font-bold leading-[1.02] tracking-[-0.035em] text-ink sm:text-[2.8rem]">{report.title}</h1>
               <p className="print-muted mt-4 text-[15px] leading-relaxed text-muted">{project.question}</p>
               <dl className="print-muted mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted">
                 <div>

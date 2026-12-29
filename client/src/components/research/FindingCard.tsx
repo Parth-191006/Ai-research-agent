@@ -7,7 +7,7 @@ import { Badge } from '../ui/Badge';
 
 export function FindingCard({ finding }: { finding: FindingRow }) {
   return (
-    <article className="card p-4 sm:p-5">
+    <article className="card card-hover p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="neutral">{CATEGORY_LABEL[finding.category] ?? finding.category}</Badge>
         <VerificationBadge status={finding.verificationStatus} />
@@ -27,7 +27,7 @@ export function FindingCard({ finding }: { finding: FindingRow }) {
       {finding.detail && <p className="mt-1.5 text-base leading-relaxed text-muted">{finding.detail}</p>}
 
       {finding.quote && (
-        <blockquote className="mt-3 flex gap-2.5 rounded-lg border border-line bg-paper px-3.5 py-2.5 text-[13px] italic leading-relaxed text-muted">
+        <blockquote className="mt-3 flex gap-2.5 rounded-xl border border-line border-l-[3px] border-l-ink bg-paper px-3.5 py-2.5 font-serif text-[15px] italic leading-relaxed text-ink-soft">
           <Quote className="mt-1 h-3.5 w-3.5 shrink-0 text-faint" aria-hidden />
           <span>{finding.quote}</span>
         </blockquote>

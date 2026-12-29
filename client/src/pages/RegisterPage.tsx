@@ -51,15 +51,15 @@ export default function RegisterPage() {
   return (
     <AuthLayout>
       <div>
-        <p className="text-[13px] font-medium text-muted">Get started</p>
-        <h1 className="mt-2 font-display text-[2.5rem] font-medium leading-[1.05] tracking-[-0.01em] text-ink">Create your workspace</h1>
+        <p className="font-serif text-[19px] italic leading-none text-brand-600">Get started</p>
+        <h1 className="mt-3 font-display text-[2.5rem] font-bold leading-[0.98] tracking-[-0.035em] text-ink">Create your workspace</h1>
         <p className="mt-2 text-base leading-relaxed text-muted">
           Start with any question. You can pick the depth and scope before the agent begins.
         </p>
 
         {topic && (
-          <div className="mt-5 rounded-lg border border-line bg-paper px-4 py-3 text-base text-ink-soft">
-            <span className="text-[13px] font-semibold text-muted">Your question</span>
+          <div className="mt-5 rounded-2xl border border-line bg-paper px-4 py-3 text-base text-ink-soft">
+            <span className="text-[13px] font-semibold text-brand-600">Your question</span>
             <p className="mt-1 line-clamp-2 leading-relaxed">{topic}</p>
           </div>
         )}
@@ -139,7 +139,7 @@ export default function RegisterPage() {
 
         <p className="mt-7 text-center text-base text-muted">
           Already have an account?{' '}
-          <Link to={loginHref} className="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-2 transition hover:text-muted">
+          <Link to={loginHref} className="font-semibold text-brand-600 underline decoration-brand-500/40 underline-offset-4 transition hover:text-ink">
             Sign in
           </Link>
         </p>

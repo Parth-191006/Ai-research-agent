@@ -73,12 +73,14 @@ function QueryStatusBadge({ q }: { q: QueryRow }) {
 
 function StatCard({ label, value, note, icon: Icon }: { label: string; value: number; note?: string; icon: typeof FileSearch }) {
   return (
-    <div className="card p-4">
-      <div className="flex items-center gap-2 text-muted">
-        <Icon className="h-4 w-4 shrink-0" aria-hidden />
+    <div className="card card-hover p-4 sm:p-5">
+      <div className="flex items-center gap-2.5 text-muted">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-paper text-brand-600">
+          <Icon className="h-4 w-4" aria-hidden />
+        </span>
         <p className="text-[13px] font-medium">{label}</p>
       </div>
-      <p className="mt-2 text-[1.75rem] font-semibold leading-none tracking-tight text-ink">{formatNumber(value)}</p>
+      <p className="mt-3 font-display text-[2.1rem] font-bold leading-none tracking-[-0.035em] text-ink">{formatNumber(value)}</p>
       {note && <p className="mt-1.5 text-[13px] leading-snug text-muted">{note}</p>}
     </div>
   );
@@ -348,7 +350,7 @@ export default function ProjectPage() {
               )}
               <span className="text-[13px] text-muted">Started {formatRelative(project.createdAt)}</span>
             </div>
-            <h1 className="mt-3 break-words font-display text-[2.1rem] font-medium leading-[1.06] tracking-[-0.01em] text-ink sm:text-[2.6rem]">{project.title}</h1>
+            <h1 className="mt-3 break-words font-display text-[2.1rem] font-bold leading-[1.0] tracking-[-0.035em] text-ink sm:text-[2.8rem]">{project.title}</h1>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted">{project.question}</p>
           </div>
 
@@ -373,8 +375,8 @@ export default function ProjectPage() {
             <div className="flex min-w-0 items-center gap-3">
               <span
                 className={cn(
-                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
-                  running && 'border-line bg-paper text-ink',
+                  'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border',
+                  running && 'border-line bg-paper text-brand-600',
                   completed && 'border-emerald-500/25 bg-emerald-500/10 text-emerald-600',
                   failed && 'border-rose-500/25 bg-rose-500/10 text-rose-500',
                 )}
@@ -452,7 +454,7 @@ export default function ProjectPage() {
         {report && (
           <div className="card mt-5 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-ink">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                 <BookOpen className="h-[18px] w-[18px]" aria-hidden />
               </span>
               <div className="min-w-0">
@@ -487,7 +489,7 @@ export default function ProjectPage() {
         </section>
 
         {/* Tabs */}
-        <div className="mt-8 flex flex-wrap gap-1 border-b border-line" role="tablist" aria-label="Project views">
+        <div className="mt-8 inline-flex max-w-full flex-wrap gap-1 rounded-2xl border border-line bg-card p-1.5 shadow-card" role="tablist" aria-label="Project views">
           {tabs.map((t) => (
             <button
               key={t.key}
@@ -496,16 +498,22 @@ export default function ProjectPage() {
               aria-selected={tab === t.key}
               onClick={() => setTab(t.key)}
               className={cn(
-                'relative flex items-center gap-2 px-3.5 py-2.5 text-base font-medium transition',
-                tab === t.key ? 'text-ink' : 'text-muted hover:text-ink-soft',
+                'inline-flex min-h-10 items-center gap-2 rounded-xl px-3.5 py-2 text-[15px] font-medium transition-all active:scale-[0.98]',
+                tab === t.key ? 'bg-ink text-white shadow-sm' : 'text-muted hover:bg-paper hover:text-ink',
               )}
             >
               <t.icon className="h-4 w-4" aria-hidden />
               {t.label}
               {t.count !== undefined && (
-                <span className="rounded-full bg-ink/[0.045] px-1.5 py-0.5 text-[13px] font-medium text-muted">{t.count}</span>
+                <span
+                  className={cn(
+                    'rounded-full px-2 py-0.5 text-[13px] font-medium',
+                    tab === t.key ? 'bg-white/15 text-white' : 'bg-paper text-muted',
+                  )}
+                >
+                  {t.count}
+                </span>
               )}
-              {tab === t.key && <span className="absolute inset-x-2 -bottom-px h-0.5 bg-ink" aria-hidden />}
             </button>
           ))}
         </div>
@@ -572,7 +580,7 @@ export default function ProjectPage() {
             ) : (
               <>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex gap-1 rounded-lg border border-line bg-card p-1">
+                  <div className="flex gap-1 rounded-full border border-line bg-card p-1">
                     {(
                       [
                         { value: 'all', label: `All (${findings.length})` },
@@ -585,7 +593,7 @@ export default function ProjectPage() {
                         type="button"
                         onClick={() => setFindingFilter(option.value)}
                         className={cn(
-                          'rounded-lg px-3 py-1.5 text-[13px] font-medium transition',
+                          'inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all active:scale-[0.97]',
                           findingFilter === option.value ? 'bg-ink text-white shadow-card' : 'text-muted hover:text-ink',
                         )}
                       >

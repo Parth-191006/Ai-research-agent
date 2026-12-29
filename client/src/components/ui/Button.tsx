@@ -6,20 +6,20 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'pape
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/45 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap select-none';
+  'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/55 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap select-none';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700',
-  secondary: 'border border-line-strong bg-card text-ink hover:border-ink/40 hover:bg-paper',
-  ghost: 'text-muted hover:bg-ink/[0.05] hover:text-ink',
+  primary: 'bg-ink text-white shadow-card hover:bg-brand-600 hover:shadow-lift',
+  secondary: 'border border-line-strong bg-card text-ink hover:border-ink hover:bg-paper',
+  ghost: 'text-muted hover:bg-ink/[0.06] hover:text-ink',
   danger: 'bg-rose-500 text-white hover:bg-rose-600',
-  paper: 'border border-line-strong bg-card text-ink hover:bg-paper',
-  onDark: 'bg-brand-600 text-white hover:bg-brand-700',
+  paper: 'border border-line-strong bg-card text-ink hover:border-ink hover:bg-paper',
+  onDark: 'bg-highlight text-ink hover:bg-white',
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3.5 text-[13px]',
-  md: 'h-10 px-4 text-[15px]',
+  sm: 'h-9 px-4 text-[13px]',
+  md: 'h-10 px-5 text-[15px]',
   lg: 'h-12 px-6 text-base',
   icon: 'h-10 w-10',
 };

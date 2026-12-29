@@ -28,12 +28,12 @@ export default function AppLayout() {
   };
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-[#151b29] text-[#fffdf9]">
-      <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-        <Logo to="/app" onDark />
+    <div className="flex h-full flex-col bg-card text-ink">
+      <div className="flex h-[4.5rem] items-center justify-between border-b border-line px-5">
+        <Logo to="/app" />
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-paper hover:text-ink lg:hidden"
           onClick={() => setDrawerOpen(false)}
           aria-label="Close navigation"
         >
@@ -41,9 +41,9 @@ export default function AppLayout() {
         </button>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-5" aria-label="Workspace">
-        <p className="px-3 pb-2 font-display text-[15px] italic text-[#f3d58b]">Workspace</p>
-        <div className="space-y-1">
+      <nav className="flex-1 overflow-y-auto px-4 py-5" aria-label="Workspace">
+        <p className="px-3 pb-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-faint">Workspace</p>
+        <div className="space-y-1.5">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -51,39 +51,56 @@ export default function AppLayout() {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
+                  'group flex min-h-11 items-center gap-3 rounded-2xl px-3.5 py-2.5 text-base font-medium transition-all duration-150',
                   isActive
-                    ? 'bg-white/[0.09] text-[#fffdf9] before:absolute before:bottom-2 before:left-0 before:top-2 before:w-[3px] before:rounded-full before:bg-[#f3d58b]'
-                    : 'text-white/65 hover:bg-white/[0.06] hover:text-[#fffdf9]',
+                    ? 'bg-ink text-white shadow-card'
+                    : 'text-muted hover:bg-paper hover:text-ink',
                 )
               }
             >
-              <item.icon className="h-[18px] w-[18px]" aria-hidden />
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  <span
+                    className={cn(
+                      'flex h-7 w-7 items-center justify-center rounded-lg transition-colors',
+                      isActive ? 'bg-highlight text-ink' : 'bg-paper text-muted group-hover:bg-card group-hover:text-brand-600',
+                    )}
+                  >
+                    <item.icon className="h-4 w-4" aria-hidden />
+                  </span>
+                  {item.label}
+                </>
+              )}
             </NavLink>
           ))}
         </div>
 
-        <p className="mt-7 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-[13px] leading-relaxed text-white/65">
-          Every stage is logged from real events. Every claim in a report links to the page it came from.
-        </p>
+        <div className="mt-7 rounded-2xl border border-line bg-paper p-4">
+          <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink">
+            <span className="h-2 w-2 rounded-full bg-brand-500" aria-hidden />
+            How Vellum works
+          </span>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+            Every stage is logged from real events. Every claim in a report links to the page it came from.
+          </p>
+        </div>
       </nav>
 
-      <div className="border-t border-white/10 p-3">
-        <div className="flex items-center gap-3 px-1 py-2">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3d58b] text-[13px] font-semibold text-[#151923]">
+      <div className="border-t border-line p-3">
+        <div className="flex items-center gap-3 rounded-2xl px-1 py-2">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-[13px] font-bold text-highlight">
             {initials(user?.name || '?')}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-medium text-[#fffdf9]">{user?.name}</p>
-            <p className="truncate text-[13px] text-white/55">{user?.email}</p>
+            <p className="truncate text-[15px] font-semibold text-ink">{user?.name}</p>
+            <p className="truncate text-[13px] text-muted">{user?.email}</p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
             title="Sign out"
             aria-label="Sign out"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-brand-50 hover:text-brand-600"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -94,14 +111,14 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-white/10 lg:block">{sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-line lg:block">{sidebar}</aside>
 
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/10 bg-[#151b29] px-4 lg:hidden">
-        <Logo to="/app" onDark />
+      <header className="sticky top-0 z-30 flex h-[4.5rem] items-center justify-between border-b border-line bg-card px-4 lg:hidden">
+        <Logo to="/app" />
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white hover:bg-white/10"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink transition hover:bg-line"
           aria-label="Open navigation"
         >
           <Menu className="h-5 w-5" />
@@ -110,8 +127,8 @@ export default function AppLayout() {
 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-[#151923]/50" onClick={() => setDrawerOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-white/10 bg-[#151b29] shadow-lift">{sidebar}</div>
+          <div className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]" onClick={() => setDrawerOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-line bg-card shadow-lift animate-float-in">{sidebar}</div>
         </div>
       )}
 

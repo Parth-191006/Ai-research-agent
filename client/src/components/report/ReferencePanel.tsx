@@ -69,7 +69,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
               itemRefs.current[ref.index] = el;
             }}
             className={cn(
-              'rounded-lg border transition',
+              'rounded-2xl border transition',
               open ? 'ref-highlight border-line-strong bg-paper' : 'border-line bg-raised hover:border-line-strong',
             )}
           >
@@ -79,7 +79,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
               aria-expanded={open}
               className="flex w-full items-start gap-3 p-3.5 text-left"
             >
-              <span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-lg border border-line bg-paper px-1.5 text-[13px] font-medium text-muted">
+              <span className="mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-lg border border-line bg-paper px-1.5 text-[13px] font-semibold text-muted">
                 {ref.index}
               </span>
               <span className="min-w-0 flex-1">
@@ -127,7 +127,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
                   href={ref.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-card px-3 py-2 text-[13px] font-medium text-ink transition hover:border-line-strong hover:bg-ink/[0.06]"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border border-line-strong bg-card px-3 py-2 text-[13px] font-semibold text-ink transition-all hover:border-ink hover:bg-paper active:scale-[0.99]"
                 >
                   Open original source <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 </a>
