@@ -130,7 +130,7 @@ export default function NewResearchPage() {
                   maxLength={140}
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  placeholder="e.g. Congestion charges: effects and evidence"
+                  placeholder="e.g. Congestion charges: effects"
                 />
               </Field>
 
