@@ -15,31 +15,31 @@ export function FindingCard({ finding }: { finding: FindingRow }) {
           {[1, 2, 3, 4, 5].map((n) => (
             <span
               key={n}
-              className={cn('h-1.5 w-1.5 rounded-full', n <= finding.importance ? 'bg-brand-600' : 'bg-ink/[0.08]')}
+              className={cn('h-1.5 w-1.5 rounded-full', n <= finding.importance ? 'bg-ink' : 'bg-ink/[0.12]')}
               aria-hidden
             />
           ))}
-          <span className="ml-1 text-[11px] text-muted">importance</span>
+          <span className="ml-1 text-[13px] text-muted">importance</span>
         </span>
       </div>
 
       <p className="mt-3 text-[15px] font-medium leading-relaxed text-ink">{finding.claim}</p>
-      {finding.detail && <p className="mt-1.5 text-sm leading-relaxed text-muted">{finding.detail}</p>}
+      {finding.detail && <p className="mt-1.5 text-base leading-relaxed text-muted">{finding.detail}</p>}
 
       {finding.quote && (
-        <blockquote className="mt-3 flex gap-2.5 rounded-[3px] border border-line bg-ink/[0.03] px-3.5 py-2.5 text-[13px] italic leading-relaxed text-muted">
-          <Quote className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600/70" aria-hidden />
+        <blockquote className="mt-3 flex gap-2.5 rounded-lg border border-line bg-paper px-3.5 py-2.5 text-[13px] italic leading-relaxed text-muted">
+          <Quote className="mt-1 h-3.5 w-3.5 shrink-0 text-faint" aria-hidden />
           <span>{finding.quote}</span>
         </blockquote>
       )}
 
       {finding.verificationNote && (
-        <p className="mt-3 text-xs leading-relaxed text-muted">
-          <span className="font-semibold uppercase tracking-wider text-muted">Verifier:</span> {finding.verificationNote}
+        <p className="mt-3 text-[13px] leading-relaxed text-muted">
+          <span className="font-semibold text-muted">Verifier:</span> {finding.verificationNote}
         </p>
       )}
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
         {finding.source ? (
           <a
             href={finding.source.url}

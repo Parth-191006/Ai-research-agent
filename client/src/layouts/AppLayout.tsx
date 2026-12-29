@@ -28,12 +28,12 @@ export default function AppLayout() {
   };
 
   const sidebar = (
-    <div className="panel-dark relative flex h-full flex-col overflow-hidden text-paper">
-      <div className="relative flex h-16 items-center justify-between border-b border-white/10 px-5">
-        <Logo to="/app" inverted />
+    <div className="flex h-full flex-col bg-card text-ink">
+      <div className="flex h-16 items-center justify-between border-b border-line px-5">
+        <Logo to="/app" />
         <button
           type="button"
-          className="rounded-[2px] p-1.5 text-paper/60 hover:bg-white/10 hover:text-white lg:hidden"
+          className="rounded-lg p-2 text-muted hover:bg-paper hover:text-ink lg:hidden"
           onClick={() => setDrawerOpen(false)}
           aria-label="Close navigation"
         >
@@ -41,57 +41,46 @@ export default function AppLayout() {
         </button>
       </div>
 
-      <nav className="relative mt-2 flex-1 overflow-y-auto px-3 py-4">
-        <p className="px-2 pb-3 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-paper/60">Index</p>
+      <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Workspace">
         <div className="space-y-1">
-          {NAV_ITEMS.map((item, i) => (
+          {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'group flex items-center gap-3 border-l-2 px-3 py-2.5 text-[13.5px] font-medium transition-colors',
-                  isActive
-                    ? 'border-brand-500 bg-paper text-ink'
-                    : 'border-transparent text-paper/65 hover:border-white/30 hover:bg-white/[0.06] hover:text-paper',
+                  'flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
+                  isActive ? 'bg-brand-600/[0.07] text-brand-600' : 'text-muted hover:bg-paper hover:text-ink',
                 )
               }
             >
-              <span className="font-mono text-[10px] tracking-[0.08em] opacity-55">{String(i + 1).padStart(2, '0')}</span>
-              <item.icon className="h-[16px] w-[16px]" aria-hidden />
+              <item.icon className="h-[18px] w-[18px]" aria-hidden />
               {item.label}
             </NavLink>
           ))}
         </div>
 
-        <div className="mt-8 border border-white/15 p-4">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-brand-300">The method</p>
-          <p className="mt-2 text-[12.5px] leading-relaxed text-paper/60">
-            Plans, searches, reads, verifies and writes. Eleven logged stages, zero simulated steps.
-          </p>
-          <div className="mt-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/65">
-            <span className="h-1.5 w-1.5 bg-brand-500" aria-hidden /> Live evidence
-            <span className="h-1.5 w-1.5 bg-electric" aria-hidden /> Cited report
-          </div>
-        </div>
+        <p className="mt-6 rounded-lg border border-line bg-paper px-3.5 py-3 text-[13px] leading-relaxed text-muted">
+          Every stage is logged from real events. Every claim in a report links to the page it came from.
+        </p>
       </nav>
 
-      <div className="relative border-t border-white/10 p-3">
+      <div className="border-t border-line p-3">
         <div className="flex items-center gap-3 px-1 py-2">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-brand-600 font-display text-[15px] font-semibold text-paper">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white">
             {initials(user?.name || '?')}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-medium text-paper">{user?.name}</p>
-            <p className="truncate font-mono text-[10.5px] text-paper/50">{user?.email}</p>
+            <p className="truncate text-[15px] font-medium text-ink">{user?.name}</p>
+            <p className="truncate text-[13px] text-muted">{user?.email}</p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
             title="Sign out"
             aria-label="Sign out"
-            className="rounded-[2px] p-2 text-paper/55 transition hover:bg-white/10 hover:text-white"
+            className="rounded-lg p-2 text-muted transition-colors hover:bg-paper hover:text-ink"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -102,14 +91,14 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-ink lg:block">{sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-line lg:block">{sidebar}</aside>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ink/15 bg-paper/95 px-4 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-paper px-4 lg:hidden">
         <Logo to="/app" />
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="rounded-[2px] p-2 text-ink-soft hover:bg-ink/[0.06]"
+          className="rounded-lg p-2 text-ink hover:bg-ink/[0.05]"
           aria-label="Open navigation"
         >
           <Menu className="h-5 w-5" />
@@ -118,8 +107,8 @@ export default function AppLayout() {
 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 animate-fade-in bg-ink/60 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-72 animate-fade-up overflow-hidden border-r border-ink">{sidebar}</div>
+          <div className="absolute inset-0 bg-ink/35" onClick={() => setDrawerOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-line bg-card">{sidebar}</div>
         </div>
       )}
 

@@ -37,8 +37,8 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
       <div className="flex items-start gap-4">
         <div
           className={cn(
-            'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] border',
-            active && 'border-brand-500/25 bg-brand-500/[0.08] text-brand-600',
+            'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
+            active && 'border-line bg-paper text-ink',
             completed && 'border-emerald-500/25 bg-emerald-500/10 text-emerald-600',
             failed && 'border-rose-500/25 bg-rose-500/10 text-rose-500',
             item.status === 'PENDING' && 'border-line-strong bg-ink/[0.045] text-muted',
@@ -52,7 +52,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="min-w-0 flex-1 truncate font-display text-[19px] font-semibold text-ink">
+            <h3 className="min-w-0 flex-1 truncate text-[19px] font-semibold text-ink">
               {item.title}
             </h3>
             <StatusBadge status={item.status} />
@@ -60,18 +60,18 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
 
           <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted">{item.question}</p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
-            <Badge tone="neutral" className="text-[10.5px]">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-muted">
+            <Badge tone="neutral" className="text-[13px]">
               {DEPTH_LABEL[item.depth]}
             </Badge>
             <span>{formatRelative(item.updatedAt)}</span>
-            {stageLabel && <span className="text-brand-700">{stageLabel}</span>}
+            {stageLabel && <span className="text-muted">{stageLabel}</span>}
             {item.counts.sources > 0 && <span>{item.counts.sources} sources</span>}
             {item.counts.findings > 0 && <span>{item.counts.findings} findings</span>}
             {item.report && <span>{item.report.wordCount.toLocaleString()} words</span>}
           </div>
 
-          {failed && item.error && <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-rose-500/80">{item.error}</p>}
+          {failed && item.error && <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-rose-500">{item.error}</p>}
         </div>
 
         <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center">
@@ -85,7 +85,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               title={item.isSaved ? 'Remove from saved' : 'Save report'}
               aria-label={item.isSaved ? 'Remove from saved' : 'Save report'}
               className={cn(
-                'rounded-[3px] p-2 transition hover:bg-ink/[0.06]',
+                'rounded-lg p-2 transition hover:bg-ink/[0.06]',
                 item.isSaved ? 'text-brand-600' : 'text-muted hover:text-ink-soft',
               )}
             >
@@ -101,7 +101,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               }}
               title="Open report"
               aria-label="Open report"
-              className="rounded-[3px] p-2 text-muted transition hover:bg-ink/[0.06] hover:text-brand-600"
+              className="rounded-lg p-2 text-muted transition hover:bg-ink/[0.06] hover:text-brand-600"
             >
               <FileText className="h-4 w-4" aria-hidden />
             </button>
@@ -114,7 +114,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
             }}
             title="Rename"
             aria-label="Rename project"
-            className="rounded-[3px] p-2 text-muted transition hover:bg-ink/[0.06] hover:text-ink-soft"
+            className="rounded-lg p-2 text-muted transition hover:bg-ink/[0.06] hover:text-ink-soft"
           >
             <Pencil className="h-4 w-4" aria-hidden />
           </button>
@@ -126,7 +126,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
             }}
             title="Delete"
             aria-label="Delete project"
-            className="rounded-[3px] p-2 text-muted transition hover:bg-rose-500/10 hover:text-rose-500"
+            className="rounded-lg p-2 text-muted transition hover:bg-rose-500/10 hover:text-rose-500"
           >
             <Trash2 className="h-4 w-4" aria-hidden />
           </button>

@@ -45,12 +45,12 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <div>
-        <p className="eyebrow">Welcome back</p>
-        <h1 className="mt-3 font-display text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">Sign in to Vellum</h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted">Continue your research and open your saved reports.</p>
+        <p className="text-[13px] font-medium text-muted">Welcome back</p>
+        <h1 className="mt-3 text-[2.3rem] font-semibold leading-[1.08] text-ink">Sign in to Vellum</h1>
+        <p className="mt-2 text-base leading-relaxed text-muted">Continue your research and open your saved reports.</p>
 
         {error && (
-          <div role="alert" className="mt-6 rounded-[3px] border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm text-rose-500">
+          <div role="alert" className="mt-6 rounded-lg border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-base text-rose-500">
             {error}
           </div>
         )}
@@ -88,7 +88,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-[3px] p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -102,9 +102,9 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <p className="mt-7 text-center text-sm text-muted">
+        <p className="mt-7 text-center text-base text-muted">
           New to Vellum?{' '}
-          <Link to={registerHref} className="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-2 transition hover:text-brand-700">
+          <Link to={registerHref} className="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-2 transition hover:text-muted">
             Create an account
           </Link>
         </p>

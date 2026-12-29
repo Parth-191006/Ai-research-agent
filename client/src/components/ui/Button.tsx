@@ -6,23 +6,22 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'pape
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-[3px] font-semibold tracking-[-0.005em] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap select-none';
+  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/45 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap select-none';
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    'border border-ink bg-brand-600 text-paper shadow-[3px_3px_0_0_#14130F] hover:bg-brand-700 hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_#14130F] active:translate-x-0 active:translate-y-0 active:shadow-[1px_1px_0_0_#14130F]',
-  secondary: 'border border-ink/25 bg-card text-ink hover:border-ink hover:bg-raised active:translate-y-px',
-  ghost: 'text-muted hover:bg-ink/[0.06] hover:text-ink',
-  danger: 'border border-ink bg-rose-500 text-paper shadow-[3px_3px_0_0_#14130F] hover:bg-rose-600 active:translate-x-0 active:translate-y-0 active:shadow-[1px_1px_0_0_#14130F]',
-  paper: 'border border-paper bg-paper text-ink hover:border-brand-600 hover:bg-brand-600 hover:text-paper active:translate-y-px',
-  onDark: 'border border-white/30 bg-transparent text-paper hover:border-white hover:bg-white/10 hover:text-white active:translate-y-px',
+  primary: 'bg-brand-600 text-white hover:bg-brand-700',
+  secondary: 'border border-line-strong bg-card text-ink hover:border-ink/40 hover:bg-paper',
+  ghost: 'text-muted hover:bg-ink/[0.05] hover:text-ink',
+  danger: 'bg-rose-500 text-white hover:bg-rose-600',
+  paper: 'border border-line-strong bg-card text-ink hover:bg-paper',
+  onDark: 'bg-brand-600 text-white hover:bg-brand-700',
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs',
-  md: 'h-10 px-4 text-[13.5px]',
-  lg: 'h-12 px-6 text-[15px]',
-  icon: 'h-9 w-9',
+  sm: 'h-9 px-3.5 text-[13px]',
+  md: 'h-10 px-4 text-[15px]',
+  lg: 'h-12 px-6 text-base',
+  icon: 'h-10 w-10',
 };
 
 export function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', className?: string): string {

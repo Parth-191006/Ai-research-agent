@@ -18,7 +18,7 @@ export function StatusBadge({ status, className }: { status: ProjectStatus; clas
 export function VerificationBadge({ status, className }: { status: VerificationStatus; className?: string }) {
   const meta = VERIFICATION_META[status] ?? { label: status, tone: 'neutral' as const };
   return (
-    <Badge tone={meta.tone} className={cn('text-[10.5px]', className)}>
+    <Badge tone={meta.tone} className={cn('text-[13px]', className)}>
       {meta.label}
     </Badge>
   );

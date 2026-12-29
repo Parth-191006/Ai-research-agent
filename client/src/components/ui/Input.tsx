@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 export const inputClass =
-  'w-full rounded-[2px] border border-line-strong bg-raised px-3.5 py-2.5 text-sm text-ink placeholder:text-faint outline-none transition focus:border-ink focus:ring-2 focus:ring-brand-500/20 disabled:opacity-60';
+  'w-full rounded-lg border border-line-strong bg-raised px-3.5 py-2.5 text-base text-ink placeholder:text-faint outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 disabled:opacity-60';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input(
   { className, ...rest },
@@ -46,13 +46,13 @@ export function Field({
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={htmlFor} className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink">
+        <label htmlFor={htmlFor} className="text-base font-semibold text-ink">
           {label}
         </label>
-        {optional && <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Optional</span>}
+        {optional && <span className="text-[13px] text-faint">Optional</span>}
       </div>
       {children}
-      {hint && <p className="text-xs leading-relaxed text-muted">{hint}</p>}
+      {hint && <p className="text-[13px] leading-relaxed text-muted">{hint}</p>}
     </div>
   );
 }

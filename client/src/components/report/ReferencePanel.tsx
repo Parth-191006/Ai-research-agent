@@ -25,7 +25,7 @@ function PanelImage({ src, href }: { src: string; href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className="block overflow-hidden rounded-[2px] border border-line bg-ink/[0.04]"
+      className="block overflow-hidden rounded-lg border border-line bg-ink/[0.04]"
     >
       <img
         src={src}
@@ -52,7 +52,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
 
   if (references.length === 0) {
     return (
-      <p className="rounded-[3px] border border-line bg-ink/[0.03] p-4 text-sm leading-relaxed text-muted">
+      <p className="rounded-lg border border-line bg-ink/[0.03] p-4 text-base leading-relaxed text-muted">
         This report has no cited sources. Check the Research Limitations section for why evidence may be missing.
       </p>
     );
@@ -69,8 +69,8 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
               itemRefs.current[ref.index] = el;
             }}
             className={cn(
-              'rounded-[3px] border transition',
-              open ? 'ref-highlight border-brand-600/50 bg-brand-500/[0.06]' : 'border-line bg-raised hover:border-line-strong',
+              'rounded-lg border transition',
+              open ? 'ref-highlight border-line-strong bg-paper' : 'border-line bg-raised hover:border-line-strong',
             )}
           >
             <button
@@ -79,12 +79,12 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
               aria-expanded={open}
               className="flex w-full items-start gap-3 p-3.5 text-left"
             >
-              <span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[2px] border border-brand-500/30 bg-brand-500/10 px-1.5 font-mono text-[10px] font-medium text-brand-700">
+              <span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-lg border border-line bg-paper px-1.5 text-[13px] font-medium text-muted">
                 {ref.index}
               </span>
               <span className="min-w-0 flex-1">
                 <span className={cn('block text-[13px] font-medium leading-snug text-ink', !open && 'line-clamp-2')}>{ref.title}</span>
-                <span className="mt-1 block text-[11px] text-muted">
+                <span className="mt-1 block text-[13px] text-muted">
                   {ref.domain}
                   {ref.publishedAt ? ` · ${ref.publishedAt}` : ''}
                   {ref.isPdf ? ' · PDF' : ''}
@@ -94,13 +94,13 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
             </button>
 
             {open && (
-              <div className="space-y-3 border-t border-line px-3.5 pb-3.5 pt-3 text-xs leading-relaxed text-muted">
+              <div className="space-y-3 border-t border-line px-3.5 pb-3.5 pt-3 text-[13px] leading-relaxed text-muted">
                 {ref.imageUrl && <PanelImage src={ref.imageUrl} href={ref.url} />}
                 <a
                   href={ref.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="block break-all font-mono text-[11px] text-brand-600 transition hover:text-brand-600"
+                  className="block break-all text-[13px] text-brand-600 transition hover:underline"
                 >
                   {ref.url}
                 </a>
@@ -111,7 +111,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
 
                 {ref.claims && ref.claims.length > 0 && (
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">Claims drawn from this source</p>
+                    <p className="text-[13px] font-semibold text-muted">Claims drawn from this source</p>
                     <ul className="mt-1.5 space-y-1.5">
                       {ref.claims.map((claim, i) => (
                         <li key={i} className="flex gap-2">
@@ -127,7 +127,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
                   href={ref.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[3px] border border-line-strong bg-ink/[0.045] text-xs font-medium text-ink transition hover:border-line-strong hover:bg-ink/[0.06]"
+                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-card text-[13px] font-medium text-ink transition hover:border-line-strong hover:bg-ink/[0.06]"
                 >
                   Open original source <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 </a>

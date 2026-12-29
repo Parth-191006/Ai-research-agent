@@ -10,8 +10,8 @@ export default function ProtectedRoute() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-paper">
         <div className="flex flex-col items-center gap-3 text-muted">
-          <Loader2 className="h-6 w-6 animate-spin text-brand-600" />
-          <p className="text-sm">Checking your session…</p>
+          <Loader2 className="h-6 w-6 animate-spin text-muted" />
+          <p className="text-base">Checking your session…</p>
         </div>
       </div>
     );

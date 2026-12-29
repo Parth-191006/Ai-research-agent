@@ -36,7 +36,7 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 const TONES: Record<string, string> = {
-  PLAN: 'border-brand-500/25 bg-brand-500/10 text-brand-600',
+  PLAN: 'border-line bg-paper text-ink',
   QUERY: 'border-sky-400/25 bg-sky-400/10 text-sky-500',
   SOURCE: 'border-sky-400/20 bg-sky-400/[0.07] text-sky-500',
   READ: 'border-sky-400/25 bg-sky-400/10 text-sky-500',
@@ -62,18 +62,18 @@ export function ActivityFeed({ activities, running }: { activities: Activity[]; 
   return (
     <div
       ref={scrollRef}
-      className="max-h-[600px] min-h-[320px] overflow-y-auto rounded-[3px] border border-line bg-raised p-2"
+      className="max-h-[600px] min-h-[320px] overflow-y-auto rounded-lg border border-line bg-raised p-2"
       aria-live="polite"
     >
       {activities.length === 0 && (
         <div className="flex h-full min-h-[300px] flex-col items-center justify-center gap-2 text-center text-muted">
           {running ? (
             <>
-              <span className="h-2 w-2 animate-pulse-dot rounded-full bg-brand-600" />
-              <p className="text-sm">Waiting for the first events…</p>
+              <span className="h-2 w-2 animate-pulse-dot rounded-full bg-emerald-500" />
+              <p className="text-base">Waiting for the first events…</p>
             </>
           ) : (
-            <p className="text-sm">No activity was recorded for this project.</p>
+            <p className="text-base">No activity was recorded for this project.</p>
           )}
         </div>
       )}
@@ -84,12 +84,12 @@ export function ActivityFeed({ activities, running }: { activities: Activity[]; 
           if (activity.type === 'STAGE') {
             return (
               <li key={activity.id} className="flex items-center gap-3 px-3 pb-1 pt-4 first:pt-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-[2px] border border-brand-500/25 bg-brand-500/[0.08] text-brand-600">
+                <span className="flex h-5 w-5 items-center justify-center rounded-lg border border-line bg-paper text-ink">
                   <Flag className="h-3 w-3" aria-hidden />
                 </span>
-                <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-soft">{activity.message}</p>
+                <p className=" text-[13px] font-medium text-ink-soft">{activity.message}</p>
                 <span className="h-px flex-1 bg-ink/[0.045]" />
-                <span className="font-mono text-[10px] text-faint">{formatTime(activity.createdAt)}</span>
+                <span className=" text-[13px] text-faint">{formatTime(activity.createdAt)}</span>
               </li>
             );
           }
@@ -97,13 +97,13 @@ export function ActivityFeed({ activities, running }: { activities: Activity[]; 
             <li
               key={activity.id}
               className={cn(
-                'flex items-start gap-3 rounded-[3px] px-3 py-2.5',
-                i === activities.length - 1 && running && 'animate-fade-in',
+                'flex items-start gap-3 rounded-lg px-3 py-2.5',
+                i === activities.length - 1 && running && '',
                 activity.type === 'WARNING' && 'bg-amber-400/[0.04]',
                 activity.type === 'ERROR' && 'bg-rose-500/[0.05]',
               )}
             >
-              <span className={cn('mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border', TONES[activity.type] ?? TONES.INFO)}>
+              <span className={cn('mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border', TONES[activity.type] ?? TONES.INFO)}>
                 <Icon className="h-3.5 w-3.5" aria-hidden />
               </span>
               <p
@@ -114,13 +114,13 @@ export function ActivityFeed({ activities, running }: { activities: Activity[]; 
               >
                 {activity.message}
               </p>
-              <span className="mt-0.5 shrink-0 font-mono text-[10px] text-faint">{formatTime(activity.createdAt)}</span>
+              <span className="mt-0.5 shrink-0 text-[13px] text-faint">{formatTime(activity.createdAt)}</span>
             </li>
           );
         })}
         {running && (
-          <li className="flex items-center gap-2 px-3 py-3 text-xs text-muted">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand-600" aria-hidden />
+          <li className="flex items-center gap-2 px-3 py-3 text-[13px] text-muted">
+            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-emerald-500" aria-hidden />
             Working…
           </li>
         )}

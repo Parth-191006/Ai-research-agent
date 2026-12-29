@@ -51,21 +51,21 @@ export default function RegisterPage() {
   return (
     <AuthLayout>
       <div>
-        <p className="eyebrow">Get started</p>
-        <h1 className="mt-3 font-display text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">Create your workspace</h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
+        <p className="text-[13px] font-medium text-muted">Get started</p>
+        <h1 className="mt-3 text-[2.3rem] font-semibold leading-[1.08] text-ink">Create your workspace</h1>
+        <p className="mt-2 text-base leading-relaxed text-muted">
           Start with any question. You can pick the depth and scope before the agent begins.
         </p>
 
         {topic && (
-          <div className="mt-5 rounded-[3px] border border-brand-500/20 bg-brand-500/[0.07] px-4 py-3 text-sm text-ink-soft">
-            <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">Your question</span>
+          <div className="mt-5 rounded-lg border border-line bg-paper px-4 py-3 text-base text-ink-soft">
+            <span className="text-[13px] font-semibold text-muted">Your question</span>
             <p className="mt-1 line-clamp-2 leading-relaxed">{topic}</p>
           </div>
         )}
 
         {error && (
-          <div role="alert" className="mt-6 rounded-[3px] border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-sm text-rose-500">
+          <div role="alert" className="mt-6 rounded-lg border border-rose-500/25 bg-rose-500/[0.08] px-4 py-3 text-base text-rose-500">
             {error}
           </div>
         )}
@@ -123,7 +123,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-[3px] p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted transition hover:bg-ink/[0.045] hover:text-ink-soft"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -137,9 +137,9 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-7 text-center text-sm text-muted">
+        <p className="mt-7 text-center text-base text-muted">
           Already have an account?{' '}
-          <Link to={loginHref} className="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-2 transition hover:text-brand-700">
+          <Link to={loginHref} className="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-2 transition hover:text-muted">
             Sign in
           </Link>
         </p>

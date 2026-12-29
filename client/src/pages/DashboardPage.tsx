@@ -164,19 +164,20 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
   };
 
   const statCards = [
-    { label: 'Research projects', value: overview?.total ?? 0, icon: Layers, tone: 'border-ink/15 bg-paper text-brand-600', bar: 'bg-brand-500' },
-    { label: 'Completed reports', value: overview?.completed ?? 0, icon: CheckCircle2, tone: 'border-ink/15 bg-paper text-emerald-600', bar: 'bg-emerald-500' },
-    { label: 'Sources discovered', value: overview?.sources ?? 0, icon: FileSearch, tone: 'border-ink/15 bg-paper text-sky-500', bar: 'bg-sky-400' },
-    { label: 'Findings extracted', value: overview?.findings ?? 0, icon: Sparkles, tone: 'border-ink/15 bg-paper text-amber-500', bar: 'bg-amber-400' },
+    { label: 'Research projects', value: overview?.total ?? 0, icon: Layers },
+    { label: 'Completed reports', value: overview?.completed ?? 0, icon: CheckCircle2 },
+    { label: 'Sources discovered', value: overview?.sources ?? 0, icon: FileSearch },
+    { label: 'Findings extracted', value: overview?.findings ?? 0, icon: Sparkles },
   ];
 
   return (
     <div className="pb-20">
-      <header className="border-b border-line bg-paper/50">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <header className="border-b border-line bg-card">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <div>
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-brand-600">Index / Workspace</p>
-            <h1 className="mt-1 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{savedOnly ? 'Saved reports' : 'Research workspace'}</h1>
+            <h1 className="text-[1.6rem] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[1.85rem]">
+              {savedOnly ? 'Saved reports' : 'Research workspace'}
+            </h1>
           </div>
           <Link to="/app/new" className={buttonClasses('primary', 'md')}>
             <Plus className="h-4 w-4" aria-hidden /> New research
@@ -186,17 +187,13 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
         {!savedOnly && (
-          <section className="panel-dark relative overflow-hidden border border-ink p-6 text-paper shadow-[6px_6px_0_0_rgba(20,19,15,0.16)] sm:p-8">
-            <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.12]" aria-hidden />
-            <div className="relative">
-              <p className="flex items-center gap-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.2em] text-brand-300">
-                <span className="h-2 w-2 bg-brand-500" aria-hidden /> New research
-              </p>
-              <h2 className="mt-3 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.02em] text-paper sm:text-[2.5rem]">What should the agent investigate?</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/65">
+          <section className="card p-5 sm:p-7">
+            <div>
+              <h2 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-ink">What should the agent investigate?</h2>
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
                 Enter a question or topic. Next, choose the depth, scope and preferred sources — or keep the defaults and start right away.
               </p>
-              <div className="mt-6 border border-ink bg-card p-2">
+              <div className="mt-5 rounded-xl border border-line bg-paper p-2 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-600/15">
                 <label htmlFor="quick-topic" className="sr-only">
                   Research topic or question
                 </label>
@@ -213,9 +210,9 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
                   rows={2}
                   maxLength={2000}
                   placeholder="e.g. How have heat pump subsidies changed adoption rates in Europe?"
-                  className="w-full resize-none bg-transparent px-3.5 pb-2 pt-3 text-[15px] leading-relaxed text-ink placeholder:text-muted focus:outline-none"
+                  className="w-full resize-none rounded-lg bg-transparent px-3.5 pb-2 pt-3 text-base leading-relaxed text-ink placeholder:text-muted focus:outline-none"
                 />
-                <div className="flex items-center justify-end border-t border-ink/10 px-1.5 pb-1 pt-2">
+                <div className="flex items-center justify-end border-t border-line px-1.5 pb-1 pt-2">
                   <Button onClick={startQuick} size="md">
                     Configure research <ArrowRight className="h-4 w-4" aria-hidden />
                   </Button>
@@ -228,12 +225,12 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
         {savedOnly && (
           <section className="card flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-brand-500/25 bg-brand-500/10 text-brand-600">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-paper text-ink">
                 <Bookmark className="h-[18px] w-[18px]" aria-hidden />
               </span>
               <div>
-                <h2 className="font-display text-[1.5rem] font-semibold text-ink">Reports you marked as important</h2>
-                <p className="mt-1 text-sm leading-relaxed text-muted">
+                <h2 className="text-[1.5rem] font-semibold text-ink">Reports you marked as important</h2>
+                <p className="mt-1 text-base leading-relaxed text-muted">
                   {overview ? `${overview.saved} saved report${overview.saved === 1 ? '' : 's'}.` : 'Loading…'} Save a report from the viewer to find it here.
                 </p>
               </div>
@@ -244,17 +241,14 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
           </section>
         )}
 
-        <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Workspace summary">
           {statCards.map((card) => (
-            <div key={card.label} className="card card-hover relative overflow-hidden p-4 sm:p-5">
-              <div className={cn('absolute inset-x-0 top-0 h-[3px]', card.bar)} aria-hidden />
-              <div className="flex items-start justify-between gap-3">
-                <p className="pt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{card.label}</p>
-                <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center border', card.tone)}>
-                  <card.icon className="h-4 w-4" aria-hidden />
-                </span>
+            <div key={card.label} className="card p-4 sm:p-5">
+              <div className="flex items-center gap-2 text-muted">
+                <card.icon className="h-4 w-4 shrink-0" aria-hidden />
+                <p className="text-[13px] font-medium">{card.label}</p>
               </div>
-              <p className="mt-1 font-display text-[2.2rem] font-semibold leading-none tracking-tight text-ink">{formatNumber(card.value)}</p>
+              <p className="mt-2 text-[1.9rem] font-semibold leading-none tracking-tight text-ink">{formatNumber(card.value)}</p>
             </div>
           ))}
         </section>
@@ -262,8 +256,8 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
         <section className="mt-10">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="font-display text-[2rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{savedOnly ? 'Saved reports' : 'Research history'}</h2>
-              <p className="mt-0.5 text-sm text-muted">
+              <h2 className="text-[1.4rem] font-semibold leading-tight tracking-[-0.015em] text-ink">{savedOnly ? 'Saved reports' : 'Research history'}</h2>
+              <p className="mt-0.5 text-base text-muted">
                 {loading && items.length === 0 ? 'Loading…' : `${visible.length} project${visible.length === 1 ? '' : 's'}`}
               </p>
             </div>
@@ -282,22 +276,22 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
                   <button
                     type="button"
                     onClick={() => setSearch('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-[2px] p-1 text-muted hover:text-ink-soft"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted hover:text-ink-soft"
                     aria-label="Clear search"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 )}
               </div>
-              <div className="flex gap-1 rounded-[3px] border border-ink/15 bg-card p-1">
+              <div className="flex gap-1 rounded-lg border border-ink/15 bg-card p-1">
                 {FILTERS.map((filter) => (
                   <button
                     key={filter.value}
                     type="button"
                     onClick={() => setStatusFilter(filter.value)}
                     className={cn(
-                      'rounded-[3px] px-3 py-1.5 text-xs font-medium transition',
-                      statusFilter === filter.value ? 'bg-ink text-paper' : 'text-muted hover:text-ink',
+                      'rounded-lg px-3 py-1.5 text-[13px] font-medium transition',
+                      statusFilter === filter.value ? 'bg-ink text-white shadow-card' : 'text-muted hover:text-ink',
                     )}
                   >
                     {filter.label}
@@ -308,7 +302,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
           </div>
 
           {error && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-rose-500/25 bg-rose-500/[0.07] px-4 py-3 text-sm text-rose-500">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-500/25 bg-rose-500/[0.07] px-4 py-3 text-base text-rose-500">
               <span>{error}</span>
               <Button variant="secondary" size="sm" onClick={() => void load()}>
                 Try again
@@ -321,7 +315,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
               <>
                 {[0, 1, 2].map((n) => (
                   <div key={n} className="card flex animate-pulse items-start gap-4 p-5">
-                    <div className="h-10 w-10 rounded-[3px] bg-ink/[0.045]" />
+                    <div className="h-10 w-10 rounded-lg bg-ink/[0.045]" />
                     <div className="flex-1 space-y-2.5">
                       <div className="h-3.5 w-1/3 rounded-full bg-ink/[0.06]" />
                       <div className="h-3 w-3/4 rounded-full bg-ink/[0.045]" />
@@ -334,10 +328,10 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
 
             {!loading && visible.length === 0 && !error && (
               <div className="card flex flex-col items-center justify-center px-6 py-16 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-[3px] border border-brand-500/25 bg-brand-500/10 text-brand-600">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-paper text-ink">
                   {savedOnly ? <Bookmark className="h-5 w-5" aria-hidden /> : <Telescope className="h-5 w-5" aria-hidden />}
                 </span>
-                <h3 className="mt-4 font-display text-[1.5rem] font-semibold text-ink">
+                <h3 className="mt-4 text-[1.35rem] font-semibold text-ink">
                   {debouncedSearch
                     ? 'No projects match your search'
                     : savedOnly
@@ -346,7 +340,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
                         ? 'Nothing with this status'
                         : 'Your first research project starts here'}
                 </h3>
-                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">
+                <p className="mt-1.5 max-w-sm text-base leading-relaxed text-muted">
                   {debouncedSearch
                     ? 'Try a different word, or clear the search to see everything.'
                     : savedOnly
@@ -418,7 +412,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
           </>
         }
       >
-        <p className="rounded-[3px] border border-line bg-ink/[0.03] px-4 py-3 text-sm text-ink-soft">{deleting?.title}</p>
+        <p className="rounded-lg border border-line bg-ink/[0.03] px-4 py-3 text-base text-ink-soft">{deleting?.title}</p>
       </Modal>
     </div>
   );
