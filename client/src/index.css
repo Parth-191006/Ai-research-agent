@@ -401,6 +401,8 @@
 }
 
 /* ── Print / Save as PDF ────────────────────────────────────────────────── */
+/* Same studio look as the report page: Bricolage title, Schibsted Grotesk
+   headings and tables, Newsreader prose, ink text and burnt-orange citations. */
 @media print {
   @page {
     size: A4;
@@ -409,7 +411,7 @@
   html,
   body {
     background: #fff !important;
-    color: #17191c !important;
+    color: #1e241f !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -443,34 +445,45 @@
     padding: 0 !important;
   }
 
+  .print-area {
+    border-top: 2.5pt solid #121511 !important;
+    padding-top: 11pt !important;
+  }
   .print-header {
     padding-bottom: 12pt !important;
     border-bottom: 0.75pt solid #c6cdc1 !important;
     break-after: avoid;
   }
   .print-header span {
-    padding: 2pt 5pt !important;
-    font-size: 9pt !important;
+    padding: 2pt 6pt !important;
+    border-radius: 999px !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 8.5pt !important;
+    font-weight: 600 !important;
     line-height: 1.4 !important;
   }
   .print-title {
-    margin-top: 10pt !important;
-    color: #000 !important;
-    font-size: 23pt !important;
-    line-height: 1.14 !important;
-    letter-spacing: -0.02em !important;
+    margin-top: 11pt !important;
+    color: #121511 !important;
+    font-family: 'Bricolage Grotesque', 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 24pt !important;
+    font-weight: 700 !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.025em !important;
     break-inside: avoid;
   }
   .print-area > .print-header p {
     margin-top: 8pt !important;
-    color: #333 !important;
+    color: #5d665f !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
     font-size: 10.5pt !important;
     line-height: 1.5 !important;
   }
   .print-muted,
   .print-muted dd,
   .print-muted dt {
-    color: #555 !important;
+    color: #2c332d !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
   }
   .print-header dl {
     margin-top: 9pt !important;
@@ -478,14 +491,20 @@
     font-size: 9pt !important;
   }
   .print-header dt {
-    color: #666 !important;
+    color: #6e776f !important;
+    font-weight: 500 !important;
+  }
+  .print-header dd {
+    color: #121511 !important;
+    font-weight: 600 !important;
   }
 
   .report-prose {
     margin-top: 14pt !important;
-    color: #17191c !important;
+    color: #1e241f !important;
+    font-family: 'Newsreader', Georgia, Cambria, serif !important;
     font-size: 10.5pt !important;
-    line-height: 1.55 !important;
+    line-height: 1.62 !important;
     overflow-wrap: break-word !important;
   }
   .report-prose > h2:first-child {
@@ -498,28 +517,37 @@
     orphans: 3;
     widows: 3;
   }
+  .report-prose h2,
+  .report-prose h3,
+  .report-prose h4 {
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
+    letter-spacing: -0.02em !important;
+  }
   .report-prose h2 {
-    margin: 16pt 0 6pt !important;
-    padding-top: 8pt !important;
-    border-top: 0.5pt solid #dde1e6 !important;
-    color: #000 !important;
+    margin: 18pt 0 7pt !important;
+    padding-top: 9pt !important;
+    border-top: 0.75pt solid #e3e6de !important;
+    color: #121511 !important;
     font-size: 15pt !important;
+    font-weight: 600 !important;
     line-height: 1.2 !important;
     break-after: avoid;
     page-break-after: avoid;
   }
   .report-prose h3 {
-    margin: 11pt 0 4pt !important;
-    color: #000 !important;
+    margin: 12pt 0 4pt !important;
+    color: #121511 !important;
     font-size: 11.5pt !important;
+    font-weight: 600 !important;
     line-height: 1.25 !important;
     break-after: avoid;
     page-break-after: avoid;
   }
   .report-prose h4 {
     margin: 8pt 0 3pt !important;
-    color: #17191c !important;
+    color: #121511 !important;
     font-size: 10.5pt !important;
+    font-weight: 600 !important;
     break-after: avoid;
   }
   .report-prose ul,
@@ -533,51 +561,54 @@
     break-inside: avoid;
   }
   .report-prose li::marker {
-    color: #17191c !important;
+    color: #5d665f !important;
     font-weight: 600;
   }
   .report-prose li > p {
     margin: 2pt 0 !important;
   }
   .report-prose strong {
-    color: #000 !important;
+    color: #121511 !important;
+    font-weight: 600 !important;
   }
   .report-prose em {
-    color: #222 !important;
+    color: #2c332d !important;
   }
   .report-prose a {
-    color: #17191c !important;
+    color: #c4431b !important;
     text-decoration: underline !important;
-    text-decoration-color: #999 !important;
+    text-decoration-color: rgba(196, 67, 27, 0.45) !important;
     text-underline-offset: 2px;
   }
   .report-prose blockquote {
     margin: 8pt 0 !important;
     padding: 6pt 10pt !important;
-    border-left: 2pt solid #b8b4a8 !important;
-    background: #f4f5f1 !important;
-    color: #222 !important;
+    border-left: 2pt solid #c4431b !important;
+    border-radius: 0 4pt 4pt 0 !important;
+    background: #f1f3ed !important;
+    color: #232a24 !important;
     break-inside: avoid;
   }
   .report-prose hr {
     margin: 12pt 0 !important;
-    border-color: #dde1e6 !important;
+    border-color: #e3e6de !important;
   }
   .report-prose code {
-    background: #f1f3ed !important;
-    color: #222 !important;
+    background: #edf0e8 !important;
+    color: #232a24 !important;
     font-size: 0.85em !important;
   }
   .report-prose pre {
     margin: 8pt 0 !important;
     padding: 7pt 9pt !important;
-    border: 0.5pt solid #dde1e6 !important;
-    background: #f4f5f1 !important;
+    border: 0.5pt solid #e3e6de !important;
+    border-radius: 4pt !important;
+    background: #f1f3ed !important;
     break-inside: avoid;
   }
   .report-prose pre code {
     background: none !important;
-    color: #17191c !important;
+    color: #1e241f !important;
   }
   .report-prose .table-wrap {
     margin: 8pt 0 !important;
@@ -587,8 +618,10 @@
   }
   .report-prose table {
     width: 100% !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
     font-size: 8.5pt !important;
     line-height: 1.4 !important;
+    font-variant-numeric: tabular-nums;
   }
   .report-prose thead {
     display: table-header-group;
@@ -596,49 +629,78 @@
   .report-prose th,
   .report-prose td {
     padding: 4pt 5pt !important;
-    border: 0.5pt solid #c9ced5 !important;
-    color: #17191c !important;
+    border: 0.5pt solid #e3e6de !important;
+    color: #1e241f !important;
     break-inside: avoid;
   }
   .report-prose thead th {
     background: #f1f3ed !important;
-    color: #000 !important;
+    color: #121511 !important;
+    font-weight: 600 !important;
   }
   .report-prose tr {
     break-inside: avoid;
   }
 
-  /* Citations: plain raised numbers that stay inside the line box. */
+  /* Citations: raised orange numbers in the UI font, kept inside the line box. */
   .cite-chip {
     display: inline !important;
+    position: relative !important;
+    top: -0.42em !important;
     min-width: 0 !important;
     height: auto !important;
-    margin: 0 0 0 0.08em !important;
-    padding: 0 0.04em !important;
+    margin: 0 0 0 0.06em !important;
+    padding: 0 !important;
     border: none !important;
     background: none !important;
     box-shadow: none !important;
     color: #c4431b !important;
-    font-family: inherit !important;
-    font-size: 0.66em !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 0.68em !important;
     font-weight: 700 !important;
-    line-height: 0 !important;
-    vertical-align: super !important;
+    line-height: 1 !important;
+    vertical-align: baseline !important;
+  }
+  .cite-chip::before {
+    content: none !important;
+  }
+  /* Keep side-by-side citations on one line: [2][3] prints as 2,3. */
+  .cite-chip + .cite-chip {
+    margin-left: 0 !important;
+  }
+  .cite-chip + .cite-chip::before {
+    content: ',' !important;
+    position: static !important;
+    top: auto !important;
+    line-height: 1 !important;
+    vertical-align: baseline !important;
+    color: #c4431b !important;
   }
 
   /* Reference list with source thumbnails */
   .report-prose .report-references {
-    margin-top: 16pt !important;
+    margin-top: 18pt !important;
     font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
   }
   .report-prose .report-references .ref-heading {
-    margin: 0 0 8pt !important;
-    padding-top: 8pt !important;
-    border-top: 0.5pt solid #dde1e6 !important;
-    color: #000 !important;
-    font-size: 14pt !important;
+    margin: 0 0 9pt !important;
+    padding-top: 9pt !important;
+    border-top: 0.75pt solid #e3e6de !important;
+    color: #121511 !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 15pt !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
     break-after: avoid;
     page-break-after: avoid;
+  }
+  .report-prose .report-references .ref-empty {
+    padding: 6pt 9pt !important;
+    border: 0.5pt solid #e3e6de !important;
+    border-radius: 4pt !important;
+    background: #f4f5f1 !important;
+    color: #5d665f !important;
+    font-size: 8.5pt !important;
   }
   .ref-card:first-child {
     break-before: avoid;
@@ -649,8 +711,9 @@
   }
   .ref-card {
     gap: 8pt !important;
-    padding: 5pt 7pt !important;
-    border: 0.5pt solid #dde1e6 !important;
+    padding: 6pt 8pt !important;
+    border: 0.5pt solid #e3e6de !important;
+    border-radius: 4pt !important;
     background: #fff !important;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -658,9 +721,9 @@
   .ref-thumb {
     width: 25mm !important;
     height: 16mm !important;
-    border: 0.5pt solid #dde1e6 !important;
-    border-radius: 1.5pt !important;
-    background: #f1f3ed !important;
+    border: 0.5pt solid #e3e6de !important;
+    border-radius: 2pt !important;
+    background: #edf0e8 !important;
   }
   .ref-thumb img {
     width: 100% !important;
@@ -674,14 +737,17 @@
     min-width: 13pt !important;
     height: 13pt !important;
     padding: 0 3pt !important;
-    border: 0.5pt solid #c9ced5 !important;
-    background: #fff !important;
-    color: #17191c !important;
-    font-size: 9pt !important;
-    font-weight: 600 !important;
+    border: 0.5pt solid #e3e6de !important;
+    border-radius: 3pt !important;
+    background: #f4f5f1 !important;
+    color: #121511 !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
   }
   .report-prose .ref-card .ref-title {
-    color: #000 !important;
+    color: #121511 !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
     font-size: 9pt !important;
     font-weight: 600 !important;
     line-height: 1.35 !important;
@@ -689,13 +755,13 @@
   }
   .report-prose .ref-card .ref-meta {
     margin-top: 2pt !important;
-    color: #555 !important;
+    color: #5d665f !important;
     font-size: 8.5pt !important;
     line-height: 1.4 !important;
   }
   .report-prose .ref-card .ref-url {
     margin-top: 1.5pt !important;
-    color: #555 !important;
+    color: #6e776f !important;
     font-size: 8pt !important;
     line-height: 1.4 !important;
     text-decoration: none !important;
@@ -704,8 +770,9 @@
   .print-area > p.print-muted {
     margin-top: 16pt !important;
     padding-top: 8pt !important;
-    border-top: 0.5pt solid #dde1e6 !important;
-    color: #666 !important;
+    border-top: 0.5pt solid #e3e6de !important;
+    color: #6e776f !important;
+    font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif !important;
     font-size: 8.5pt !important;
     line-height: 1.5 !important;
   }
