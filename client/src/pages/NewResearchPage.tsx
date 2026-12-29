@@ -72,7 +72,7 @@ export default function NewResearchPage() {
     <div className="pb-20">
       <header className="border-b border-line bg-card">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link to="/app" className="inline-flex items-center gap-2 text-base text-muted transition hover:text-ink">
+          <Link to="/app" className="inline-flex min-h-10 items-center gap-2 rounded-lg text-base text-muted transition hover:text-ink">
             <ArrowLeft className="h-4 w-4" aria-hidden /> Dashboard
           </Link>
           <Badge tone="neutral">
@@ -130,7 +130,7 @@ export default function NewResearchPage() {
                   maxLength={140}
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  placeholder="e.g. Congestion charges: air quality and business effects"
+                  placeholder="e.g. Congestion charges: effects and evidence"
                 />
               </Field>
 
@@ -238,7 +238,7 @@ export default function NewResearchPage() {
                         onClick={() => toggleSourceType(option)}
                         aria-pressed={active}
                         className={cn(
-                          'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition',
+                          'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-medium transition',
                           active
                             ? 'border-brand-600 bg-brand-50 text-ink'
                             : 'border-line bg-paper text-muted hover:border-line-strong hover:text-ink',

@@ -329,7 +329,7 @@ export default function ProjectPage() {
     <div className="pb-20">
       <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 lg:py-8">
         <nav className="flex items-center gap-2 text-[13px] text-muted" aria-label="Breadcrumb">
-          <Link to="/app" className="inline-flex items-center gap-1.5 transition hover:text-ink-soft">
+          <Link to="/app" className="-my-2 inline-flex min-h-10 items-center gap-1.5 py-2 transition hover:text-ink-soft">
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Dashboard
           </Link>
           <span className="text-faint">/</span>

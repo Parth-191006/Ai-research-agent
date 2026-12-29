@@ -33,7 +33,7 @@ export default function AppLayout() {
         <Logo to="/app" />
         <button
           type="button"
-          className="rounded-lg p-2 text-muted hover:bg-paper hover:text-ink lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-paper hover:text-ink lg:hidden"
           onClick={() => setDrawerOpen(false)}
           aria-label="Close navigation"
         >
@@ -80,7 +80,7 @@ export default function AppLayout() {
             onClick={handleLogout}
             title="Sign out"
             aria-label="Sign out"
-            className="rounded-lg p-2 text-muted transition-colors hover:bg-paper hover:text-ink"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-paper hover:text-ink"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -98,7 +98,7 @@ export default function AppLayout() {
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="rounded-lg p-2 text-ink hover:bg-ink/[0.05]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-ink/[0.05]"
           aria-label="Open navigation"
         >
           <Menu className="h-5 w-5" />

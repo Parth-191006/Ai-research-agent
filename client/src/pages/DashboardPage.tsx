@@ -179,7 +179,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
               {savedOnly ? 'Saved reports' : 'Research workspace'}
             </h1>
           </div>
-          <Link to="/app/new" className={buttonClasses('primary', 'md')}>
+          <Link to="/app/new" className={buttonClasses('primary', 'md', 'w-full sm:w-auto')}>
             <Plus className="h-4 w-4" aria-hidden /> New research
           </Link>
         </div>
@@ -270,13 +270,13 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search title or question"
                   aria-label="Search research projects"
-                  className="h-10 py-2 pl-10 pr-9"
+                  className="h-11 py-2 pl-10 pr-11"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted hover:text-ink-soft"
+                    className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-muted hover:text-ink-soft"
                     aria-label="Clear search"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -290,7 +290,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
                     type="button"
                     onClick={() => setStatusFilter(filter.value)}
                     className={cn(
-                      'rounded-lg px-3 py-1.5 text-[13px] font-medium transition',
+                      'inline-flex min-h-10 items-center justify-center rounded-lg px-3.5 py-2 text-[13px] font-medium transition',
                       statusFilter === filter.value ? 'bg-ink text-white shadow-card' : 'text-muted hover:text-ink',
                     )}
                   >

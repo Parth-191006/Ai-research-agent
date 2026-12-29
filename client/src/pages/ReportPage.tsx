@@ -47,7 +47,7 @@ function ToolButton({ label, icon: Icon, onClick, active, showLabel = true, disa
       title={label}
       aria-label={label}
       className={cn(
-        'inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium transition disabled:opacity-50',
+        'inline-flex h-10 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium transition disabled:opacity-50',
         active ? 'bg-paper text-ink' : 'text-ink-soft hover:bg-ink/[0.05] hover:text-ink',
       )}
     >
@@ -262,7 +262,7 @@ export default function ReportPage() {
           <button
             type="button"
             onClick={() => navigate(`/app/research/${project.id}`)}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-base text-muted transition hover:bg-ink/[0.045] hover:text-ink"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-base text-muted transition hover:bg-ink/[0.045] hover:text-ink"
             aria-label="Back to project workspace"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
@@ -275,7 +275,7 @@ export default function ReportPage() {
             <button
               type="button"
               onClick={() => setTocOpen((v) => !v)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-ink-soft transition hover:bg-ink/[0.06] hover:text-ink xl:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-ink-soft transition hover:bg-ink/[0.06] hover:text-ink xl:hidden"
               aria-label="Table of contents"
               title="Contents"
             >

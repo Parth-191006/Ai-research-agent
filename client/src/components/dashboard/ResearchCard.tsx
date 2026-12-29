@@ -34,7 +34,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
         completed && item.isSaved && 'border-brand-500/20',
       )}
     >
-      <div className="flex items-start gap-4">
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-3 sm:flex-nowrap">
         <div
           className={cn(
             'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border',
@@ -51,11 +51,11 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="min-w-0 flex-1 truncate text-[19px] font-semibold text-ink">
+          <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+            <h3 className="min-w-0 line-clamp-3 text-[19px] font-semibold leading-snug text-ink sm:flex-1 sm:line-clamp-2">
               {item.title}
             </h3>
-            <StatusBadge status={item.status} />
+            <StatusBadge status={item.status} className="shrink-0" />
           </div>
 
           <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted">{item.question}</p>
@@ -74,7 +74,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
           {failed && item.error && <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-rose-500">{item.error}</p>}
         </div>
 
-        <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center">
+        <div className="flex w-full shrink-0 items-center justify-end gap-1 border-t border-line pt-2 sm:w-auto sm:border-0 sm:pt-0">
           {item.report && (
             <button
               type="button"
@@ -85,7 +85,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               title={item.isSaved ? 'Remove from saved' : 'Save report'}
               aria-label={item.isSaved ? 'Remove from saved' : 'Save report'}
               className={cn(
-                'rounded-lg p-2 transition hover:bg-ink/[0.06]',
+                'inline-flex h-10 w-10 items-center justify-center rounded-lg transition hover:bg-ink/[0.06]',
                 item.isSaved ? 'text-brand-600' : 'text-muted hover:text-ink-soft',
               )}
             >
@@ -101,7 +101,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
               }}
               title="Open report"
               aria-label="Open report"
-              className="rounded-lg p-2 text-muted transition hover:bg-ink/[0.06] hover:text-brand-600"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-ink/[0.06] hover:text-brand-600"
             >
               <FileText className="h-4 w-4" aria-hidden />
             </button>
@@ -114,7 +114,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
             }}
             title="Rename"
             aria-label="Rename project"
-            className="rounded-lg p-2 text-muted transition hover:bg-ink/[0.06] hover:text-ink-soft"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-ink/[0.06] hover:text-ink-soft"
           >
             <Pencil className="h-4 w-4" aria-hidden />
           </button>
@@ -126,7 +126,7 @@ export function ResearchCard({ item, onRename, onDelete, onToggleSave }: Researc
             }}
             title="Delete"
             aria-label="Delete project"
-            className="rounded-lg p-2 text-muted transition hover:bg-rose-500/10 hover:text-rose-500"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:bg-rose-500/10 hover:text-rose-500"
           >
             <Trash2 className="h-4 w-4" aria-hidden />
           </button>

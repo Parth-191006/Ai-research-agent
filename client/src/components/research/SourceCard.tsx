@@ -22,7 +22,7 @@ export function SourceCard({ source }: { source: SourceRow }) {
               href={source.url}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="group inline-flex min-w-0 items-center gap-1.5 text-base font-medium text-ink transition hover:text-brand-600"
+              className="group inline-flex min-h-10 min-w-0 items-center gap-1.5 py-1 text-base font-medium text-ink transition hover:text-brand-600"
             >
               <span className="line-clamp-2">{source.title}</span>
               <ExternalLink className="h-3.5 w-3.5 shrink-0 text-faint transition group-hover:text-brand-500" aria-hidden />
