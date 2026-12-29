@@ -127,7 +127,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
                   href={ref.url}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-card text-[13px] font-medium text-ink transition hover:border-line-strong hover:bg-ink/[0.06]"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-line-strong bg-card px-3 py-2 text-[13px] font-medium text-ink transition hover:border-line-strong hover:bg-ink/[0.06]"
                 >
                   Open original source <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                 </a>

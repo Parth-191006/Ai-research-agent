@@ -45,7 +45,7 @@ export function FindingCard({ finding }: { finding: FindingRow }) {
             href={finding.source.url}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="inline-flex min-w-0 items-center gap-1.5 transition hover:text-brand-600"
+            className="inline-flex min-h-10 min-w-0 items-center gap-1.5 py-1 transition hover:text-brand-600"
           >
             <ExternalLink className="h-3 w-3 shrink-0" aria-hidden />
             <span className="truncate">{finding.source.domain}</span>

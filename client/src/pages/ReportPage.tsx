@@ -229,7 +229,7 @@ export default function ReportPage() {
               setTocOpen(false);
             }}
             className={cn(
-              'flex w-full items-start gap-2 rounded-lg px-2.5 py-1.5 text-left leading-snug transition hover:bg-ink/[0.045] hover:text-ink',
+              'flex min-h-10 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left leading-snug transition hover:bg-ink/[0.045] hover:text-ink',
               entry.level === 2 ? 'text-[13px] text-ink-soft' : 'pl-5 text-[13px] text-muted',
             )}
           >
@@ -247,7 +247,7 @@ export default function ReportPage() {
           setSelectedRef(1);
           setTocOpen(false);
         }}
-        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] text-ink-soft transition hover:bg-ink/[0.045] hover:text-ink"
+        className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] text-ink-soft transition hover:bg-ink/[0.045] hover:text-ink"
       >
         References <span className="rounded-full bg-ink/[0.045] px-1.5 text-[13px] text-muted">{report.citationCount}</span>
       </button>
@@ -328,7 +328,7 @@ export default function ReportPage() {
                   setSearchOpen(false);
                   setQuery('');
                 }}
-                className="rounded-lg p-2 text-muted hover:bg-ink/[0.045] hover:text-ink"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-ink/[0.045] hover:text-ink"
                 aria-label="Close search"
               >
                 <X className="h-4 w-4" aria-hidden />
@@ -370,7 +370,7 @@ export default function ReportPage() {
                   </Badge>
                 )}
               </div>
-              <h1 className="print-title mt-5 break-words text-[2.2rem] font-semibold leading-[1.12] text-ink sm:text-[2.7rem]">{report.title}</h1>
+              <h1 className="print-title mt-5 break-words font-display text-[2.2rem] font-medium leading-[1.1] tracking-[-0.01em] text-ink sm:text-[2.7rem]">{report.title}</h1>
               <p className="print-muted mt-4 text-[15px] leading-relaxed text-muted">{project.question}</p>
               <dl className="print-muted mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted">
                 <div>
@@ -435,7 +435,7 @@ export default function ReportPage() {
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-lg p-2 text-muted hover:bg-ink/[0.045] hover:text-ink"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-ink/[0.045] hover:text-ink"
                 aria-label="Close references"
               >
                 <X className="h-4 w-4" aria-hidden />
