@@ -400,6 +400,11 @@ export async function getReportBundle(userId: string, projectId: string) {
 
   const refs = reportReferences(report);
   const sourceIds = Array.from(new Set(refs.map((r) => r.sourceId)));
+  const imageSources = await prisma.researchSource.findMany({
+    where: { projectId, id: { in: sourceIds } },
+    select: { id: true, imageUrl: true },
+  });
+  const imageBySource = new Map(imageSources.map((s) => [s.id, s.imageUrl]));
   const sourceFindings = await prisma.researchFinding.findMany({
     where: { projectId, sourceId: { in: sourceIds } },
     orderBy: { importance: 'desc' },
@@ -420,7 +425,11 @@ export async function getReportBundle(userId: string, projectId: string) {
   return {
     report: {
       ...serializeReport(report),
-      references: refs.map((r) => ({ ...r, claims: claimsBySource.get(r.sourceId) ?? [] })),
+      references: refs.map((r) => ({
+        ...r,
+        imageUrl: r.imageUrl ?? imageBySource.get(r.sourceId) ?? null,
+        claims: claimsBySource.get(r.sourceId) ?? [],
+      })),
     },
     project: {
       id: project.id,

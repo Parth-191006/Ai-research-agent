@@ -140,6 +140,7 @@ export interface Reference {
   url: string;
   domain: string;
   publishedAt: string | null;
+  imageUrl?: string | null;
   isPdf: boolean;
   accessedAt: string;
   claims?: { claim: string; status: string }[];

@@ -226,12 +226,24 @@
 
 /* Reference list inside the document */
 .report-prose .report-references {
+  margin-top: 2.4rem;
   font-family: Geist, ui-sans-serif, system-ui, sans-serif;
 }
-.report-prose .report-references h2 {
-  display: none;
+.report-prose .report-references .ref-heading {
+  display: block;
+  margin: 0 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(20 19 15 / 0.18);
+  color: #14130f;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  scroll-margin-top: 5rem;
 }
-.report-prose .report-references p {
+.report-prose .report-references .ref-empty,
+.report-prose .report-references > p {
   font-size: 0.82rem;
   line-height: 1.65;
   padding: 0.65rem 0.9rem;
@@ -241,8 +253,97 @@
   background: rgba(255, 255, 255, 0.5);
   color: #6b6455;
 }
-.report-prose .report-references p strong {
-  color: #3a372e;
+.ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ref-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgb(20 19 15 / 0.16);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.ref-thumb {
+  flex: 0 0 auto;
+  width: 6.75rem;
+  height: 4.5rem;
+  overflow: hidden;
+  border: 1px solid rgb(20 19 15 / 0.16);
+  border-radius: 2px;
+  background: #ede8da;
+}
+.ref-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ref-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.ref-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.ref-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.05rem;
+  padding: 0 0.3rem;
+  border: 1px solid rgba(191, 58, 21, 0.3);
+  border-radius: 2px;
+  background: rgba(216, 73, 31, 0.08);
+  color: #9c2e12;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.report-prose .ref-card a {
+  text-decoration: none;
+}
+.report-prose .ref-card .ref-title {
+  color: #14130f;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.report-prose .ref-card .ref-title:hover {
+  color: #9c2e12;
+  text-decoration: underline;
+  text-decoration-color: rgba(156, 46, 18, 0.5);
+}
+.report-prose .ref-card .ref-meta {
+  margin: 0.25rem 0 0;
+  color: #6b6455;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+.report-prose .ref-card .ref-url {
+  display: block;
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+  color: #6b6455;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+.report-prose .ref-card .ref-url:hover {
+  color: #2743c2;
+  text-decoration: underline;
 }
 
 /* Clickable citation chip */
@@ -277,100 +378,316 @@
 }
 
 /* ── Print / Save as PDF ────────────────────────────────────────────────── */
+/* Print layout: one full-width column at page size, paper-like type, no clipped text. */
 @media print {
+  @page {
+    size: A4;
+    margin: 17mm 16mm 18mm;
+  }
   html,
   body {
     background: #fff !important;
-    color: #111 !important;
+    color: #14130f !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .no-print {
     display: none !important;
   }
   .print-root {
     display: block !important;
+    min-height: 0 !important;
     height: auto !important;
     overflow: visible !important;
     background: #fff !important;
   }
-  .print-scroll {
-    overflow: visible !important;
-    height: auto !important;
-    flex: none !important;
+  .print-body {
     display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .print-scroll {
+    display: block !important;
+    flex: none !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
   }
   .print-area {
+    width: auto !important;
     max-width: none !important;
-    padding: 0 !important;
     margin: 0 !important;
+    padding: 0 !important;
   }
-  .report-prose,
-  .report-prose p,
-  .report-prose li,
-  .report-prose td,
-  .report-prose strong,
-  .report-prose em,
-  .report-prose blockquote {
-    color: #111 !important;
+
+  /* Cover header */
+  .print-header {
+    padding-bottom: 12pt !important;
+    border-bottom: 0.75pt solid #c9c6bc !important;
+    break-after: avoid;
   }
-  .report-prose h1,
-  .report-prose h2,
-  .report-prose h3,
-  .report-prose h4,
-  .report-prose .report-references p strong {
+  .print-header span {
+    padding: 2pt 5pt !important;
+    font-size: 7pt !important;
+    line-height: 1.4 !important;
+  }
+  .print-title {
+    margin-top: 10pt !important;
     color: #000 !important;
+    font-size: 23pt !important;
+    line-height: 1.14 !important;
+    letter-spacing: -0.02em !important;
+    break-inside: avoid;
+  }
+  .print-area > .print-header p {
+    margin-top: 8pt !important;
+    color: #333 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+  }
+  .print-muted,
+  .print-muted dd,
+  .print-muted dt {
+    color: #555 !important;
+  }
+  .print-header dl {
+    margin-top: 9pt !important;
+    gap: 4pt 14pt !important;
+    font-size: 8pt !important;
+  }
+  .print-header dt {
+    color: #777 !important;
+  }
+
+  /* Body copy */
+  .report-prose {
+    margin-top: 14pt !important;
+    color: #14130f !important;
+    font-size: 10.5pt !important;
+    line-height: 1.55 !important;
+    overflow-wrap: break-word !important;
+  }
+  .report-prose > h2:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+  .report-prose p {
+    margin: 6pt 0 !important;
+    orphans: 3;
+    widows: 3;
   }
   .report-prose h2 {
-    border-top-color: #ddd !important;
+    margin: 16pt 0 6pt !important;
+    padding-top: 8pt !important;
+    border-top: 0.5pt solid #cfccc2 !important;
+    color: #000 !important;
+    font-size: 15pt !important;
+    line-height: 1.2 !important;
+    break-after: avoid;
     page-break-after: avoid;
   }
   .report-prose h3 {
+    margin: 11pt 0 4pt !important;
+    color: #000 !important;
+    font-size: 11.5pt !important;
+    line-height: 1.25 !important;
+    break-after: avoid;
     page-break-after: avoid;
   }
-  .report-prose a {
-    color: #111 !important;
-    text-decoration: none !important;
+  .report-prose h4 {
+    margin: 8pt 0 3pt !important;
+    color: #14130f !important;
+    font-size: 10.5pt !important;
+    break-after: avoid;
   }
-  .report-prose .table-wrap,
-  .report-prose th,
-  .report-prose td {
-    border-color: #bbb !important;
+  .report-prose ul,
+  .report-prose ol {
+    margin: 6pt 0 !important;
+    padding-left: 1.5em !important;
   }
-  .report-prose thead th {
-    background: #f3f4f6 !important;
+  .report-prose li {
+    margin: 2.5pt 0 !important;
+    padding-left: 0.15em !important;
+    break-inside: avoid;
   }
-  .report-prose blockquote {
-    background: #f8f8f8 !important;
-    border-left-color: #555 !important;
+  .report-prose li::marker {
+    color: #14130f !important;
+    font-weight: 600;
   }
-  .report-prose pre {
-    background: #f6f6f6 !important;
-    border-color: #ccc !important;
+  .report-prose li > p {
+    margin: 2pt 0 !important;
   }
-  .report-prose pre code {
-    color: #111 !important;
-  }
-  .report-prose .report-references p {
-    background: #fff !important;
-    border-color: #ddd !important;
-    color: #111 !important;
-    page-break-inside: avoid;
-  }
-  .cite-chip {
-    border: none !important;
-    background: none !important;
-    color: #1d4ed8 !important;
-    box-shadow: none !important;
-    min-width: 0;
-    height: auto;
-    padding: 0 0.1rem;
-  }
-  .print-title {
+  .report-prose strong {
     color: #000 !important;
   }
-  .print-muted {
-    color: #444 !important;
+  .report-prose em {
+    color: #222 !important;
   }
-  @page {
-    margin: 16mm 15mm;
+  .report-prose a {
+    color: #14130f !important;
+    text-decoration: underline !important;
+    text-decoration-color: #999 !important;
+    text-underline-offset: 2px;
+  }
+  .report-prose blockquote {
+    margin: 8pt 0 !important;
+    padding: 6pt 10pt !important;
+    border-left: 2pt solid #b8b4a8 !important;
+    background: #f6f5f1 !important;
+    color: #222 !important;
+    break-inside: avoid;
+  }
+  .report-prose hr {
+    margin: 12pt 0 !important;
+    border-color: #d5d2c9 !important;
+  }
+  .report-prose code {
+    background: #f2f1ec !important;
+    color: #222 !important;
+    font-size: 0.85em !important;
+  }
+  .report-prose pre {
+    margin: 8pt 0 !important;
+    padding: 7pt 9pt !important;
+    border: 0.5pt solid #cfccc2 !important;
+    background: #f6f6f4 !important;
+    break-inside: avoid;
+  }
+  .report-prose pre code {
+    background: none !important;
+    color: #14130f !important;
+  }
+  .report-prose .table-wrap {
+    margin: 8pt 0 !important;
+    overflow: visible !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  .report-prose table {
+    width: 100% !important;
+    font-size: 8.5pt !important;
+    line-height: 1.4 !important;
+  }
+  .report-prose thead {
+    display: table-header-group;
+  }
+  .report-prose th,
+  .report-prose td {
+    padding: 4pt 5pt !important;
+    border: 0.5pt solid #c9c6bc !important;
+    color: #14130f !important;
+    break-inside: avoid;
+  }
+  .report-prose thead th {
+    background: #f1efe8 !important;
+    color: #000 !important;
+  }
+  .report-prose tr {
+    break-inside: avoid;
+  }
+
+  /* Citations: plain raised numbers that stay inside the line box. */
+  .cite-chip {
+    display: inline !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 0 0 0.08em !important;
+    padding: 0 0.04em !important;
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: #9c2e12 !important;
+    font-family: inherit !important;
+    font-size: 0.66em !important;
+    font-weight: 700 !important;
+    line-height: 0 !important;
+    vertical-align: super !important;
+  }
+
+  /* Reference list with source thumbnails */
+  .report-prose .report-references {
+    margin-top: 16pt !important;
+    font-family: Geist, ui-sans-serif, system-ui, sans-serif !important;
+  }
+  .report-prose .report-references .ref-heading {
+    margin: 0 0 8pt !important;
+    padding-top: 8pt !important;
+    border-top: 0.5pt solid #cfccc2 !important;
+    color: #000 !important;
+    font-size: 14pt !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .ref-card:first-child {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+  .ref-list {
+    gap: 5pt !important;
+  }
+  .ref-card {
+    gap: 8pt !important;
+    padding: 5pt 7pt !important;
+    border: 0.5pt solid #cfccc2 !important;
+    background: #fff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .ref-thumb {
+    width: 25mm !important;
+    height: 16mm !important;
+    border: 0.5pt solid #d5d2c9 !important;
+    border-radius: 1.5pt !important;
+    background: #f1efe8 !important;
+  }
+  .ref-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  .ref-head {
+    gap: 5pt !important;
+  }
+  .ref-num {
+    min-width: 13pt !important;
+    height: 13pt !important;
+    padding: 0 3pt !important;
+    border: 0.5pt solid #c9a99e !important;
+    background: #fff !important;
+    color: #9c2e12 !important;
+    font-size: 7pt !important;
+    font-weight: 600 !important;
+  }
+  .report-prose .ref-card .ref-title {
+    color: #000 !important;
+    font-size: 9pt !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    text-decoration: none !important;
+  }
+  .report-prose .ref-card .ref-meta {
+    margin-top: 2pt !important;
+    color: #555 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.4 !important;
+  }
+  .report-prose .ref-card .ref-url {
+    margin-top: 1.5pt !important;
+    color: #555 !important;
+    font-size: 7pt !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+  }
+
+  /* Footer line under the report */
+  .print-area > p.print-muted {
+    margin-top: 16pt !important;
+    padding-top: 8pt !important;
+    border-top: 0.5pt solid #cfccc2 !important;
+    color: #666 !important;
+    font-size: 8pt !important;
+    line-height: 1.5 !important;
   }
 }

@@ -170,6 +170,7 @@ model ResearchSource {
   domain         String
   description    String?
   publishedAt    String?
+  imageUrl       String?
   provider       String?
   relevanceScore Float?
   query          String?

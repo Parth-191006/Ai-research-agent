@@ -957,6 +957,7 @@ export class ResearchOrchestrator {
             title: title.slice(0, 500),
             description: page.description?.slice(0, 1500) ?? source.description,
             publishedAt: page.publishedAt ?? source.publishedAt,
+            imageUrl: page.imageUrl ?? source.imageUrl,
             isPdf: page.isPdf,
             fetchedAt: new Date(),
             error: null,
@@ -1105,6 +1106,7 @@ export class ResearchOrchestrator {
         url: s.url,
         domain: s.domain,
         publishedAt: s.publishedAt,
+        imageUrl: s.imageUrl,
         isPdf: s.isPdf,
       }));
   }

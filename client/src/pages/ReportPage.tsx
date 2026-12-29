@@ -103,7 +103,7 @@ export default function ReportPage() {
   const report = bundle?.report;
   const project = bundle?.project;
 
-  const { body, references } = useMemo(
+  const { body } = useMemo(
     () => (report ? splitReport(report.contentMarkdown) : { body: '', references: '' }),
     [report],
   );
@@ -243,7 +243,7 @@ export default function ReportPage() {
       <button
         type="button"
         onClick={() => {
-          if (references.length > 0) goTo('sec-11-references');
+          if (report.references.length > 0) goTo('sec-11-references');
           setSelectedRef(1);
           setTocOpen(false);
         }}
@@ -345,7 +345,7 @@ export default function ReportPage() {
         )}
       </header>
 
-      <div className="flex h-[calc(100dvh-3.5rem)] overflow-hidden">
+      <div className="print-body flex h-[calc(100dvh-3.5rem)] overflow-hidden">
         {/* Table of contents */}
         <aside className="no-print hidden w-64 shrink-0 overflow-y-auto border-r border-line px-4 py-7 xl:block" aria-label="Table of contents">
           <p className="px-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Contents</p>
@@ -358,7 +358,7 @@ export default function ReportPage() {
         {/* Document */}
         <main className="print-scroll min-w-0 flex-1 overflow-y-auto">
           <article className="print-area mx-auto max-w-3xl px-5 py-10 sm:px-8 lg:py-14">
-            <header className="border-b border-line pb-8">
+            <header className="print-header border-b border-line pb-8">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="brand">
                   <Sparkles className="h-3 w-3" aria-hidden /> Research report
@@ -401,7 +401,7 @@ export default function ReportPage() {
             </header>
 
             <div className="mt-9">
-              <MarkdownReport body={processedBody} referencesMarkdown={references} onCitationClick={openReference} />
+              <MarkdownReport body={processedBody} references={report.references} onCitationClick={openReference} />
             </div>
 
             <p className="print-muted mt-12 border-t border-line pt-6 text-xs leading-relaxed text-faint">

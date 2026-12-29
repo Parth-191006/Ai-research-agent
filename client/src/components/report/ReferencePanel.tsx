@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import type { Reference } from '../../types';
 import { cn } from '../../utils/cn';
@@ -14,6 +14,30 @@ function statusDot(status: string): string {
   if (status === 'SUPPORTED') return 'bg-emerald-500';
   if (status === 'UNVERIFIED') return 'bg-faint';
   return 'bg-amber-500';
+}
+
+/** Source preview image in the expanded reference. Hidden when it cannot load. */
+function PanelImage({ src, href }: { src: string; href: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      className="block overflow-hidden rounded-[2px] border border-line bg-ink/[0.04]"
+    >
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        className="h-36 w-full object-cover"
+        onError={() => setFailed(true)}
+      />
+    </a>
+  );
 }
 
 /** Source reference panel: each reference expands to show URL, dates and the claims drawn from it. */
@@ -71,6 +95,7 @@ export function ReferencePanel({ references, selected, onSelect }: ReferencePane
 
             {open && (
               <div className="space-y-3 border-t border-line px-3.5 pb-3.5 pt-3 text-xs leading-relaxed text-muted">
+                {ref.imageUrl && <PanelImage src={ref.imageUrl} href={ref.url} />}
                 <a
                   href={ref.url}
                   target="_blank"

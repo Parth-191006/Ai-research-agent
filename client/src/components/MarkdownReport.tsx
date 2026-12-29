@@ -1,7 +1,9 @@
 import { memo, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import type { Reference } from '../types';
 import { headingId } from '../utils/citations';
+import { ReportReferences } from './report/ReportReferences';
 
 function textOf(children: ReactNode): string {
   if (typeof children === 'string' || typeof children === 'number') return String(children);
@@ -21,6 +23,7 @@ function safeUrl(url: string): string {
 
 interface MarkdownReportProps {
   body: string;
+  references?: Reference[];
   referencesMarkdown?: string;
   onCitationClick?: (index: number) => void;
 }
@@ -29,7 +32,7 @@ interface MarkdownReportProps {
  * Renders the report body. Citations were pre-processed into `cite:` links and
  * become clickable chips that open the matching source in the reference panel.
  */
-export const MarkdownReport = memo(function MarkdownReport({ body, referencesMarkdown, onCitationClick }: MarkdownReportProps) {
+export const MarkdownReport = memo(function MarkdownReport({ body, references, referencesMarkdown, onCitationClick }: MarkdownReportProps) {
   const components: Components = {
     h2: ({ children }) => <h2 id={headingId(textOf(children))}>{children}</h2>,
     h3: ({ children }) => <h3 id={headingId(textOf(children))}>{children}</h3>,
@@ -37,18 +40,25 @@ export const MarkdownReport = memo(function MarkdownReport({ body, referencesMar
       if (href && href.startsWith('cite:')) {
         const index = Number(href.slice(5));
         return (
-          <button
-            type="button"
+          <span
+            role="button"
+            tabIndex={0}
             className="cite-chip"
             onClick={(event) => {
               event.preventDefault();
               onCitationClick?.(index);
             }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                onCitationClick?.(index);
+              }
+            }}
             title={`View source ${index}`}
             aria-label={`View source ${index}`}
           >
             {children}
-          </button>
+          </span>
         );
       }
       return (
@@ -77,12 +87,16 @@ export const MarkdownReport = memo(function MarkdownReport({ body, referencesMar
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components} urlTransform={safeUrl}>
         {body}
       </ReactMarkdown>
-      {referencesMarkdown && (
-        <div className="report-references">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={referenceComponents}>
-            {referencesMarkdown}
-          </ReactMarkdown>
-        </div>
+      {references ? (
+        <ReportReferences references={references} />
+      ) : (
+        referencesMarkdown && (
+          <div className="report-references">
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={referenceComponents}>
+              {referencesMarkdown}
+            </ReactMarkdown>
+          </div>
+        )
       )}
     </div>
   );

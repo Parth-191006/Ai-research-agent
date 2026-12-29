@@ -16,6 +16,7 @@ export interface ScrapedPage {
   title: string | null;
   description: string | null;
   publishedAt: string | null;
+  imageUrl: string | null;
   text: string;
   isPdf: boolean;
   provider: 'firecrawl' | 'direct' | 'pdf';
@@ -41,9 +42,26 @@ function toIsoDateString(value: unknown): string | null {
   }
   if (typeof value === 'string') {
     const trimmed = value.trim();
-    return trimmed ? trimmed.slice(0, 40) : null;
+    if (!trimmed) return null;
+    // Normalize full ISO timestamps to a plain calendar date.
+    if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) return trimmed.slice(0, 10);
+    return trimmed.slice(0, 40);
   }
   return null;
+}
+
+/** Resolve a page preview image URL against the page URL; keep only http(s). */
+function resolveImageUrl(value: unknown, baseUrl: string): string | null {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.length > 1500) return null;
+  try {
+    const url = new URL(trimmed, baseUrl);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    return url.toString().slice(0, 1000);
+  } catch {
+    return null;
+  }
 }
 
 function safeUrlString(value: unknown): string | null {
@@ -123,6 +141,7 @@ export class ScraperService {
       title: parsed.title,
       description: null,
       publishedAt: null,
+      imageUrl: null,
       text: parsed.text,
       isPdf: true,
       provider: 'pdf',
@@ -200,6 +219,7 @@ export class ScraperService {
         description:
           typeof meta.description === 'string' && meta.description.trim() ? meta.description.trim().slice(0, 1000) : null,
         publishedAt: toIsoDateString(meta.publishedTime ?? meta.published_time ?? meta.publishedDate ?? null),
+        imageUrl: resolveImageUrl(meta.ogImage ?? meta.og_image ?? meta.image, finalUrl),
         text: sanitizeText(markdown).slice(0, MAX_STORED_CHARS),
         isPdf: false,
         provider: 'firecrawl',
@@ -224,6 +244,7 @@ export class ScraperService {
         title: parsed.title,
         description: null,
         publishedAt: null,
+        imageUrl: null,
         text: parsed.text,
         isPdf: true,
         provider: 'pdf',
@@ -243,6 +264,10 @@ export class ScraperService {
 
     const title = extractHtmlTitle(html);
     const description = extractMetaContent(html, ['description', 'og:description']);
+    const imageUrl = resolveImageUrl(
+      extractMetaContent(html, ['og:image:secure_url', 'og:image', 'twitter:image', 'twitter:image:src']),
+      fetched.finalUrl,
+    );
     const publishedAt = toIsoDateString(
       extractMetaContent(html, ['article:published_time', 'date', 'datePublished', 'og:updated_time', 'pubdate']),
     );
@@ -254,6 +279,7 @@ export class ScraperService {
       title: title ? title.slice(0, 300) : null,
       description: description ? description.slice(0, 1000) : null,
       publishedAt,
+      imageUrl,
       text,
       isPdf: false,
       provider: 'direct',

@@ -6,6 +6,7 @@ export interface RegistryEntry {
   url: string;
   domain: string;
   publishedAt: string | null;
+  imageUrl?: string | null;
   isPdf: boolean;
 }
 
@@ -101,6 +102,7 @@ export function finalizeReport(input: { raw: string; registry: RegistryEntry[]; 
       url: entry.url,
       domain: entry.domain,
       publishedAt: entry.publishedAt,
+      imageUrl: entry.imageUrl ?? null,
       isPdf: entry.isPdf,
       accessedAt,
     };
