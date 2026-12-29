@@ -28,12 +28,12 @@ export default function AppLayout() {
   };
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-card text-ink">
-      <div className="flex h-16 items-center justify-between border-b border-line px-5">
-        <Logo to="/app" />
+    <div className="flex h-full flex-col bg-[#151b29] text-[#fffdf9]">
+      <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
+        <Logo to="/app" onDark />
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-paper hover:text-ink lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white lg:hidden"
           onClick={() => setDrawerOpen(false)}
           aria-label="Close navigation"
         >
@@ -41,7 +41,8 @@ export default function AppLayout() {
         </button>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Workspace">
+      <nav className="flex-1 overflow-y-auto px-3 py-5" aria-label="Workspace">
+        <p className="px-3 pb-2 font-display text-[15px] italic text-[#f3d58b]">Workspace</p>
         <div className="space-y-1">
           {NAV_ITEMS.map((item) => (
             <NavLink
@@ -50,8 +51,10 @@ export default function AppLayout() {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
-                  isActive ? 'bg-brand-600/[0.07] text-brand-600' : 'text-muted hover:bg-paper hover:text-ink',
+                  'relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-base font-medium transition-colors',
+                  isActive
+                    ? 'bg-white/[0.09] text-[#fffdf9] before:absolute before:bottom-2 before:left-0 before:top-2 before:w-[3px] before:rounded-full before:bg-[#f3d58b]'
+                    : 'text-white/65 hover:bg-white/[0.06] hover:text-[#fffdf9]',
                 )
               }
             >
@@ -61,26 +64,26 @@ export default function AppLayout() {
           ))}
         </div>
 
-        <p className="mt-6 rounded-lg border border-line bg-paper px-3.5 py-3 text-[13px] leading-relaxed text-muted">
+        <p className="mt-7 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-[13px] leading-relaxed text-white/65">
           Every stage is logged from real events. Every claim in a report links to the page it came from.
         </p>
       </nav>
 
-      <div className="border-t border-line p-3">
+      <div className="border-t border-white/10 p-3">
         <div className="flex items-center gap-3 px-1 py-2">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3d58b] text-[13px] font-semibold text-[#151923]">
             {initials(user?.name || '?')}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-medium text-ink">{user?.name}</p>
-            <p className="truncate text-[13px] text-muted">{user?.email}</p>
+            <p className="truncate text-[15px] font-medium text-[#fffdf9]">{user?.name}</p>
+            <p className="truncate text-[13px] text-white/55">{user?.email}</p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
             title="Sign out"
             aria-label="Sign out"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-paper hover:text-ink"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white/65 transition-colors hover:bg-white/10 hover:text-white"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -91,14 +94,14 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-line lg:block">{sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-white/10 lg:block">{sidebar}</aside>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-paper px-4 lg:hidden">
-        <Logo to="/app" />
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-white/10 bg-[#151b29] px-4 lg:hidden">
+        <Logo to="/app" onDark />
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-ink/[0.05]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white hover:bg-white/10"
           aria-label="Open navigation"
         >
           <Menu className="h-5 w-5" />
@@ -107,8 +110,8 @@ export default function AppLayout() {
 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-ink/35" onClick={() => setDrawerOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-line bg-card">{sidebar}</div>
+          <div className="absolute inset-0 bg-[#151923]/50" onClick={() => setDrawerOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-white/10 bg-[#151b29] shadow-lift">{sidebar}</div>
         </div>
       )}
 

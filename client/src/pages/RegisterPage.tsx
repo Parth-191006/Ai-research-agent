@@ -52,7 +52,7 @@ export default function RegisterPage() {
     <AuthLayout>
       <div>
         <p className="text-[13px] font-medium text-muted">Get started</p>
-        <h1 className="mt-3 text-[2.3rem] font-semibold leading-[1.08] text-ink">Create your workspace</h1>
+        <h1 className="mt-2 font-display text-[2.5rem] font-medium leading-[1.05] tracking-[-0.01em] text-ink">Create your workspace</h1>
         <p className="mt-2 text-base leading-relaxed text-muted">
           Start with any question. You can pick the depth and scope before the agent begins.
         </p>

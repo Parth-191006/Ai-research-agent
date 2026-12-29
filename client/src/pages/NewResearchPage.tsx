@@ -83,7 +83,7 @@ export default function NewResearchPage() {
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
         <div className="max-w-2xl">
-          <h1 className="text-[1.9rem] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[2.3rem]">Configure your research</h1>
+          <h1 className="font-display text-[2.2rem] font-medium leading-[1.06] tracking-[-0.01em] text-ink sm:text-[2.7rem]">Configure your research</h1>
           <p className="mt-2 max-w-xl text-base leading-relaxed text-muted">
             Only the research question is required. Everything else shapes how deep and how focused the agent goes.
           </p>

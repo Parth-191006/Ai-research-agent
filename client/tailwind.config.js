@@ -8,21 +8,21 @@ export default {
         card: 'var(--surface)',
         raised: 'var(--surface)',
         ink: 'var(--text)',
-        'ink-soft': '#2B3037',
+        'ink-soft': '#2B3140',
         muted: 'var(--text-secondary)',
-        faint: '#646C77',
+        faint: '#6A6D74',
         line: 'var(--border)',
-        'line-strong': '#C3CAD3',
+        'line-strong': '#C9BDA7',
         highlight: 'var(--highlight)',
-        // Accent blue: buttons, links and focus states only.
+        // Deep cobalt: buttons, links and focus states.
         brand: {
-          50: '#EEF2FD',
-          100: '#DFE7FC',
-          300: '#A9BCF4',
-          400: '#6E8EEB',
-          500: '#2F5CE0',
-          600: '#1F4BD8',
-          700: '#193CAE',
+          50: '#EEF1FC',
+          100: '#DCE3FA',
+          300: '#A3B4EF',
+          400: '#6A83E2',
+          500: '#3B5AD8',
+          600: '#2443C9',
+          700: '#1B34A0',
         },
         // Muted status colours, used for small dots and badges.
         emerald: {
@@ -52,13 +52,13 @@ export default {
       },
       fontFamily: {
         sans: ['"Source Sans 3"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Source Sans 3"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Fraunces"', '"Source Serif 4"', 'Georgia', 'serif'],
         serif: ['"Source Serif 4"', 'Georgia', 'Cambria', 'serif'],
         mono: ['"Source Sans 3"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(23, 25, 28, 0.04)',
-        lift: '0 6px 20px rgba(23, 25, 28, 0.08)',
+        card: '0 1px 2px rgba(21, 25, 35, 0.05), 0 10px 24px -18px rgba(21, 25, 35, 0.22)',
+        lift: '0 2px 4px rgba(21, 25, 35, 0.05), 0 22px 44px -22px rgba(21, 25, 35, 0.32)',
       },
       keyframes: {
         'pulse-dot': {

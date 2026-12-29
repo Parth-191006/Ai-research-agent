@@ -10,7 +10,7 @@ export default function NotFoundPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-6 text-center">
       <Logo to="/" className="justify-center" />
       <p className="mt-10 text-[13px] font-medium text-muted">Error 404</p>
-      <h1 className="mt-2 text-[2rem] font-semibold leading-tight tracking-[-0.02em] text-ink">This page does not exist</h1>
+      <h1 className="mt-2 font-display text-[2.25rem] font-medium leading-tight tracking-[-0.01em] text-ink">This page does not exist</h1>
       <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-muted">
         The link may be old, or the research project was deleted. Head back to your workspace to continue.
       </p>

@@ -348,7 +348,7 @@ export default function ProjectPage() {
               )}
               <span className="text-[13px] text-muted">Started {formatRelative(project.createdAt)}</span>
             </div>
-            <h1 className="mt-3 break-words text-[1.9rem] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[2.2rem]">{project.title}</h1>
+            <h1 className="mt-3 break-words font-display text-[2.1rem] font-medium leading-[1.06] tracking-[-0.01em] text-ink sm:text-[2.6rem]">{project.title}</h1>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted">{project.question}</p>
           </div>
 

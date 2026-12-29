@@ -175,7 +175,7 @@ export default function DashboardPage({ savedOnly = false }: { savedOnly?: boole
       <header className="border-b border-line bg-card">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <div>
-            <h1 className="text-[1.6rem] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[1.85rem]">
+            <h1 className="font-display text-[1.9rem] font-medium leading-tight tracking-[-0.01em] text-ink sm:text-[2.25rem]">
               {savedOnly ? 'Saved reports' : 'Research workspace'}
             </h1>
           </div>

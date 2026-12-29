@@ -4,13 +4,15 @@
 
 @layer base {
   :root {
-    --bg: #fafbfc;
-    --surface: #ffffff;
-    --text: #17191c;
-    --text-secondary: #555b64;
-    --border: #dde1e6;
-    --accent: #1f4bd8;
-    --highlight: #fff1a8;
+    --bg: #f4efe5;
+    --surface: #fffdf9;
+    --text: #151923;
+    --text-secondary: #545a66;
+    --border: #ded5c4;
+    --border-strong: #c9bda7;
+    --accent: #2443c9;
+    --highlight: #f8dd8c;
+    --ink-panel: #151b29;
     color-scheme: light;
   }
   html {
@@ -39,7 +41,7 @@
     height: 10px;
   }
   *::-webkit-scrollbar-thumb {
-    background: #c3cad3;
+    background: #c9bda7;
     border: 3px solid transparent;
     border-radius: 999px;
     background-clip: content-box;
@@ -48,15 +50,23 @@
 
 @layer components {
   .card {
-    @apply rounded-xl border border-line bg-card;
-    box-shadow: 0 1px 2px rgba(23, 25, 28, 0.04);
+    @apply rounded-2xl border border-line bg-card;
+    box-shadow: 0 1px 2px rgba(21, 25, 35, 0.05), 0 10px 24px -18px rgba(21, 25, 35, 0.22);
   }
   .card-hover {
     @apply transition-colors duration-150;
   }
   .card-hover:hover {
-    border-color: #c3cad3;
-    box-shadow: 0 4px 14px rgba(23, 25, 28, 0.06);
+    border-color: var(--border-strong);
+    box-shadow: 0 2px 4px rgba(21, 25, 35, 0.05), 0 18px 34px -20px rgba(21, 25, 35, 0.3);
+  }
+  .ink-panel {
+    background-color: var(--ink-panel);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .font-display {
+    font-optical-sizing: auto;
   }
 }
 

@@ -46,7 +46,7 @@ export default function LoginPage() {
     <AuthLayout>
       <div>
         <p className="text-[13px] font-medium text-muted">Welcome back</p>
-        <h1 className="mt-3 text-[2.3rem] font-semibold leading-[1.08] text-ink">Sign in to Vellum</h1>
+        <h1 className="mt-2 font-display text-[2.5rem] font-medium leading-[1.05] tracking-[-0.01em] text-ink">Sign in to Vellum</h1>
         <p className="mt-2 text-base leading-relaxed text-muted">Continue your research and open your saved reports.</p>
 
         {error && (
